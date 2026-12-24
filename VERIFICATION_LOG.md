@@ -5,7 +5,7 @@
 ## 工程
 
 - Lean：leanprover/lean4:v4.31.0
-- Mathlib：v4.31.0，复用 fpw-two-components/.lake 的固定缓存
+- Mathlib：v4.31.0，使用 lake-manifest 锁定的 revision `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`
 - 目标：Passive
 
 ## 已运行命令
