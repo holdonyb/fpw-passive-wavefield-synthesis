@@ -15,7 +15,7 @@
     lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
     pwsh -NoProfile -File .\verify.ps1
 
-lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Lean 重放和 Audit.lean 的声明依赖打印随后运行。verify.ps1 扫描全部 Lean 源码中的 sorry 和 axiom 标记。
+lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Lean 重放和 Audit.lean 的声明依赖打印随后运行，审计包含 `synthesis_from_analytic_interfaces`。verify.ps1 扫描全部 Lean 源码中的 sorry 和 axiom 标记。
 
 独立输出目录重放也已成功完成：
 
