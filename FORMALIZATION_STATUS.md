@@ -28,9 +28,13 @@
 
 pwsh -NoProfile -File .\verify.ps1
 
+pwsh -NoProfile -File .\replay-clean.ps1
+
 验证日志见 VERIFICATION_LOG.md。
 
 恢复后已切换到完整的本地 Mathlib 缓存并重新完成工程构建、源码重放、声明审计和
-源码标记扫描。verify.ps1 会检查每个命令的退出码，避免把依赖失败误报为成功。
+源码标记扫描。`verify.ps1` 会检查每个命令的退出码，避免把依赖失败误报为成功。
+`replay-clean.ps1` 将缓存输出显式加入 `LEAN_PATH`，用单线程 Lean 在新目录中
+编译 Passive 和 Audit，避免在恢复不完整缓存时误触 Lake 的全量高并发调度。
 
 已有 Lean 工程对应较早的多分量精确非唯一性构造。它们与本稿使用不同的定义、假设和证明接口。

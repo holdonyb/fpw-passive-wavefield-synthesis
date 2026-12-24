@@ -10,6 +10,8 @@
 
 文章研究只使用一束固定平面波和有限个被动声软球时，对任意局部 Helmholtz 解的逼近。内容还包括等半径阵列、有限点相容导数精确插值以及孔洞带来的限制。
 
-## 验证边界
+## 验证
 
-这是一篇解析研究稿，目前没有独立 Lean 4 形式化，也没有外部同行评审。较早的非唯一性 Lean 项目不自动覆盖本合成定理。
+`Passive.lean` 是已检查的 Lean 4 核心。它形式化了固定入射场、有限声软配置、有限 jet 误差、二维离散 Herglotz 接口、Runge 到有限 jet 的限制，以及被动实现和误差合成的定义与逻辑组合。Helmholtz PDE 密度和实现假设仍作为显式结构字段保留，因为本仓库没有附带 Helmholtz 散射库。
+
+普通 Lake 回放使用 `pwsh -NoProfile -File .\verify.ps1`。需要避开 Lake 高并发调度器时，使用 `pwsh -NoProfile -File .\replay-clean.ps1`。该脚本锁定 Mathlib v4.31.0 的已编译包输出，使用 Lean `-j 1`、全新输出目录、声明审计和源码标记扫描。如果编译包不在 `.lake/packages` 下，传入 `-MathlibCacheRoot <path>`。

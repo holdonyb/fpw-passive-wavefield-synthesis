@@ -32,3 +32,21 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 
 
 恢复后再次运行 pwsh -NoProfile -File .\verify.ps1 已成功完成，输出为 PASS: build, direct replay, axiom audit, and source token scan。
+
+## 低并发 clean replay
+
+命令：
+
+    pwsh -NoProfile -File .\replay-clean.ps1
+
+脚本从 `.lake/packages/*/.lake/build/lib/lean` 收集锁定依赖的编译输出，
+在新的 `clean-replay-*` 目录中用 `lean -j 1` 编译 `Passive.lean` 和
+`Audit.lean`，随后执行源码标记扫描。该回放不调用 `lake build`，所以不会
+在恢复不完整缓存时启动 2052 个并行任务。
+
+实测输出：
+
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=542232
+    LEAN_PATH roots=8
+
+`Passive.lean`、`Audit.lean` 和源码扫描均以退出码 0 完成。

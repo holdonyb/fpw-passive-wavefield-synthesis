@@ -6,3 +6,4 @@ __pycache__/
 build/
 .lake/
 fresh-build/
+clean-replay*/
