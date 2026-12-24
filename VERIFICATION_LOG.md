@@ -27,3 +27,5 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 ## 验证边界
 
 本次通过证明的是定义层和逻辑组合层。它没有证明 LocalSynthesis 的存在性，因为真实 Helmholtz 分析、边界积分方程和散射唯一性尚未在 Mathlib 中形式化。当前源码没有自定义公理，也没有 sorry。
+
+本轮二维扩展新增并通过源文件重放的声明包括离散 Herglotz 求和、有限 jet 误差限制、二维 Runge 接口、有限 jet 推论和 Runge 加被动实现的合成定理。Audit.lean 已加入这些声明的 print axioms 检查。

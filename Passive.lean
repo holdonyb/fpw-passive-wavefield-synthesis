@@ -191,4 +191,112 @@ theorem sound_soft_boundary_is_zero
     {x : Point n} (hx : x ∈ b.boundary) : u x = 0 :=
   h b hb x hx
 
+/-!
+## Two-dimensional Herglotz and finite-jet interfaces
+
+discreteHerglotz2D is the finite quadrature object used before a continuous
+Herglotz integral is introduced.  The unit-direction condition is kept
+separate so that a caller cannot silently use arbitrary complex source
+directions.
+-/
+
+abbrev Point2 := Point 2
+
+def UnitDirection2D (d : Point2) : Prop :=
+  dot d d = 1
+
+def DiscreteHerglotzTerm2D :=
+  ℂ × Point2
+
+def discreteHerglotz2D (N : ℕ) (terms : Fin N → DiscreteHerglotzTerm2D)
+    (x : Point2) : ℂ :=
+  ∑ j, (terms j).1 * planeWave 1 (terms j).2 x
+
+theorem discreteHerglotz2D_add
+    {N : ℕ} (a b : Fin N → DiscreteHerglotzTerm2D) (x : Point2)
+    (hdir : ∀ j, (a j).2 = (b j).2) :
+    discreteHerglotz2D N
+        (fun j => ((a j).1 + (b j).1, (a j).2)) x =
+      discreteHerglotz2D N a x + discreteHerglotz2D N b x := by
+  simp only [discreteHerglotz2D]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [hdir j]
+  ring
+
+def JetIndex (n m : ℕ) :=
+  {l : List (Fin n) // l.length ≤ m}
+
+def FiniteJetSample (n m : ℕ) :=
+  List (JetIndex n m × Point n)
+
+def FiniteJetError (S : FiniteJetSample n m) (u v : JetField n m)
+    (ε : ℝ) : Prop :=
+  0 < ε ∧
+    ∀ (q : JetIndex n m × Point n), List.Mem q S →
+      ‖u.jet q.1 q.2 - v.jet q.1 q.2‖ < ε
+
+theorem cm_error_restricts_to_finite_jet
+    {n m : ℕ} {K : Set (Point n)}
+    {S : FiniteJetSample n m} {u v : JetField n m} {ε : ℝ}
+    (h : CmError K u v ε)
+    (hS : ∀ (q : JetIndex n m × Point n), List.Mem q S → q.2 ∈ K) :
+    FiniteJetError S u v ε := by
+  refine ⟨h.1, ?_⟩
+  intro q hq
+  exact h.2 q.1 q.2 (hS q hq)
+
+structure RungeApproximation2D (m : ℕ) where
+  operator : HerglotzOperator 2 m
+  target : JetField 2 m → Set Point2 → Prop
+  approximation :
+    ∀ (v : JetField 2 m) (K : Set Point2) (η : ℝ),
+      target v K → 0 < η →
+        ∃ a : Point2 → ℂ,
+          CmError K (operator.output a) v η
+
+def RungeApproximation2D.FiniteJet
+    {m : ℕ} (R : RungeApproximation2D m)
+    (S : FiniteJetSample 2 m) (v : JetField 2 m) (η : ℝ) : Prop :=
+  ∃ a : Point2 → ℂ,
+    FiniteJetError S (R.operator.output a) v η
+
+theorem runge_2d_gives_finite_jet
+    {m : ℕ} (R : RungeApproximation2D m)
+    {S : FiniteJetSample 2 m} {K : Set Point2}
+    {v : JetField 2 m} {η : ℝ}
+    (htarget : R.target v K) (hη : 0 < η)
+    (hS : ∀ (q : JetIndex 2 m × Point2), List.Mem q S → q.2 ∈ K) :
+    R.FiniteJet S v η := by
+  obtain ⟨a, ha⟩ := R.approximation v K η htarget hη
+  exact ⟨a, cm_error_restricts_to_finite_jet ha hS⟩
+
+structure PassiveRealizationOn2D (m : ℕ)
+    (R : RungeApproximation2D m) where
+  realize :
+    ∀ (k : ℝ) (d : Point2) (K : Set Point2)
+      (a : Point2 → ℂ) (η b₀ : ℝ), 0 < η → 0 < b₀ →
+      Nonempty
+        (SynthesisWitness 2 m k d K (R.operator.output a) η b₀)
+
+theorem runge_and_passive_2d
+    {m : ℕ} (R : RungeApproximation2D m)
+    (P : PassiveRealizationOn2D m R) :
+    ∀ (k : ℝ), 0 < k → ∀ (d : Point2) (K : Set Point2)
+      (v : JetField 2 m) (ε b₀ : ℝ),
+      R.target v K → 0 < ε → 0 < b₀ →
+      Nonempty (SynthesisWitness 2 m k d K v ε b₀) := by
+  intro k hk d K v ε b₀ htarget hε hb₀
+  have hhalf : 0 < ε / 2 := half_pos hε
+  obtain ⟨a, ha⟩ := R.approximation v K (ε / 2) htarget hhalf
+  obtain ⟨w⟩ := P.realize k d K a (ε / 2) b₀ hhalf hb₀
+  refine ⟨{ configuration := w.configuration
+            clearance := w.clearance
+            physical := w.physical
+            fixed_incident := w.fixed_incident
+            sound_soft := w.sound_soft
+            approximation := ?_ }⟩
+  simpa [add_halves] using cm_error_triangle w.approximation ha
+
 end Passive
