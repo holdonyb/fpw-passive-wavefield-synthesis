@@ -25,6 +25,11 @@
 - 带这些条件的二维 Runge 逼近结构和声软球阵列实现结构
 - Helmholtz Runge 逼近到有限 jet 的推论，以及与被动球阵列的完整误差合成
 - 正波数下非零常数不能满足二维 Helmholtz 方程的形式化反例
+- `ExternalDirichletProblem`、`ScatteringSolution` 和外部 Dirichlet 散射场的
+  Helmholtz、`ContDiffOn`、声软边界、Sommerfeld 与入射分解字段
+- `RellichUniquenessCondition` 零核证书下的差场唯一性引理，以及存在性加
+  `RellichUnique` 得到的唯一散射解组合定理
+- 带外部散射解的 Runge 到被动实现合成和到原 `SynthesisWitness` 的投影
 - Lipschitz 不变量造成的闭性障碍定理，以及 `{0}` 不能任意逼近 `1` 的具体反例
 
 ## 主定理的量词审计
@@ -35,6 +40,12 @@ Helmholtz 方程是必要的量词条件。论文第 8 节的非零常数反例�
 的版本。上述物理反例的 PDE、Green 恒等式和通量估计尚未在 Mathlib 中形式化。
 当前可无条件闭合的替代主张是 `synthesis_from_analytic_interfaces`，它从
 显式 `HerglotzApproximation` 与 `PassiveRealization` 字段推出 `LocalSynthesis`。
+
+外部散射层把存在性写成 `ExternalDirichletExistence`，把 Rellich 唯一性写成
+`RellichUnique` 或带零核字段的 `RellichUniquenessCondition`。Lean 已证明在这些
+字段给定时两个同一入射、同一障碍的解相等，并把解接入 Runge 与被动球阵列合成。
+Green 恒等式、Rellich 引理和外部 Dirichlet 适定性本身仍未在当前 Mathlib 依赖中
+证明，因此这些字段是明确的外部分析输入，不是源码中的隐藏公理。
 
 ## 未形式化的外部分析依赖
 

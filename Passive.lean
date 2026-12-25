@@ -395,6 +395,166 @@ def JetField.derivativeCompatible {n m : ℕ}
 def HelmholtzEquation2D (k : ℝ) (u : Point2 → ℂ) (Ω : Set Point2) : Prop :=
   ∀ x ∈ Ω, laplacian2D u x + (k : ℂ) ^ 2 * u x = 0
 
+def laplacian (u : Point n → ℂ) : Point n → ℂ :=
+  fun x => ∑ i, secondDirectionalDerivative i u x
+
+def HelmholtzOperator (k : ℝ) (u : Point n → ℂ) : Point n → ℂ :=
+  fun x => laplacian u x + (k : ℂ) ^ 2 * u x
+
+def HelmholtzEquation (k : ℝ) (u : Point n → ℂ) (Ω : Set (Point n)) : Prop :=
+  ∀ x ∈ Ω, HelmholtzOperator k u x = 0
+
+structure ExternalDirichletProblem (n : ℕ) where
+  k : ℝ
+  direction : Point n
+  configuration : Configuration n
+  frequency_pos : 0 < k
+
+structure ScatteringSolution {n : ℕ} (P : ExternalDirichletProblem n) where
+  scattered : Point n → ℂ
+  total : Point n → ℂ
+  decomposition : ∀ x, total x = planeWave P.k P.direction x + scattered x
+  total_smooth : ContDiffOn ℝ 2 total (exterior P.configuration)
+  scattered_smooth : ContDiffOn ℝ 2 scattered (exterior P.configuration)
+  total_helmholtz : HelmholtzEquation P.k total (exterior P.configuration)
+  scattered_helmholtz : HelmholtzEquation P.k scattered (exterior P.configuration)
+  sound_soft : SoundSoft P.configuration total
+  outgoing : Sommerfeld n P.k scattered
+
+def ExternalDirichletExistence {n : ℕ} (P : ExternalDirichletProblem n) : Prop :=
+  Nonempty (ScatteringSolution P)
+
+def RellichUnique {n : ℕ} (P : ExternalDirichletProblem n) : Prop :=
+  ∀ U V : ScatteringSolution P, U.scattered = V.scattered
+
+structure RellichUniquenessCondition
+    {n : ℕ} (P : ExternalDirichletProblem n) where
+  zero_kernel :
+    ∀ u : Point n → ℂ,
+      HelmholtzEquation P.k u (exterior P.configuration) →
+      Sommerfeld n P.k u →
+      SoundSoft P.configuration u →
+      u = fun _ => 0
+
+structure RellichDifferenceData
+    {n : ℕ} (P : ExternalDirichletProblem n)
+    (U V : ScatteringSolution P) where
+  helmholtz_difference :
+    HelmholtzEquation P.k
+      (fun x => U.total x - V.total x)
+      (exterior P.configuration)
+  outgoing_difference :
+    Sommerfeld n P.k (fun x => U.total x - V.total x)
+
+theorem scattering_difference_is_sound_soft
+    {n : ℕ} {P : ExternalDirichletProblem n}
+    (U V : ScatteringSolution P) :
+    SoundSoft P.configuration (fun x => U.total x - V.total x) := by
+  intro b hb x hx
+  have hU := U.sound_soft b hb x hx
+  have hV := V.sound_soft b hb x hx
+  change U.total x - V.total x = 0
+  rw [hU, hV]
+  simp
+
+theorem rellich_unique_scattering
+    {n : ℕ} {P : ExternalDirichletProblem n}
+    (R : RellichUniquenessCondition P)
+    {U V : ScatteringSolution P}
+    (D : RellichDifferenceData P U V) :
+    U.total = V.total ∧ U.scattered = V.scattered := by
+  have hsoft := scattering_difference_is_sound_soft U V
+  have hzero := R.zero_kernel
+    (fun x => U.total x - V.total x)
+    D.helmholtz_difference D.outgoing_difference hsoft
+  have htotal : U.total = V.total := by
+    funext x
+    have hx := congrFun hzero x
+    exact sub_eq_zero.mp hx
+  have hscattered : U.scattered = V.scattered := by
+    funext x
+    calc
+      U.scattered x = U.total x - planeWave P.k P.direction x := by
+        rw [U.decomposition x]
+        ring
+      _ = V.total x - planeWave P.k P.direction x := by rw [htotal]
+      _ = V.scattered x := by
+        rw [V.decomposition x]
+        ring
+  exact ⟨htotal, hscattered⟩
+
+theorem scattering_solution_total_eq_of_rellichUnique
+    {n : ℕ} {P : ExternalDirichletProblem n}
+    (hRellich : RellichUnique P) (U V : ScatteringSolution P) :
+    U.total = V.total := by
+  have hscattered : U.scattered = V.scattered := hRellich U V
+  funext x
+  rw [U.decomposition, V.decomposition, hscattered]
+
+theorem scattering_solution_eq_of_rellichUnique
+    {n : ℕ} {P : ExternalDirichletProblem n}
+    (hRellich : RellichUnique P) (U V : ScatteringSolution P) :
+    U = V := by
+  have hscattered : U.scattered = V.scattered := hRellich U V
+  have htotal : U.total = V.total :=
+    scattering_solution_total_eq_of_rellichUnique hRellich U V
+  cases U with
+  | mk Uscattered Utotal Udecomposition Utotal_smooth Uscattered_smooth
+      Utotal_helmholtz Uscattered_helmholtz Usound_soft Uoutgoing =>
+    cases V with
+    | mk Vscattered Vtotal Vdecomposition Vtotal_smooth Vscattered_smooth
+        Vtotal_helmholtz Vscattered_helmholtz Vsound_soft Voutgoing =>
+      simp_all
+
+theorem exists_unique_scattering_solution_of_wellposed
+    {n : ℕ} {P : ExternalDirichletProblem n}
+    (hExist : ExternalDirichletExistence P)
+    (hUnique : RellichUnique P) :
+    ExternalDirichletExistence P ∧
+      ∀ U V : ScatteringSolution P, U = V := by
+  refine ⟨hExist, ?_⟩
+  intro U V
+  exact scattering_solution_eq_of_rellichUnique hUnique U V
+
+def ScatteringSolution.toPhysicalField
+    {n : ℕ} {P : ExternalDirichletProblem n}
+    (S : ScatteringSolution P) : PhysicalField n where
+  k := P.k
+  direction := P.direction
+  scattered := S.scattered
+  total := S.total
+  decomposition := S.decomposition
+  sound_soft := SoundSoft P.configuration S.total
+  outgoing := S.outgoing
+
+structure ExteriorSynthesisWitness {n m : ℕ}
+    (P : ExternalDirichletProblem n) (K : Set (Point n))
+    (v : JetField n m) (ε b₀ : ℝ) where
+  solution : ScatteringSolution P
+  realized_jets : JetField n m
+  clearance : P.configuration.clearance K b₀
+  value_eq : realized_jets.value = solution.total
+  approximation : CmError K realized_jets v ε
+
+def ExteriorSynthesisWitness.toSynthesisWitness
+    {n m : ℕ} {P : ExternalDirichletProblem n} {K : Set (Point n)}
+    {v : JetField n m} {ε b₀ : ℝ}
+    (W : ExteriorSynthesisWitness P K v ε b₀) :
+    SynthesisWitness n m P.k P.direction K v ε b₀ := by
+  refine {
+    configuration := P.configuration
+    clearance := W.clearance
+    physical := {
+      field := W.solution.toPhysicalField
+      jets := W.realized_jets
+      value_eq := W.value_eq
+    }
+    fixed_incident := ⟨rfl, rfl⟩
+    sound_soft := ?_
+    approximation := W.approximation
+  }
+  rfl
+
 structure HelmholtzTarget2D (m : ℕ) (k : ℝ) where
   carrier : Set Point2
   neighborhood : Set Point2
@@ -427,6 +587,17 @@ structure PassiveSphereRealizer2D
       Nonempty
         (SynthesisWitness 2 m k d T.carrier
           (R.operator.output a) η b₀)
+
+structure PassiveExteriorRealizer2D
+    (m : ℕ) (R : HelmholtzRunge2D m) where
+  realize :
+    ∀ (k : ℝ) (d : Point2) (T : HelmholtzTarget2D m k)
+      (a : Point2 → ℂ) (η b₀ : ℝ), 0 < k → 0 < η → 0 < b₀ →
+      ∃ P : ExternalDirichletProblem 2,
+        P.k = k ∧ P.direction = d ∧
+          Nonempty
+            (ExteriorSynthesisWitness P T.carrier
+              (R.operator.output a) η b₀)
 
 theorem helmholtz_target_has_connected_complement
     {m : ℕ} {k : ℝ} (T : HelmholtzTarget2D m k) :
@@ -480,6 +651,40 @@ theorem helmholtz_runge_and_sphere_realizer
             sound_soft := w.sound_soft
             approximation := ?_ }⟩
   simpa [add_halves] using cm_error_triangle w.approximation ha
+
+theorem helmholtz_runge_and_exterior_realizer
+    {m : ℕ} (R : HelmholtzRunge2D m)
+    (P : PassiveExteriorRealizer2D m R)
+    {k : ℝ} {T : HelmholtzTarget2D m k}
+    (d : Point2) (ε b₀ : ℝ) (hk : 0 < k) (hε : 0 < ε) (hb₀ : 0 < b₀) :
+    ∃ Q : ExternalDirichletProblem 2,
+      Q.k = k ∧ Q.direction = d ∧
+        Nonempty (ExteriorSynthesisWitness Q T.carrier T.jets ε b₀) := by
+  have hhalf : 0 < ε / 2 := half_pos hε
+  obtain ⟨a, ha⟩ := R.approximation k T (ε / 2) hhalf
+  obtain ⟨Q, hQk, hQd, ⟨w⟩⟩ :=
+    P.realize k d T a (ε / 2) b₀ hk hhalf hb₀
+  refine ⟨Q, hQk, hQd, ⟨{
+    solution := w.solution
+    realized_jets := w.realized_jets
+    clearance := w.clearance
+    value_eq := w.value_eq
+    approximation := ?_
+  }⟩⟩
+  simpa [add_halves] using cm_error_triangle w.approximation ha
+
+theorem helmholtz_runge_and_exterior_realizer_to_synthesis
+    {m : ℕ} (R : HelmholtzRunge2D m)
+    (P : PassiveExteriorRealizer2D m R)
+    {k : ℝ} {T : HelmholtzTarget2D m k}
+    (d : Point2) (ε b₀ : ℝ) (hk : 0 < k) (hε : 0 < ε) (hb₀ : 0 < b₀) :
+    ∃ Q : ExternalDirichletProblem 2,
+      Q.k = k ∧ Q.direction = d ∧
+        Nonempty (SynthesisWitness 2 m Q.k Q.direction
+          T.carrier T.jets ε b₀) := by
+  obtain ⟨Q, hQk, hQd, ⟨w⟩⟩ :=
+    helmholtz_runge_and_exterior_realizer R P d ε b₀ hk hε hb₀
+  refine ⟨Q, hQk, hQd, ⟨w.toSynthesisWitness⟩⟩
 
 def constantField2D (c : ℂ) : Point2 → ℂ :=
   fun _ => c

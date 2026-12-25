@@ -70,3 +70,10 @@ K=\{x\in\mathbb R^n:a\le |x|\le b\},\qquad 0<a<b,
 `runge_and_passive_2d`。它们对显式给出的 Herglotz 密度和被动实现字段无条件
 推出 `LocalSynthesis`。真正的 PDE 密度、正容量实现、通量反例和外部 Dirichlet
 适定性仍需单独形式化，当前 Mathlib 依赖没有这些散射库。
+
+外部散射层现在使用 `ExternalDirichletProblem` 与 `ScatteringSolution` 显式记录
+总场、散射场、Helmholtz 方程、声软边界、Sommerfeld 条件和固定平面波分解。
+`RellichUniquenessCondition` 的零核字段足以在 Lean 中证明同一障碍、同一入射的
+两个解相等，`exists_unique_scattering_solution_of_wellposed` 则组合存在性与
+`RellichUnique`。这里的零核、存在性和 Runge/被动 realization 仍分别对应未形式化
+的 Green--Rellich、外部 Dirichlet 和散射密度分析步骤。

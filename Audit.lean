@@ -18,6 +18,13 @@ open Passive
 #print axioms Passive.helmholtz_target_jets_are_derivatives
 #print axioms Passive.helmholtz_runge_gives_finite_jet
 #print axioms Passive.helmholtz_runge_and_sphere_realizer
+#print axioms Passive.scattering_solution_total_eq_of_rellichUnique
+#print axioms Passive.scattering_solution_eq_of_rellichUnique
+#print axioms Passive.scattering_difference_is_sound_soft
+#print axioms Passive.rellich_unique_scattering
+#print axioms Passive.exists_unique_scattering_solution_of_wellposed
+#print axioms Passive.helmholtz_runge_and_exterior_realizer
+#print axioms Passive.helmholtz_runge_and_exterior_realizer_to_synthesis
 #print axioms Passive.constantField2D_laplacian_zero
 #print axioms Passive.nonzero_constant_not_helmholtz2D
 #print axioms Passive.not_uniformly_approximable_of_lipschitz_invariant

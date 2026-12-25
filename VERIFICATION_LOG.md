@@ -46,6 +46,11 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 `nonzero_constant_not_helmholtz2D` 反例。Passive.lean 和 Audit.lean 的直接源码
 重放已再次通过，审计覆盖这些新增声明。
 
+本轮新增外部 Dirichlet 散射层。`ExternalDirichletProblem`、`ScatteringSolution`、
+`ExternalDirichletExistence`、`RellichUnique`、零核证书下的差场唯一性，以及
+Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只使用这些显式
+字段完成逻辑组合，Green 恒等式、Rellich 引理和实际散射存在性仍标为外部分析依赖。
+
 ## 低并发 clean replay
 
 命令：
@@ -59,7 +64,7 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 
 实测输出：
 
-    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=830096
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1161944
     LEAN_PATH roots=8
 
 `Passive.lean`、`Audit.lean` 和源码扫描均以退出码 0 完成。
