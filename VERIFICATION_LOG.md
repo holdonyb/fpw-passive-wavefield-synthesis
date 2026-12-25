@@ -68,6 +68,10 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
 `ExternalDirichletProblem` 现显式要求 `direction_unit`，并由
 `externalDirichletProblem_incident_helmholtz` 将全空间平面波方程限制到散射外域。
 
+Rellich 层另加 `RellichDifferenceClosure`，把每一对解的差场 Helmholtz、辐射和
+边界输入汇总成 `RellichUnique`，并由 `exists_unique_scattering_solution_of_rellich_certificate`
+接入存在唯一性结论。该桥接仍不替代 Green 恒等式与 Rellich 引理本身。
+
 ## 低并发 clean replay
 
 命令：
@@ -105,3 +109,10 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
     PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1397648
     LEAN_PATH roots=8
     output=E:\Work\contexts\fpw-research\fpw-passive-wavefield-synthesis\clean-replay-20261225-191329
+
+加入 `RellichDifferenceClosure` 逻辑桥接后再次 clean replay 仍以退出码 0 完成，
+最新输出为：
+
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1402144
+    LEAN_PATH roots=8
+    output=E:\Work\contexts\fpw-research\fpw-passive-wavefield-synthesis\clean-replay-20261225-191817

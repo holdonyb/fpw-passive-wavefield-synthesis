@@ -597,6 +597,10 @@ structure RellichDifferenceData
   outgoing_difference :
     Sommerfeld n P.k (fun x => U.total x - V.total x)
 
+def RellichDifferenceClosure
+    {n : ℕ} (P : ExternalDirichletProblem n) : Prop :=
+  ∀ U V : ScatteringSolution P, RellichDifferenceData P U V
+
 theorem scattering_difference_is_sound_soft
     {n : ℕ} {P : ExternalDirichletProblem n}
     (U V : ScatteringSolution P) :
@@ -634,6 +638,14 @@ theorem rellich_unique_scattering
         ring
   exact ⟨htotal, hscattered⟩
 
+theorem rellichUnique_of_zero_kernel_and_difference_closure
+    {n : ℕ} {P : ExternalDirichletProblem n}
+    (R : RellichUniquenessCondition P)
+    (hClosure : RellichDifferenceClosure P) :
+    RellichUnique P := by
+  intro U V
+  exact (rellich_unique_scattering R (hClosure U V)).2
+
 theorem scattering_solution_total_eq_of_rellichUnique
     {n : ℕ} {P : ExternalDirichletProblem n}
     (hRellich : RellichUnique P) (U V : ScatteringSolution P) :
@@ -666,6 +678,16 @@ theorem exists_unique_scattering_solution_of_wellposed
   refine ⟨hExist, ?_⟩
   intro U V
   exact scattering_solution_eq_of_rellichUnique hUnique U V
+
+theorem exists_unique_scattering_solution_of_rellich_certificate
+    {n : ℕ} {P : ExternalDirichletProblem n}
+    (hExist : ExternalDirichletExistence P)
+    (R : RellichUniquenessCondition P)
+    (hClosure : RellichDifferenceClosure P) :
+    ExternalDirichletExistence P ∧
+      ∀ U V : ScatteringSolution P, U = V := by
+  exact exists_unique_scattering_solution_of_wellposed hExist
+    (rellichUnique_of_zero_kernel_and_difference_closure R hClosure)
 
 def ScatteringSolution.toPhysicalField
     {n : ℕ} {P : ExternalDirichletProblem n}

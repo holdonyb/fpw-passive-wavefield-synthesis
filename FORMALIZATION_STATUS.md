@@ -36,6 +36,8 @@
   Helmholtz、`ContDiffOn`、声软边界、Sommerfeld 与入射分解字段
 - `RellichUniquenessCondition` 零核证书下的差场唯一性引理，以及存在性加
   `RellichUnique` 得到的唯一散射解组合定理
+- `RellichDifferenceClosure` 将逐对差场分析输入汇总为 `RellichUnique`，再接入
+  外部 Dirichlet 的存在唯一性结论
 - 带外部散射解的 Runge 到被动实现合成和到原 `SynthesisWitness` 的投影
 - Lipschitz 不变量造成的闭性障碍定理，以及 `{0}` 不能任意逼近 `1` 的具体反例
 
