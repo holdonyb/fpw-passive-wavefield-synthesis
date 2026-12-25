@@ -23,6 +23,7 @@ open Passive
 #print axioms Passive.laplacian_planeWave
 #print axioms Passive.helmholtzEquation_planeWave
 #print axioms Passive.helmholtzEquation_planeWave2D
+#print axioms Passive.externalDirichletProblem_incident_helmholtz
 #print axioms Passive.helmholtz_target_field_is_smooth
 #print axioms Passive.helmholtz_target_jets_have_correct_value
 #print axioms Passive.helmholtz_target_jets_are_derivatives

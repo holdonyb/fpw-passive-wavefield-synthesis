@@ -27,6 +27,8 @@
 - 固定平面波的一阶、二阶方向导数与 Laplacian 计算，以及单位方向下在全空间
   满足 Helmholtz 方程的定理
 - 二维单位方向的固定平面波 Helmholtz 方程特例
+- 外部 Dirichlet 问题的单位入射方向字段，以及入射平面波在散射外域上的
+  Helmholtz 方程定理
 - 带这些条件的二维 Runge 逼近结构和声软球阵列实现结构
 - Helmholtz Runge 逼近到有限 jet 的推论，以及与被动球阵列的完整误差合成
 - 正波数下非零常数不能满足二维 Helmholtz 方程的形式化反例

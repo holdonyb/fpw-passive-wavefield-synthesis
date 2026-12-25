@@ -65,6 +65,9 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
 同时给出 `helmholtzEquation_planeWave2D`，通过二维算子桥接得到单位方向的
 二维特例。
 
+`ExternalDirichletProblem` 现显式要求 `direction_unit`，并由
+`externalDirichletProblem_incident_helmholtz` 将全空间平面波方程限制到散射外域。
+
 ## 低并发 clean replay
 
 命令：
@@ -95,3 +98,10 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
     PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1389440
     LEAN_PATH roots=8
     output=E:\Work\contexts\fpw-research\fpw-passive-wavefield-synthesis\clean-replay-20261225-190819
+
+加入 `direction_unit` 与外域入射方程定理后再次 clean replay 仍以退出码 0 完成，
+最新输出为：
+
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1397648
+    LEAN_PATH roots=8
+    output=E:\Work\contexts\fpw-research\fpw-passive-wavefield-synthesis\clean-replay-20261225-191329

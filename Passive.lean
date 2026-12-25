@@ -548,6 +548,18 @@ structure ExternalDirichletProblem (n : ℕ) where
   direction : Point n
   configuration : Configuration n
   frequency_pos : 0 < k
+  direction_unit : dot direction direction = 1
+
+def ExternalDirichletProblem.incident
+    {n : ℕ} (P : ExternalDirichletProblem n) : Point n → ℂ :=
+  planeWave P.k P.direction
+
+theorem externalDirichletProblem_incident_helmholtz
+    {n : ℕ} (P : ExternalDirichletProblem n) :
+    HelmholtzEquation P.k P.incident (exterior P.configuration) := by
+  intro x hx
+  exact helmholtzEquation_planeWave P.k P.direction P.direction_unit x
+    (Set.mem_univ x)
 
 structure ScatteringSolution {n : ℕ} (P : ExternalDirichletProblem n) where
   scattered : Point n → ℂ
