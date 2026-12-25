@@ -55,6 +55,9 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
 `laplacian2D_eq_laplacian`、`helmholtzEquation2D_iff` 桥接，避免二维接口与
 外部散射接口使用两套未关联的算子定义。两项桥接也纳入声明审计。
 
+另外证明了固定平面波的 `planeWave_contDiff`，使用 Mathlib 的复指数和实到复
+连续线性映射微分定理，未引入任何散射方程公理。
+
 ## 低并发 clean replay
 
 命令：
@@ -72,3 +75,9 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
     LEAN_PATH roots=8
 
 `Passive.lean`、`Audit.lean` 和源码扫描均以退出码 0 完成。
+
+加入 `planeWave_contDiff` 后再次 clean replay 仍以退出码 0 完成，最新输出为：
+
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1185912
+    LEAN_PATH roots=8
+    output=E:\Work\contexts\fpw-research\fpw-passive-wavefield-synthesis\clean-replay-20261225-184914

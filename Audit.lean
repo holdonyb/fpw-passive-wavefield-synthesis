@@ -15,6 +15,7 @@ open Passive
 #print axioms Passive.helmholtz_target_value_is_helmholtz
 #print axioms Passive.laplacian2D_eq_laplacian
 #print axioms Passive.helmholtzEquation2D_iff
+#print axioms Passive.planeWave_contDiff
 #print axioms Passive.helmholtz_target_field_is_smooth
 #print axioms Passive.helmholtz_target_jets_have_correct_value
 #print axioms Passive.helmholtz_target_jets_are_derivatives

@@ -1,6 +1,8 @@
 import Mathlib.Analysis.Complex.Exponential
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Const
@@ -415,6 +417,24 @@ theorem helmholtzEquation2D_iff
   constructor <;> intro h x hx
   · simpa [HelmholtzOperator, laplacian2D_eq_laplacian] using h x hx
   · simpa [HelmholtzOperator, laplacian2D_eq_laplacian] using h x hx
+
+theorem planeWave_contDiff (k : ℝ) (d : Point n) :
+    ContDiff ℝ 2 (planeWave k d) := by
+  unfold planeWave
+  apply Complex.contDiff_exp.comp
+  have hdot : ContDiff ℝ 2 (fun x : Point n => dot d x) := by
+    unfold dot
+    fun_prop
+  have hdotC : ContDiff ℝ 2 (fun x : Point n => (dot d x : ℂ)) :=
+    Complex.ofRealCLM.contDiff.comp hdot
+  have hk : ContDiff ℝ 2 (fun _ : Point n => (k : ℂ)) := contDiff_const
+  have hI : ContDiff ℝ 2 (fun _ : Point n => (Complex.I : ℂ)) := contDiff_const
+  have hmul : ContDiff ℝ 2 (fun x : Point n => (k : ℂ) * (dot d x : ℂ)) :=
+    hk.mul hdotC
+  have hfull : ContDiff ℝ 2
+      (fun x : Point n => Complex.I * ((k : ℂ) * (dot d x : ℂ))) :=
+    hI.mul hmul
+  exact hfull
 
 structure ExternalDirichletProblem (n : ℕ) where
   k : ℝ
