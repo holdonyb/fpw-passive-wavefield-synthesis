@@ -11,5 +11,10 @@ open Passive
 #print axioms Passive.cm_error_restricts_to_finite_jet
 #print axioms Passive.runge_2d_gives_finite_jet
 #print axioms Passive.runge_and_passive_2d
+#print axioms Passive.helmholtz_target_has_connected_complement
+#print axioms Passive.helmholtz_target_value_is_helmholtz
+#print axioms Passive.helmholtz_runge_gives_finite_jet
+#print axioms Passive.helmholtz_runge_and_sphere_realizer
+#print axioms Passive.nonzero_constant_not_helmholtz2D
 #print axioms Passive.not_uniformly_approximable_of_lipschitz_invariant
 #print axioms Passive.one_not_uniformly_approximable_by_zero

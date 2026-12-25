@@ -41,6 +41,10 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 
 恢复后再次运行 pwsh -NoProfile -File .\verify.ps1 已成功完成，输出为 PASS: build, direct replay, axiom audit, and source token scan。
 
+本轮又完成了 HelmholtzTarget2D、HelmholtzRunge2D、PassiveSphereRealizer2D
+及其误差合成定理，另有 nonzero_constant_not_helmholtz2D 反例。Passive.lean
+的直接源码重放已再次通过。
+
 ## 低并发 clean replay
 
 命令：
@@ -54,7 +58,7 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 
 实测输出：
 
-    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=656520
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=813160
     LEAN_PATH roots=8
 
 `Passive.lean`、`Audit.lean` 和源码扫描均以退出码 0 完成。

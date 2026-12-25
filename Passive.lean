@@ -1,6 +1,9 @@
 import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Const
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.List.Pairwise
@@ -360,5 +363,177 @@ def zeroRealizationObstruction :
 theorem one_not_uniformly_approximable_by_zero :
     ¬ UniformlyApproximable ({0} : Set ℝ) 1 :=
   not_uniformly_approximable_of_lipschitz_invariant zeroRealizationObstruction
+
+/-!
+## Explicit two-dimensional Helmholtz target conditions
+
+These structures expose the analytic obligations that were previously hidden
+behind a generic target predicate.  The equation is written with iterated
+real Fréchet derivatives.
+-/
+
+def directionalDerivative (i : Fin n) (u : Point n → ℂ) : Point n → ℂ :=
+  fun x => fderiv ℝ u x (Pi.single i 1)
+
+def secondDirectionalDerivative (i : Fin n) (u : Point n → ℂ) :
+    Point n → ℂ :=
+  directionalDerivative i (directionalDerivative i u)
+
+def laplacian2D (u : Point2 → ℂ) : Point2 → ℂ :=
+  fun x => secondDirectionalDerivative 0 u x +
+    secondDirectionalDerivative 1 u x
+
+def iteratedDirectionalDerivative (l : List (Fin n)) (u : Point n → ℂ) :
+    Point n → ℂ :=
+  l.foldr (fun i g => directionalDerivative i g) u
+
+def JetField.derivativeCompatible {n m : ℕ}
+    (u : Point n → ℂ) (J : JetField n m) : Prop :=
+  ∀ (a : JetIndex n m) (x : Point n),
+    J.jet a x = iteratedDirectionalDerivative a.1 u x
+
+def HelmholtzEquation2D (k : ℝ) (u : Point2 → ℂ) (Ω : Set Point2) : Prop :=
+  ∀ x ∈ Ω, laplacian2D u x + (k : ℂ) ^ 2 * u x = 0
+
+structure HelmholtzTarget2D (m : ℕ) (k : ℝ) where
+  carrier : Set Point2
+  neighborhood : Set Point2
+  field : Point2 → ℂ
+  jets : JetField 2 m
+  carrier_subset_neighborhood : carrier ⊆ neighborhood
+  neighborhood_open : IsOpen neighborhood
+  field_smooth : ContDiffOn ℝ 2 field neighborhood
+  complement_connected : IsConnected carrierᶜ
+  helmholtz : HelmholtzEquation2D k field neighborhood
+  value_compatibility : jets.value = field
+  jet_compatibility : JetField.derivativeCompatible field jets
+
+def HelmholtzTarget2D.nonempty {m : ℕ} {k : ℝ}
+    (T : HelmholtzTarget2D m k) : Prop :=
+  T.carrier.Nonempty
+
+structure HelmholtzRunge2D (m : ℕ) where
+  operator : HerglotzOperator 2 m
+  approximation :
+    ∀ (k : ℝ) (T : HelmholtzTarget2D m k) (η : ℝ), 0 < η →
+      ∃ a : Point2 → ℂ,
+        CmError T.carrier (operator.output a) T.jets η
+
+structure PassiveSphereRealizer2D
+    (m : ℕ) (R : HelmholtzRunge2D m) where
+  realize :
+    ∀ (k : ℝ) (d : Point2) (T : HelmholtzTarget2D m k)
+      (a : Point2 → ℂ) (η b₀ : ℝ), 0 < η → 0 < b₀ →
+      Nonempty
+        (SynthesisWitness 2 m k d T.carrier
+          (R.operator.output a) η b₀)
+
+theorem helmholtz_target_has_connected_complement
+    {m : ℕ} {k : ℝ} (T : HelmholtzTarget2D m k) :
+    IsConnected T.carrierᶜ :=
+  T.complement_connected
+
+theorem helmholtz_target_value_is_helmholtz
+    {m : ℕ} {k : ℝ} (T : HelmholtzTarget2D m k) :
+    HelmholtzEquation2D k T.field T.neighborhood :=
+  T.helmholtz
+
+theorem helmholtz_target_field_is_smooth
+    {m : ℕ} {k : ℝ} (T : HelmholtzTarget2D m k) :
+    ContDiffOn ℝ 2 T.field T.neighborhood :=
+  T.field_smooth
+
+theorem helmholtz_target_jets_have_correct_value
+    {m : ℕ} {k : ℝ} (T : HelmholtzTarget2D m k) :
+    T.jets.value = T.field :=
+  T.value_compatibility
+
+theorem helmholtz_target_jets_are_derivatives
+    {m : ℕ} {k : ℝ} (T : HelmholtzTarget2D m k) :
+    JetField.derivativeCompatible T.field T.jets :=
+  T.jet_compatibility
+
+theorem helmholtz_runge_gives_finite_jet
+    {m : ℕ} (R : HelmholtzRunge2D m)
+    {k : ℝ} {T : HelmholtzTarget2D m k}
+    {S : FiniteJetSample 2 m} {η : ℝ}
+    (hη : 0 < η) (hS : ∀ (q : JetIndex 2 m × Point2),
+      List.Mem q S → q.2 ∈ T.carrier) :
+    ∃ a : Point2 → ℂ,
+      FiniteJetError S (R.operator.output a) T.jets η := by
+  obtain ⟨a, ha⟩ := R.approximation k T η hη
+  exact ⟨a, cm_error_restricts_to_finite_jet ha hS⟩
+
+theorem helmholtz_runge_and_sphere_realizer
+    {m : ℕ} (R : HelmholtzRunge2D m)
+    (P : PassiveSphereRealizer2D m R)
+    {k : ℝ} {T : HelmholtzTarget2D m k}
+    (d : Point2) (ε b₀ : ℝ) (hε : 0 < ε) (hb₀ : 0 < b₀) :
+    Nonempty (SynthesisWitness 2 m k d T.carrier T.jets ε b₀) := by
+  have hhalf : 0 < ε / 2 := half_pos hε
+  obtain ⟨a, ha⟩ := R.approximation k T (ε / 2) hhalf
+  obtain ⟨w⟩ := P.realize k d T a (ε / 2) b₀ hhalf hb₀
+  refine ⟨{ configuration := w.configuration
+            clearance := w.clearance
+            physical := w.physical
+            fixed_incident := w.fixed_incident
+            sound_soft := w.sound_soft
+            approximation := ?_ }⟩
+  simpa [add_halves] using cm_error_triangle w.approximation ha
+
+def constantField2D (c : ℂ) : Point2 → ℂ :=
+  fun _ => c
+
+theorem constantField2D_laplacian_zero
+    {c : ℂ} :
+    laplacian2D (constantField2D c) = fun _ => 0 := by
+  have h0 : directionalDerivative 0 (constantField2D c) = fun _ => 0 := by
+    funext x
+    have hderiv : fderiv ℝ (fun _ : Point2 => c) x = 0 :=
+      fderiv_const_apply (𝕜 := ℝ) c
+    change (fderiv ℝ (fun _ : Point2 => c) x) (Pi.single 0 1) = 0
+    rw [hderiv]
+    simp
+  have h1 : directionalDerivative 1 (constantField2D c) = fun _ => 0 := by
+    funext x
+    have hderiv : fderiv ℝ (fun _ : Point2 => c) x = 0 :=
+      fderiv_const_apply (𝕜 := ℝ) c
+    change (fderiv ℝ (fun _ : Point2 => c) x) (Pi.single 1 1) = 0
+    rw [hderiv]
+    simp
+  have hzero (i : Fin 2) :
+      directionalDerivative i (fun _ : Point2 => (0 : ℂ)) = fun _ => 0 := by
+    funext x
+    have hderiv : fderiv ℝ (fun _ : Point2 => (0 : ℂ)) x = 0 :=
+      fderiv_const_apply (𝕜 := ℝ) (0 : ℂ)
+    change (fderiv ℝ (fun _ : Point2 => (0 : ℂ)) x) (Pi.single i 1) = 0
+    rw [hderiv]
+    simp
+  have hsecond0 :
+      secondDirectionalDerivative 0 (constantField2D c) = fun _ => 0 := by
+    unfold secondDirectionalDerivative
+    rw [h0, hzero]
+  have hsecond1 :
+      secondDirectionalDerivative 1 (constantField2D c) = fun _ => 0 := by
+    unfold secondDirectionalDerivative
+    rw [h1, hzero]
+  funext x
+  simp only [laplacian2D, congrFun hsecond0 x, congrFun hsecond1 x,
+    zero_add]
+
+theorem nonzero_constant_not_helmholtz2D
+    {k : ℝ} (hk : 0 < k) {c : ℂ} (hc : c ≠ 0)
+    {Ω : Set Point2} (hΩ : Ω.Nonempty) :
+    ¬ HelmholtzEquation2D k (constantField2D c) Ω := by
+  intro h
+  obtain ⟨x, hx⟩ := hΩ
+  have heq := h x hx
+  rw [constantField2D_laplacian_zero] at heq
+  simp only [zero_add] at heq
+  have hk0 : (k : ℂ) ≠ 0 := by
+    exact_mod_cast (ne_of_gt hk)
+  have hksq : (k : ℂ) ^ 2 ≠ 0 := pow_ne_zero 2 hk0
+  exact hc (by
+    apply (mul_eq_zero.mp heq).resolve_left hksq)
 
 end Passive
