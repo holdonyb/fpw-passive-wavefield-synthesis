@@ -68,7 +68,7 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
 
 实测输出：
 
-    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1161944
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1169800
     LEAN_PATH roots=8
 
 `Passive.lean`、`Audit.lean` 和源码扫描均以退出码 0 完成。
