@@ -13,6 +13,8 @@ open Passive
 #print axioms Passive.runge_and_passive_2d
 #print axioms Passive.helmholtz_target_has_connected_complement
 #print axioms Passive.helmholtz_target_value_is_helmholtz
+#print axioms Passive.laplacian2D_eq_laplacian
+#print axioms Passive.helmholtzEquation2D_iff
 #print axioms Passive.helmholtz_target_field_is_smooth
 #print axioms Passive.helmholtz_target_jets_have_correct_value
 #print axioms Passive.helmholtz_target_jets_are_derivatives

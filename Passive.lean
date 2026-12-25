@@ -404,6 +404,18 @@ def HelmholtzOperator (k : ℝ) (u : Point n → ℂ) : Point n → ℂ :=
 def HelmholtzEquation (k : ℝ) (u : Point n → ℂ) (Ω : Set (Point n)) : Prop :=
   ∀ x ∈ Ω, HelmholtzOperator k u x = 0
 
+theorem laplacian2D_eq_laplacian (u : Point2 → ℂ) :
+    laplacian2D u = laplacian u := by
+  funext x
+  simp [laplacian2D, laplacian, Fin.sum_univ_two]
+
+theorem helmholtzEquation2D_iff
+    (k : ℝ) (u : Point2 → ℂ) (Ω : Set Point2) :
+    HelmholtzEquation2D k u Ω ↔ HelmholtzEquation k u Ω := by
+  constructor <;> intro h x hx
+  · simpa [HelmholtzOperator, laplacian2D_eq_laplacian] using h x hx
+  · simpa [HelmholtzOperator, laplacian2D_eq_laplacian] using h x hx
+
 structure ExternalDirichletProblem (n : ℕ) where
   k : ℝ
   direction : Point n

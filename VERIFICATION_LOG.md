@@ -51,6 +51,10 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只使用这些显式
 字段完成逻辑组合，Green 恒等式、Rellich 引理和实际散射存在性仍标为外部分析依赖。
 
+随后补充了泛型 `HelmholtzOperator` 与二维 `HelmholtzEquation2D` 的
+`laplacian2D_eq_laplacian`、`helmholtzEquation2D_iff` 桥接，避免二维接口与
+外部散射接口使用两套未关联的算子定义。两项桥接也纳入声明审计。
+
 ## 低并发 clean replay
 
 命令：
