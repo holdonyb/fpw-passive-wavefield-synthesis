@@ -436,6 +436,113 @@ theorem planeWave_contDiff (k : ℝ) (d : Point n) :
     hI.mul hmul
   exact hfull
 
+theorem hasFDerivAt_dot {n : ℕ} (d : Point n) (x : Point n) :
+    HasFDerivAt (dot d)
+      (∑ i, (d i) • (ContinuousLinearMap.proj i : Point n →L[ℝ] ℝ)) x := by
+  unfold dot
+  apply HasFDerivAt.fun_sum
+  intro i hi
+  simpa [smul_eq_mul] using (hasFDerivAt_apply i x).const_mul (d i)
+
+theorem hasFDerivAt_planeWave {n : ℕ} (k : ℝ) (d : Point n) (x : Point n) :
+    HasFDerivAt (planeWave k d)
+      (Complex.exp (Complex.I * (k * dot d x : ℂ)) •
+        (Complex.I • ((k : ℂ) •
+          (Complex.ofRealCLM.comp
+            (∑ i, (d i) • (ContinuousLinearMap.proj i : Point n →L[ℝ] ℝ))))) ) x := by
+  unfold planeWave
+  apply HasFDerivAt.cexp
+  have hdot := hasFDerivAt_dot d x
+  have hdotC := Complex.ofRealCLM.hasFDerivAt.comp x hdot
+  have hmulK := hdotC.const_mul (k : ℂ)
+  have hmulI := hmulK.const_mul Complex.I
+  simpa [smul_smul, mul_assoc] using hmulI
+
+theorem directionalDerivative_planeWave {n : ℕ} (k : ℝ) (d : Point n)
+    (i : Fin n) (x : Point n) :
+    directionalDerivative i (planeWave k d) x =
+      (Complex.I * (k : ℂ) * (d i)) * planeWave k d x := by
+  unfold directionalDerivative
+  rw [(hasFDerivAt_planeWave k d x).fderiv]
+  simp only [smul_apply, ContinuousLinearMap.comp_apply]
+  have hsum :
+      (∑ j, (d j) • (ContinuousLinearMap.proj j : Point n →L[ℝ] ℝ))
+        (Pi.single i 1) = d i := by
+    classical
+    simp only [sum_apply, smul_apply, ContinuousLinearMap.proj_apply]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j hj hji
+      simp [Pi.single_eq_of_ne hji]
+    · intro hi
+      simp at hi
+  rw [hsum]
+  simp [planeWave, smul_eq_mul, mul_assoc, mul_left_comm, mul_comm]
+
+theorem secondDirectionalDerivative_planeWave {n : ℕ} (k : ℝ) (d : Point n)
+    (i : Fin n) (x : Point n) :
+    secondDirectionalDerivative i (planeWave k d) x =
+      ((Complex.I * (k : ℂ) * (d i)) ^ 2) * planeWave k d x := by
+  have hfirst : directionalDerivative i (planeWave k d) =
+      fun y => (Complex.I * (k : ℂ) * (d i)) * planeWave k d y := by
+    funext y
+    exact directionalDerivative_planeWave k d i y
+  unfold secondDirectionalDerivative
+  rw [hfirst]
+  unfold directionalDerivative
+  have hderiv := (hasFDerivAt_planeWave k d x).const_mul
+    (Complex.I * (k : ℂ) * (d i))
+  rw [hderiv.fderiv]
+  simp only [smul_apply, ContinuousLinearMap.comp_apply]
+  have hsum :
+      (∑ j, (d j) • (ContinuousLinearMap.proj j : Point n →L[ℝ] ℝ))
+        (Pi.single i 1) = d i := by
+    classical
+    simp only [sum_apply, smul_apply, ContinuousLinearMap.proj_apply]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro j hj hji
+      simp [Pi.single_eq_of_ne hji]
+    · intro hi
+      simp at hi
+  rw [hsum]
+  simp [planeWave, smul_eq_mul, mul_assoc, mul_left_comm, mul_comm, pow_two]
+
+theorem laplacian_planeWave {n : ℕ} (k : ℝ) (d : Point n) :
+    laplacian (planeWave k d) =
+      fun x => -(k : ℂ) ^ 2 * (dot d d : ℂ) * planeWave k d x := by
+  funext x
+  simp only [laplacian, secondDirectionalDerivative_planeWave]
+  rw [← Finset.sum_mul]
+  congr 1
+  rw [show (dot d d : ℂ) =
+      ∑ i, ((d i * d i : ℝ) : ℂ) by
+        simp [dot, Complex.ofReal_sum]]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  push_cast
+  calc
+    (Complex.I * (k : ℂ) * (d i : ℂ)) ^ 2 =
+        (Complex.I * Complex.I) * (k : ℂ) ^ 2 * (d i : ℂ) ^ 2 := by ring
+    _ = -(k : ℂ) ^ 2 * ((d i : ℂ) * (d i : ℂ)) := by
+      rw [Complex.I_mul_I]
+      ring
+
+theorem helmholtzEquation_planeWave {n : ℕ} (k : ℝ) (d : Point n)
+    (hunit : dot d d = 1) :
+    HelmholtzEquation k (planeWave k d) Set.univ := by
+  intro x hx
+  rw [HelmholtzOperator, laplacian_planeWave]
+  rw [hunit]
+  norm_num
+
+theorem helmholtzEquation_planeWave2D (k : ℝ) (d : Point2)
+    (hdir : UnitDirection2D d) :
+    HelmholtzEquation2D k (planeWave k d) Set.univ := by
+  rw [helmholtzEquation2D_iff]
+  exact helmholtzEquation_planeWave k d hdir
+
 structure ExternalDirichletProblem (n : ℕ) where
   k : ℝ
   direction : Point n

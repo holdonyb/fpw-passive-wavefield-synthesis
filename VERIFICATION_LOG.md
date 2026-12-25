@@ -58,6 +58,13 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
 另外证明了固定平面波的 `planeWave_contDiff`，使用 Mathlib 的复指数和实到复
 连续线性映射微分定理，未引入任何散射方程公理。
 
+在此基础上又闭合了 `hasFDerivAt_dot`、`hasFDerivAt_planeWave`、两个方向导数、
+`laplacian_planeWave` 以及 `helmholtzEquation_planeWave`。后者只需
+`dot d d = 1`，即可在 `Set.univ` 上得到固定平面波满足泛型 Helmholtz 方程，
+并已纳入声明审计。
+同时给出 `helmholtzEquation_planeWave2D`，通过二维算子桥接得到单位方向的
+二维特例。
+
 ## 低并发 clean replay
 
 命令：
@@ -81,3 +88,10 @@ Runge 加外部被动 realization 的合成均已加入 `Audit.lean`。Lean 只�
     PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1185912
     LEAN_PATH roots=8
     output=E:\Work\contexts\fpw-research\fpw-passive-wavefield-synthesis\clean-replay-20261225-184914
+
+加入平面波一阶、二阶导数和 Helmholtz 方程定理后再次 clean replay 仍以退出码 0
+完成，最新输出为：
+
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=1389440
+    LEAN_PATH roots=8
+    output=E:\Work\contexts\fpw-research\fpw-passive-wavefield-synthesis\clean-replay-20261225-190819

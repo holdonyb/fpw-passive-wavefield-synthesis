@@ -24,6 +24,9 @@
 - 二维目标场的 `ContDiffOn` 平滑性和 jet 与迭代方向导数相容条件
 - 泛型 `HelmholtzOperator` 与二维 Laplacian 方程之间的可验证等价桥接
 - 固定平面波在任意有限维点空间上的 `ContDiff ℝ 2` 正则性
+- 固定平面波的一阶、二阶方向导数与 Laplacian 计算，以及单位方向下在全空间
+  满足 Helmholtz 方程的定理
+- 二维单位方向的固定平面波 Helmholtz 方程特例
 - 带这些条件的二维 Runge 逼近结构和声软球阵列实现结构
 - Helmholtz Runge 逼近到有限 jet 的推论，以及与被动球阵列的完整误差合成
 - 正波数下非零常数不能满足二维 Helmholtz 方程的形式化反例
