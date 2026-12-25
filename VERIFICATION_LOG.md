@@ -30,6 +30,14 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 
 本轮二维扩展新增并通过源文件重放的声明包括离散 Herglotz 求和、有限 jet 误差限制、二维 Runge 接口、有限 jet 推论和 Runge 加被动实现的合成定理。Audit.lean 已加入这些声明的 print axioms 检查。
 
+本轮主定理量词审计新增了 `LipschitzInvariantObstruction`、
+`not_uniformly_approximable_of_lipschitz_invariant` 和
+`one_not_uniformly_approximable_by_zero`。它们证明了闭不变量集合不能逼近
+不变量非零目标，作为删除物理可达条件后的无条件替代反例。Audit.lean 已加入
+这两个反例定理的 `print axioms` 检查。论文中的非零常数和厚球壳出射基本解
+反例已写入 `UNCONDITIONAL_BOUNDARY.md`，对应 PDE 通量和延拓步骤仍明确标为
+外部分析内容。
+
 
 恢复后再次运行 pwsh -NoProfile -File .\verify.ps1 已成功完成，输出为 PASS: build, direct replay, axiom audit, and source token scan。
 
@@ -46,7 +54,7 @@ lake --no-ansi --wfail build Passive 已成功完成。Passive.lean 的直接 Le
 
 实测输出：
 
-    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=542232
+    PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=656520
     LEAN_PATH roots=8
 
 `Passive.lean`、`Audit.lean` 和源码扫描均以退出码 0 完成。

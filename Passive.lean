@@ -299,4 +299,66 @@ theorem runge_and_passive_2d
             approximation := ?_ }⟩
   simpa [add_halves] using cm_error_triangle w.approximation ha
 
+/-!
+## An unconditional boundary for any proposed main theorem
+
+The physical theorem cannot quantify over arbitrary targets without an
+admissibility hypothesis.  The following metric lemma is an unconditional
+formal obstruction.  A continuous (1-Lipschitz) invariant that vanishes on
+all realizable values prevents approximation of a target on which it is
+nonzero.  The shell-flux argument in the manuscript is an analytic instance
+of this pattern, while `one_not_uniformly_approximable_by_zero` is a fully
+closed concrete counterexample to an unrestricted approximation statement.
+-/
+
+def UniformlyApproximable {X : Type} [PseudoMetricSpace X]
+    (realizable : Set X) (target : X) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ u ∈ realizable, dist u target < ε
+
+structure LipschitzInvariantObstruction {X : Type} [PseudoMetricSpace X]
+    (realizable : Set X) (target : X) where
+  invariant : X → ℝ
+  lipschitz : ∀ x y, |invariant x - invariant y| ≤ dist x y
+  realized_zero : ∀ x, x ∈ realizable → invariant x = 0
+  target_nonzero : invariant target ≠ 0
+
+theorem not_uniformly_approximable_of_lipschitz_invariant
+    {X : Type} [PseudoMetricSpace X]
+    {realizable : Set X} {target : X}
+    (h : LipschitzInvariantObstruction realizable target) :
+    ¬ UniformlyApproximable realizable target := by
+  intro ha
+  let δ : ℝ := |h.invariant target| / 2
+  have hδ : 0 < δ := half_pos (abs_pos.mpr h.target_nonzero)
+  obtain ⟨u, hu, hdist⟩ := ha δ hδ
+  have hbound := h.lipschitz u target
+  have htarget : |h.invariant target| ≤ dist u target := by
+    calc
+      |h.invariant target| = |h.invariant u - h.invariant target| := by
+        rw [h.realized_zero u hu]
+        simp
+      _ ≤ dist u target := hbound
+  have hlt : dist u target < |h.invariant target| := by
+    calc
+      dist u target < δ := hdist
+      _ < |h.invariant target| := by
+        dsimp [δ]
+        linarith [abs_pos.mpr h.target_nonzero]
+  exact (not_lt_of_ge htarget) hlt
+
+def zeroRealizationObstruction :
+    LipschitzInvariantObstruction ({0} : Set ℝ) 1 where
+  invariant := id
+  lipschitz := by
+    intro x y
+    simp [id, Real.dist_eq]
+  realized_zero := by
+    intro x hx
+    simpa using hx
+  target_nonzero := by norm_num
+
+theorem one_not_uniformly_approximable_by_zero :
+    ¬ UniformlyApproximable ({0} : Set ℝ) 1 :=
+  not_uniformly_approximable_of_lipschitz_invariant zeroRealizationObstruction
+
 end Passive

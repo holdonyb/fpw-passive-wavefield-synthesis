@@ -4,6 +4,7 @@
 
 - 研究稿：`paper/proof.zh.md`
 - HTML 阅读版：`paper/proof.zh.html`
+- 无条件边界与反例：`UNCONDITIONAL_BOUNDARY.md`
 - Lean 4：Passive.lean 核心模块已建立并通过构建
 - 外部同行评审：尚无
 - 当前范围：任意固定维数的局部逼近、等半径阵列、有限点相容导数插值和孔洞限制，均以研究稿中的假设为准
@@ -19,10 +20,20 @@
 - 任意有限点和有限 jet 采样集的误差限制定理
 - 带明确目标解谓词的二维 Runge 逼近接口
 - Runge 逼近误差与被动实现误差的二维合成定理
+- Lipschitz 不变量造成的闭性障碍定理，以及 `{0}` 不能任意逼近 `1` 的具体反例
+
+## 主定理的量词审计
+
+论文定理 1 不是无条件定理。`K` 的补集连通和目标在 `K` 邻域内满足
+Helmholtz 方程是必要的量词条件。论文第 8 节的非零常数反例否定了任意连续
+目标版本，第 9.2 节的厚球壳与出射基本解反例否定了删除补集连通和孔洞约束
+的版本。上述物理反例的 PDE、Green 恒等式和通量估计尚未在 Mathlib 中形式化。
+当前可无条件闭合的替代主张是 `synthesis_from_analytic_interfaces`，它从
+显式 `HerglotzApproximation` 与 `PassiveRealization` 字段推出 `LocalSynthesis`。
 
 ## 未形式化的外部分析依赖
 
-二维 RungeApproximation2D 的 approximation 字段仍是外部 PDE 密度结论。当前源码已经证明它如何推出有限 jet 逼近，以及如何和被动实现接口合成 LocalSynthesis。连续 Herglotz 积分、Helmholtz 方程保持性、补集连通下的 Runge 密度、Fourier–Bessel 截断、无限维边界积分方程可逆性、全部角模估计、多重散射误差、声软小球容量渐近、球面抽样算子估计、外部 Dirichlet 问题适定性和 Rellich 唯一性仍未形式化。这些内容在当前 Mathlib 依赖中没有现成的 Helmholtz 散射库，源码未声明任何 axiom 或使用 sorry。
+二维 RungeApproximation2D 的 approximation 字段仍是外部 PDE 密度结论。当前源码已经证明它如何推出有限 jet 逼近，以及如何和被动实现接口合成 LocalSynthesis。连续 Herglotz 积分、Helmholtz 方程保持性、补集连通下的 Runge 密度、Fourier–Bessel 截断、无限维边界积分方程可逆性、全部角模估计、多重散射误差、声软小球容量渐近、球面抽样算子估计、外部 Dirichlet 问题适定性、Rellich 唯一性和厚球壳通量反例仍未形式化。这些内容在当前 Mathlib 依赖中没有现成的 Helmholtz 散射库，源码未声明任何 axiom 或使用 sorry。
 
 ## 验证命令
 

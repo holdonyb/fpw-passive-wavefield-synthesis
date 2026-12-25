@@ -11,3 +11,5 @@ open Passive
 #print axioms Passive.cm_error_restricts_to_finite_jet
 #print axioms Passive.runge_2d_gives_finite_jet
 #print axioms Passive.runge_and_passive_2d
+#print axioms Passive.not_uniformly_approximable_of_lipschitz_invariant
+#print axioms Passive.one_not_uniformly_approximable_by_zero
