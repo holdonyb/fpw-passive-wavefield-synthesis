@@ -1,5 +1,5 @@
 import Passive.FluxGap
-import Passive.Rellich
+import Passive.Dirichlet
 import Mathlib.Analysis.Normed.Module.Connected
 
 open Passive
@@ -1662,3 +1662,150 @@ end FullRegression
 #print axioms Passive.exterior_unique
 #print axioms Passive.exterior_jets
 #print axioms Passive.synthesis_every_solution
+
+-- Passive/Paired.lean
+#print axioms Passive.Boundary.Paired
+#print axioms Passive.Boundary.shift_onto
+#print axioms Passive.Boundary.resolve
+#print axioms Passive.Boundary.Paired.add
+#print axioms Passive.Boundary.Paired.sum
+#print axioms Passive.Boundary.listPair
+#print axioms Passive.Boundary.Paired.entry
+#print axioms Passive.Boundary.Paired.matrix
+
+-- Passive/DualKernel.lean
+#print axioms Passive.Boundary.Kernel
+#print axioms Passive.Boundary.flip
+#print axioms Passive.Boundary.flip_apply
+#print axioms Passive.Boundary.dual
+#print axioms Passive.Boundary.dual_comm
+#print axioms Passive.Boundary.dual_add
+#print axioms Passive.Boundary.dual_add_right
+#print axioms Passive.Boundary.dual_sub
+#print axioms Passive.Boundary.dual_sub_right
+#print axioms Passive.Boundary.dual_bound
+#print axioms Passive.Boundary.applyK
+#print axioms Passive.Boundary.applyK_eval
+#print axioms Passive.Boundary.applyK_sub
+#print axioms Passive.Boundary.applyK_diff
+#print axioms Passive.Boundary.applyK_bound
+#print axioms Passive.Boundary.applyK_dual
+
+-- Passive/KernelRange.lean
+#print axioms Passive.Boundary.separate
+#print axioms Passive.Boundary.separable_rank
+#print axioms Passive.Boundary.applyK_paired
+#print axioms Passive.Boundary.symmetric_paired
+
+-- Passive/SelfKernel.lean
+#print axioms Passive.Boundary.data
+#print axioms Passive.Boundary.never_zero
+#print axioms Passive.Boundary.capKernel
+#print axioms Passive.Boundary.tail
+#print axioms Passive.Boundary.tail_small
+#print axioms Passive.Boundary.tail_split
+#print axioms Passive.Boundary.cap_diff
+#print axioms Passive.Boundary.selfPart
+#print axioms Passive.Boundary.self_paired
+
+-- Passive/TraceSpace.lean
+#print axioms Passive.Boundary.traces
+#print axioms Passive.Boundary.crossKernel
+#print axioms Passive.Boundary.correction
+#print axioms Passive.Boundary.correction_paired
+#print axioms Passive.Boundary.edgeMap
+#print axioms Passive.Boundary.edgeMap_paired
+#print axioms Passive.Boundary.edgeMap_mem
+
+-- Passive/SingleField.lean
+#print axioms Passive.Boundary.away
+#print axioms Passive.Boundary.away_open
+#print axioms Passive.Boundary.outer_away
+#print axioms Passive.Boundary.sep_pos
+#print axioms Passive.Boundary.mono
+#print axioms Passive.Boundary.mono_family
+#print axioms Passive.Boundary.single
+#print axioms Passive.Boundary.single_reg
+#print axioms Passive.Boundary.single_out
+#print axioms Passive.Boundary.single_D
+#print axioms Passive.Boundary.single_D_int
+#print axioms Passive.Boundary.single_int
+#print axioms Passive.Boundary.field
+#print axioms Passive.Boundary.field_reg
+#print axioms Passive.Boundary.field_out
+#print axioms Passive.Boundary.inner
+#print axioms Passive.Boundary.inner_open
+#print axioms Passive.Boundary.inner_away
+#print axioms Passive.Boundary.interior_pole
+#print axioms Passive.Boundary.interior_zero
+
+-- Passive/MirrorPoint.lean
+#print axioms Passive.Boundary.scale
+#print axioms Passive.Boundary.reflect
+#print axioms Passive.Boundary.scale_pos
+#print axioms Passive.Boundary.scale_lt
+#print axioms Passive.Boundary.reflect_len
+#print axioms Passive.Boundary.reflect_dist
+#print axioms Passive.Boundary.reflect_inside
+#print axioms Passive.Boundary.rim_outside
+#print axioms Passive.Boundary.away_inner
+#print axioms Passive.Boundary.spatial
+#print axioms Passive.Boundary.outside_event
+#print axioms Passive.Boundary.spatial_id
+#print axioms Passive.Boundary.spatial_scale
+#print axioms Passive.Boundary.spatial_reflect
+#print axioms Passive.Boundary.rim_cont
+#print axioms Passive.Boundary.rim_lim
+#print axioms Passive.Boundary.reflect_lim
+#print axioms Passive.Boundary.spatial_close
+#print axioms Passive.Boundary.spatial_ne
+#print axioms Passive.Boundary.rim_coord
+
+-- Passive/MirrorValue.lean
+#print axioms Passive.Boundary.mirror_bound
+#print axioms Passive.Boundary.mirror_limit
+
+-- Passive/AnnihilatorField.lean
+#print axioms Passive.Boundary.vanish_at
+#print axioms Passive.Boundary.rest
+#print axioms Passive.Boundary.rest_eq
+#print axioms Passive.Boundary.rest_reg
+#print axioms Passive.Boundary.field_zero
+
+-- Passive/MirrorSlope.lean
+#print axioms Passive.Boundary.pow_n_split
+#print axioms Passive.Boundary.pow_pred_split
+#print axioms Passive.Boundary.radial_factor
+#print axioms Passive.Boundary.ray_factor
+#print axioms Passive.Boundary.slope_eq
+#print axioms Passive.Boundary.mirror_poisson
+#print axioms Passive.Boundary.mirror_weak
+#print axioms Passive.Boundary.slope
+#print axioms Passive.Boundary.jump
+#print axioms Passive.Boundary.kernel_jump
+#print axioms Passive.Boundary.slope_avg
+#print axioms Passive.Boundary.slope_int
+#print axioms Passive.Boundary.jump_error_eq
+
+-- Passive/JumpLimit.lean
+#print axioms Passive.Boundary.amp_diff
+#print axioms Passive.Boundary.jump_limit
+#print axioms Passive.Boundary.smooth_jump
+#print axioms Passive.Boundary.spatial_zone
+#print axioms Passive.Boundary.slope_of_sum_zero
+#print axioms Passive.Boundary.density_zero
+
+-- Passive/TraceProblem.lean
+#print axioms Passive.Boundary.trace_surjective
+#print axioms Passive.Boundary.solve_data
+#print axioms Passive.Boundary.trace_unique
+
+-- Passive/Dirichlet.lean
+#print axioms Passive.Boundary.apart_of_disjoint
+#print axioms Passive.Boundary.indexed
+#print axioms Passive.Boundary.indexed_mem
+#print axioms Passive.Boundary.indexed_zone
+#print axioms Passive.Boundary.smooth_existence
+#print axioms Passive.exterior_existence
+#print axioms Passive.exists_unique_scattering_solution
+#print axioms Passive.exterior_smooth

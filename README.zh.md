@@ -19,7 +19,9 @@ example (n m : ℕ) (hn : 2 ≤ n) :
 - [被动实现的完整证明](paper/synthesis.zh.md)给出 `Passive.Physical.realization`。先构造远处小球的出射场，再用压缩映射精确解出所构造球阵的边界方程。任意给定的有限波包均可实现到指定误差。
 - `Passive.local_synthesis` 组合这两步。密度、外域存在性和唯一性都无需作为合成的前提。
 
-## 外域唯一性与孔洞
+## 外域解的存在性、唯一性与孔洞
+
+[任意给定有限球阵的存在性](Passive/Dirichlet.lean)对所有 $n\ge2$、$k>0$ 成立，包括空阵。`Passive.exterior_existence`、`Passive.exists_unique_scattering_solution` 及 `Passive.exterior_smooth` 分别给出存在性、外域唯一解和外域光滑性。索引形式下，[任意连续复边值](Passive/TraceProblem.lean)也有出射解。无需小半径、非共振条件或边界法导数迹，详见[完整证明](paper/dirichlet.zh.md)。
 
 [外域唯一性](Passive/Rellich.lean)适用于 $n\ge 2$ 下任意给定的有限不交球阵。满足外侧连续零迹的出射齐次解必为零，无需另设边界导数迹或远场展开。对合成选出的阵列，`Passive.synthesis_every_solution` 同时保证存在解和**每个解**都达到同样的导数误差要求。
 
@@ -29,7 +31,7 @@ example (n m : ℕ) (hn : 2 ≤ n) :
 
 撤回旧版接口足以验证物理解的判断。此次沿用修订版 41cf8ad 的[物理定义](Passive.lean)，要求从外域连续到边界，并直接从总场计算导数。详见[形式化状态与反例回归](FORMALIZATION_STATUS.md)和[不可删除的条件](UNCONDITIONAL_BOUNDARY.md)。
 
-[原研究稿](paper/proof.zh.md)及其 [HTML 阅读版](paper/proof.zh.html)还讨论等半径共球面、面积和间距控制、有限点精确插值及一般孔洞在固定小净空下的完整闭包刻画。这些加强结论尚未在 Lean 中证明。形式化构造允许多层阵列和层间不同半径，没有给出数值算法的复杂度保证，也没有推出任意指定障碍的外域适定性。
+[原研究稿](paper/proof.zh.md)及其 [HTML 阅读版](paper/proof.zh.html)还讨论等半径共球面、面积和间距控制、有限点精确插值及一般孔洞在固定小净空下的完整闭包刻画。这些加强结论尚未在 Lean 中证明。形式化构造允许多层阵列和层间不同半径，没有给出数值算法的复杂度保证。
 
 ## 验证
 

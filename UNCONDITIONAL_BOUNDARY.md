@@ -9,7 +9,7 @@
 1. [已证明的离散 Runge 定理](paper/runge.zh.md) 以固定入射加同波数有限单位方向波和逼近局部目标，覆盖所有请求的导数。
 2. [已证明的被动实现](paper/synthesis.zh.md)用原固定入射和指定正净空，构造有限个被动声软球的真实总场，任意精度逼近该中间场。
 
-[总定理](Passive/Synthesis.lean)在允许的维数下给出了两个原分析输入和局部合成。`Passive.Runge.synthesis_iff_realization` 另证第二步与完整局部合成等价。它表明第二步必须给出独立构造。
+[总定理](Passive/Synthesis.lean)在允许的维数下给出了两个原分析输入和局部合成。`Passive.Runge.synthesis_iff_realization` 另证第二步与完整局部合成等价。因此，保留第二步作为假设会保留完整的合成难点。
 
 把定理 1 改成“任意紧集、任意连续目标、任意孔洞都可逼近”会得到假命题。
 下面的两个反例是严格的数学障碍。
@@ -65,4 +65,4 @@ K=\{x\in\mathbb R^n:a\le |x|\le b\},\qquad 0<a<b,
 
 物理合成的两个条件定理为 `synthesis_from_analytic_interfaces` 和 `runge_and_passive_2d`。现在可用 `Passive.Runge.herglotz` 和 `Passive.Physical.realization` 消去两项输入。形式化的局部合成使用 `Passive.local_synthesis`。第一个反例的一般分布论证、第二个反例中零通量并不足够的加强仍属书面论证。旧版任意目标接口与可独立赋值的导数表已移除。具体假设见 [形式化状态](FORMALIZATION_STATUS.md)。
 
-[齐次零核定理](Passive/Rellich.lean)已对任意有限不交球阵给出证明。由此，`rellichUnique_of_zero_kernel` 推出同一障碍和入射下的解在外域相等。差场方程、辐射条件与连续零迹已在 Lean 中证明。合成给出了所选球阵的解。任意预先指定阵列的外域存在性仍需另证。球内的任意延拓不涉及外域唯一性。
+[齐次零核定理](Passive/Rellich.lean)已对任意有限不交球阵给出证明。由此，`rellichUnique_of_zero_kernel` 推出同一障碍和入射下的解在外域相等。差场方程、辐射条件与连续零迹已在 Lean 中证明。[任意给定有限不交球阵的外域存在性](paper/dirichlet.zh.md)也已证明，涵盖所有正波数与允许的维数。球内的任意延拓不涉及外域唯一性。

@@ -1,5 +1,14 @@
 # Lean 验证日志
 
+## 2026 年 12 月 26 日 · 任意指定的有限球阵
+
+相对 ab52af6 新增 13 个模块。沿用 41cf8ad 的 [Passive.lean](Passive.lean)，把原始列表转换为索引族时保持成员条件和整个开外域。见[外域存在性证明](paper/dirichlet.zh.md)。
+
+- [TraceProblem](Passive/TraceProblem.lean) 对每个正频率、每个维数 $n\ge2$ 和每个有限的互不相交闭球族，给出任意连续边值的出射解及开外域唯一性。[Dirichlet](Passive/Dirichlet.lean) 对原始入射问题给出存在性、外域唯一性和光滑性。没有要求试探层势算子本身可逆。
+- `verify.ps1` 普通构建完成 2,956 项任务。与 `replay-clean.ps1` 的单线程新目录重编译分别通过同一批 1,442 项具名声明检查，较前版增加 121 项。项目有 103 份 Lean 文件，依赖公理限于 `propext`、`Classical.choice`、`Quot.sound`。新目录重编译复用了所锁定的项目外依赖缓存。
+- 独立运行 `leanchecker -v --fresh Passive.Dirichlet` 通过。另行重编译 `TraceProblem`、`Dirichlet` 所得两个对象逐字节一致。对 15 个根声明的依赖遍历涉及 57,458 个不同常量，包含 47 个不透明声明的定义体。没有发现依赖可达的未检查或部分定义。编译器生成的递归辅助常量不在这 15 个根的依赖中。
+- 两项反向检查分别验证了内核会拒绝以 `True.intro` 证明 `False`，以及依赖审查会识别隐藏在不透明定义后的额外公理。以上证据依赖本机 Lean 4.31.0，未重新编译 mathlib 全部源码。
+
 ## 2026 年 12 月 26 日 · 外域唯一性与孔洞
 
 相对 0829d0c 新增 29 个模块，沿用 41cf8ad 的 [Passive.lean](Passive.lean)。三项结果均要求 $n\ge 2$。详见[外域证明](paper/exterior.zh.md)。

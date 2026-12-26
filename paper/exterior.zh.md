@@ -9,7 +9,7 @@
 | 任意紧集在足够大净空下的可达闭包等于自由波包闭包 | [threshold、all_clearances_iff](../Passive/Closure.lean) |
 | 任意厚球壳上都有一个光滑局部目标，与所有允许声软场的函数值隔着统一正误差，即使可在孔中放球 | [shell_value_gap、shell_obstruction_all_clearances](../Passive/FluxGap.lean) |
 
-零核证明只要求外域 $C^2$、Helmholtz 方程、边界上的外侧连续零迹和方向一致的 Sommerfeld 条件。它不假设梯度在边界存在极限，也不要求事先知道远场展开。证明唯一性并未解决任意预先指定球阵的存在性。合成使用的球阵则已有显式存在性构造。
+零核证明只要求外域 $C^2$、Helmholtz 方程、边界上的外侧连续零迹和方向一致的 Sommerfeld 条件。它不假设梯度在边界存在极限，也不要求事先知道远场展开。在这一结论的基础上，[另一个证明](dirichlet.zh.md)给出了任意预先指定有限不交球阵的存在性和外域光滑性。
 
 ## 1　从连续零迹得到守恒律
 

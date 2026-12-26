@@ -88,7 +88,9 @@ try {
     "Shell", "RadialCurrent", "LocalControl", "FluxGap", "ExteriorGeometry", "RadialMoments",
     "WeightedDensity", "ExteriorPropagation", "RelData", "GreenTest", "FarSlope", "GreenAnnulus",
     "PinMass", "FarTests", "FarPair", "PoleValue", "OuterFunctional", "OuterRunge",
-    "FarPlane", "OuterLimits", "OuterConclusion", "Rellich"
+    "FarPlane", "OuterLimits", "OuterConclusion", "Rellich", "Paired", "DualKernel",
+    "KernelRange", "SelfKernel", "TraceSpace", "SingleField", "MirrorPoint", "MirrorValue",
+    "AnnihilatorField", "MirrorSlope", "JumpLimit", "TraceProblem", "Dirichlet"
   )
   $found = @(Get-ChildItem -LiteralPath "Passive" -Recurse -File -Filter '*.lean' | ForEach-Object BaseName)
   if (Compare-Object -ReferenceObject $modules -DifferenceObject $found) {

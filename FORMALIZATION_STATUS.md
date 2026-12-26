@@ -14,7 +14,7 @@
 - 局部合成要求维数至少 2、正波数、单位方向、非空紧集及连通补集，目标在开邻域上满足方程并具有二阶与所请求阶数的正则性。
 - SynthesisWitness 只通过一个固定入射的 ExternalDirichletProblem 和 ExteriorSynthesisWitness 表达。后者携带实际 ScatteringSolution、严格净空、总场正则性及导数误差。JetField 只有函数值字段。每个导数通过迭代求导计算，空列表代表函数本身。
 - 声软条件同时要求边界值为零和从开外域连续到该点。外域 PDE、分解和欧氏 Sommerfeld 条件均为解的必备字段。定义中允许空球组，这只在实际误差已经足够小时提供见证。
-- RellichUnique 和零核结论只比较外域上的值。内部延拓没有唯一性要求。代码已证明外域开放、包含足够远的所有点、二阶 Helmholtz 解相减仍满足方程、散射差满足辐射条件。因此从零核到外域唯一性无需额外的差场闭合假设。下文已证明任意给定球阵的零核定理。存在性对合成构造的球阵成立，尚未覆盖所有预先指定的阵列。
+- RellichUnique 和零核结论只比较外域上的值。内部延拓没有唯一性要求。代码已证明外域开放、包含足够远的所有点、二阶 Helmholtz 解相减仍满足方程、散射差满足辐射条件。因此从零核到外域唯一性无需额外的差场闭合假设。下文已证明任意给定球阵的零核定理。[存在性证明](Passive/Dirichlet.lean)覆盖全部预先给定的有限不交球阵。
 
 ## 离散波逼近
 
@@ -31,6 +31,10 @@
 `Passive.Physical.realize_values` 直接调用上述构造。[Finish](Passive/Finish.lean) 给出实际配置、严格净空、外域解及导数误差。整个被动实现分支未调用局部合成或它的反向等价推论。内部导数估计可以使用先证明的离散 Runge 逼近。将两项输入代入原组合定理即得 `Passive.local_synthesis hn m`。
 
 ## 外域解与可达类
+
+[任意球阵的外域解](paper/dirichlet.zh.md)适用于 $n\ge2$、$k>0$。`Passive.Boundary.solve_data` 和 `Passive.Boundary.trace_unique` 对任意有限索引球阵、每球面任意连续复边值给出光滑出射场的存在性及在开外域的唯一性。对组合层势的像只用到它包含在可达迹空间中，另由核逼近和消灭泛函论证得到满射。直接断言该组合层势的密度映射对所有半径都单射会出错，讲义中给出三维反例。
+
+`Passive.exterior_existence` 直接给出原定义的 `ExternalDirichletExistence P`。`Passive.exists_unique_scattering_solution` 比较总场与散射场的外域值。`Passive.exterior_smooth` 将原解定义的外域二阶正则性提升到任意阶。没有假设几何可调整，也没有声称任意光滑障碍的结论已形式化。
 
 [外域证明](paper/exterior.zh.md)给出三个结论，均取 $n\ge 2$。
 
