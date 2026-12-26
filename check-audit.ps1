@@ -14,6 +14,8 @@ foreach ($name in $requested) {
         if ($item.Trim() -and $item.Trim() -cnotin $allowed) { throw "Unexpected axiom in $name -> $item" }
     }
 }
-$hits = Select-String -LiteralPath "$PSScriptRoot/Passive.lean","$PSScriptRoot/Audit.lean" -Pattern '\b(sorry|admit|axiom)\b'
+$sources = @("$PSScriptRoot/Passive.lean","$PSScriptRoot/Audit.lean")
+$sources += @(Get-ChildItem -LiteralPath "$PSScriptRoot/Passive" -Filter '*.lean' -Recurse -File | ForEach-Object FullName)
+$hits = Select-String -LiteralPath $sources -Pattern '\b(sorry|admit|axiom|unsafe|implemented_by|extern)\b'
 if ($hits) { throw "Unexpected source token in $($hits.Path)" }
 Write-Output "Checked $($requested.Count) declarations against the standard axiom allowlist."

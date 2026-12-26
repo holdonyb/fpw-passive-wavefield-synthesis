@@ -8,8 +8,15 @@ scatterers.
 physical solution. The revised model imposes a continuous exterior trace,
 derives jets from the total field and restricts uniqueness to the exterior.
 It proves that a nonempty finite array cannot have identically zero exterior
-scattering. Local synthesis remains conditional on approximation by finite
-wave packets and passive realization. See [scope and regressions](FORMALIZATION_STATUS.md).
+scattering. See [scope and regressions](FORMALIZATION_STATUS.md).
+
+**Discrete Runge approximation is now proved in Lean.** For every dimension
+at least two and every finite jet order, a single packet approximates the
+target on the whole compact set. The fixed incident wave enters with
+coefficient one. [The proof](paper/runge.zh.md) uses one-variable complex
+division, heat regularization and a support argument. The remaining
+physical step is to realize the packet with a finite sound-soft array and
+the prescribed clearance.
 
 ## Contents
 
@@ -25,13 +32,11 @@ finite-point jet interpolation, and restrictions caused by holes.
 
 ## Verification
 
-`Passive.lean` is the checked Lean 4 core. It formalizes the definitions and
-logical composition of the fixed incident field, finite sound-soft
-configurations, finite jet errors, the two-dimensional discrete Herglotz
-interface, Runge-to-finite-jet restriction, and passive realization. The
-analytic Helmholtz density and realization hypotheses remain explicit
-structure fields because this repository does not include a Helmholtz PDE
-library.
+`Passive.lean` contains the physical definitions. Import `Passive.Runge` to
+use `Passive.Runge.herglotz` and `Passive.Runge.synthesis_iff_realization`.
+For each allowed dimension and jet order the latter proves both directions
+between local synthesis and existence of a passive realizer. No scattering
+result is assumed by the density proof.
 
 Run the ordinary Lake replay with `pwsh -NoProfile -File .\verify.ps1`.
 For a project replay that never invokes Lake's high-parallelism scheduler, run

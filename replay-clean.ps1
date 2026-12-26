@@ -71,6 +71,19 @@ try {
   & lean @leanArgs Passive.lean -o (Join-Path $OutputDirectory "Passive.olean")
   if ($LASTEXITCODE -ne 0) { throw "Passive.lean clean replay failed with exit code $LASTEXITCODE" }
 
+  $moduleDir = Join-Path $OutputDirectory "Passive"
+  New-Item -ItemType Directory -Force -Path $moduleDir | Out-Null
+  $modules = @("Division", "Heat", "Kernel", "Support", "Transfer", "Annihilator", "Packets", "Cutoff", "Collar", "JetIntegral", "PacketCalculus", "Density", "Runge")
+  $found = @(Get-ChildItem -LiteralPath "Passive" -Recurse -File -Filter '*.lean' | ForEach-Object BaseName)
+  if (Compare-Object -ReferenceObject $modules -DifferenceObject $found) {
+    throw "Clean replay module list and sources disagree"
+  }
+  foreach ($name in $modules) {
+    Write-Output "Compiling Passive.$name"
+    & lean @leanArgs "Passive/$name.lean" -o (Join-Path $moduleDir "$name.olean")
+    if ($LASTEXITCODE -ne 0) { throw "Clean replay failed on Passive.$name with exit code $LASTEXITCODE" }
+  }
+
   $auditLog = Join-Path $OutputDirectory "Audit.txt"
   & lean @leanArgs Audit.lean -o (Join-Path $OutputDirectory "Audit.olean") 2>&1 | Tee-Object -FilePath $auditLog
   if ($LASTEXITCODE -ne 0) { throw "Audit.lean clean replay failed with exit code $LASTEXITCODE" }

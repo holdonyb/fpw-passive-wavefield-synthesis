@@ -1,4 +1,4 @@
-import Passive
+import Passive.Runge
 import Mathlib.Analysis.Normed.Module.Connected
 
 open Passive
@@ -182,3 +182,233 @@ theorem discontinuous_patch_rejected {P : ExternalDirichletProblem n}
 #print axioms Independent.derivative_not_copyable
 #print axioms Independent.discontinuous_patch_rejected
 end Independent
+
+/- Unconditional density and dependency checks on the frozen interfaces. -/
+namespace DensityRegression
+
+theorem full_density {n m : ℕ} (hn : 2 ≤ n) (k : ℝ) (hk : 0 < k)
+    (d : Point n) (hd : dot d d = 1) (T : HelmholtzTarget n m k)
+    (η : ℝ) (hη : 0 < η) :
+    ∃ A : WavePacket n, CmError T.carrier (A.output k d m) T.jets η :=
+  (Runge.herglotz hn m).approximation k hk d hd T η hη
+
+theorem only_realization {n m : ℕ} (hn : 2 ≤ n) (P : PassiveRealization n m) :
+    LocalSynthesis n m := Runge.synthesis_of_realization hn P
+
+theorem converse {n m : ℕ} (h : LocalSynthesis n m) : Nonempty (PassiveRealization n m) :=
+  ⟨Runge.realization_of_synthesis h⟩
+
+end DensityRegression
+
+#print axioms DensityRegression.full_density
+#print axioms DensityRegression.only_realization
+#print axioms DensityRegression.converse
+#print axioms Passive.Runge.Freq
+#print axioms Passive.Runge.embed
+#print axioms Passive.Runge.pairing
+#print axioms Passive.Runge.symbol
+#print axioms Passive.Runge.axis
+#print axioms Passive.Runge.pair_embed
+#print axioms Passive.Runge.pair_add
+#print axioms Passive.Runge.pair_smul
+#print axioms Passive.Runge.pair_comm
+#print axioms Passive.Runge.pair_axis
+#print axioms Passive.Runge.coord
+#print axioms Passive.Runge.charFun
+#print axioms Passive.Runge.charFun_apply
+#print axioms Passive.Runge.charFun_diff
+#print axioms Passive.Runge.Functional
+#print axioms Passive.Runge.transform
+#print axioms Passive.Runge.transform_diff
+#print axioms Passive.Runge.KillsSphere
+#print axioms Passive.Runge.entire_zero_of_real
+#print axioms Passive.Runge.circle_param
+#print axioms Passive.Runge.KillsSphere.circle
+#print axioms Passive.Runge.unitAxis
+#print axioms Passive.Runge.embed_axis
+#print axioms Passive.Runge.embed_smul
+#print axioms Passive.Runge.dot_smul
+#print axioms Passive.Runge.dot_comm
+#print axioms Passive.Runge.dot_scale
+#print axioms Passive.Runge.dot_unitAxis
+#print axioms Passive.Runge.dot_unitAxis_self
+#print axioms Passive.Runge.KillsSphere.line_zero
+#print axioms Passive.Runge.KillsSphere.tangent
+#print axioms Passive.Runge.symbol_normal
+#print axioms Passive.Runge.exists_complex_root
+#print axioms Passive.Runge.KillsSphere.quotient_normal
+#print axioms Passive.Runge.perp
+#print axioms Passive.Runge.perp_shift
+#print axioms Passive.Runge.shift
+#print axioms Passive.Runge.shift_eq
+#print axioms Passive.Runge.shift_ofReal
+#print axioms Passive.Runge.KillsSphere.division
+#print axioms Passive.Runge.symbol_roots
+#print axioms Passive.Runge.safe_circle
+#print axioms Passive.Runge.shift_pair
+#print axioms Passive.Runge.norm_charFun_shift
+#print axioms Passive.Runge.norm_charFun_real
+#print axioms Passive.Runge.Division.bound
+#print axioms Passive.Runge.continuous_shift
+#print axioms Passive.Runge.continuous_symbol
+#print axioms Passive.Runge.Division.measurable
+#print axioms Passive.Runge.diff_integral
+#print axioms Passive.Runge.gauss
+#print axioms Passive.Runge.mass
+#print axioms Passive.Runge.embed_gauss
+#print axioms Passive.Runge.gauss_integrable
+#print axioms Passive.Runge.gauss_integral
+#print axioms Passive.Runge.mass_pos
+#print axioms Passive.Runge.mass_decay
+#print axioms Passive.Runge.dot_nonneg
+#print axioms Passive.Runge.coord_le_dot
+#print axioms Passive.Runge.gauss_pos
+#print axioms Passive.Runge.symbol_shift_re
+#print axioms Passive.Runge.bound_char_coordinate
+#print axioms Passive.Runge.Division.integrand
+#print axioms Passive.Runge.Division.heat
+#print axioms Passive.Runge.Division.meas
+#print axioms Passive.Runge.Division.shift_norm
+#print axioms Passive.Runge.Division.shift_integrable_bound
+#print axioms Passive.Runge.Division.shift_integrable
+#print axioms Passive.Runge.Division.shift_entire
+#print axioms Passive.Runge.Division.translate_integral
+#print axioms Passive.Runge.Division.far_limit
+#print axioms Passive.Runge.Division.real_bound
+#print axioms Passive.Runge.line
+#print axioms Passive.Runge.pair_line
+#print axioms Passive.Runge.dot_sum
+#print axioms Passive.Runge.Division.lineNorm
+#print axioms Passive.Runge.Division.heat_line
+#print axioms Passive.Runge.Division.heat_continuous
+#print axioms Passive.Runge.kernel
+#print axioms Passive.Runge.kernel_apply
+#print axioms Passive.Runge.kernel_real
+#print axioms Passive.Runge.exp_diff
+#print axioms Passive.Runge.kernel_line
+#print axioms Passive.Runge.kernel_meas
+#print axioms Passive.Runge.kernel_continuous
+#print axioms Passive.Runge.phase
+#print axioms Passive.Runge.phase_norm
+#print axioms Passive.Runge.phase_continuous
+#print axioms Passive.Runge.phase_integrable
+#print axioms Passive.Runge.phase_char_integrable
+#print axioms Passive.Runge.phase_char
+#print axioms Passive.Runge.kernel_fourier
+#print axioms Passive.Runge.transform_fourier
+#print axioms Passive.Runge.phase_deriv
+#print axioms Passive.Runge.Division.int_freq
+#print axioms Passive.Runge.transform_bound
+#print axioms Passive.Runge.phase_prod_integrable
+#print axioms Passive.Runge.Division.heat_diff
+#print axioms Passive.Runge.sep
+#print axioms Passive.Runge.continuous_sep
+#print axioms Passive.Runge.sep_real
+#print axioms Passive.Runge.sep_pos
+#print axioms Passive.Runge.uniform_sep
+#print axioms Passive.Runge.compact_strict
+#print axioms Passive.Runge.sep_tube
+#print axioms Passive.Runge.mass_bounded
+#print axioms Passive.Runge.source_bound
+#print axioms Passive.Runge.Division.potential
+#print axioms Passive.Runge.Division.potential_analytic
+#print axioms Passive.Runge.Division.off_bound
+#print axioms Passive.Runge.Division.far_zero
+#print axioms Passive.Runge.Visible
+#print axioms Passive.Runge.Visible.disjoint
+#print axioms Passive.Runge.connected_visible
+#print axioms Passive.Runge.Division.zero_visible
+#print axioms Passive.Runge.direction_compact
+#print axioms Passive.Runge.direction_smooth
+#print axioms Passive.Runge.direction_cont
+#print axioms Passive.Runge.direction_one
+#print axioms Passive.Runge.second_cont
+#print axioms Passive.Runge.second_compact
+#print axioms Passive.Runge.laplacian_cont
+#print axioms Passive.Runge.laplacian_compact
+#print axioms Passive.Runge.operator_cont
+#print axioms Passive.Runge.operator_compact
+#print axioms Passive.Runge.ibp
+#print axioms Passive.Runge.ibp₂
+#print axioms Passive.Runge.ibp_operator
+#print axioms Passive.Runge.phase_eq
+#print axioms Passive.Runge.fourier_swap
+#print axioms Passive.Runge.Division.transfer
+#print axioms Passive.Runge.restriction
+#print axioms Passive.Runge.translated
+#print axioms Passive.Runge.translated_cont
+#print axioms Passive.Runge.gauss_cont
+#print axioms Passive.Runge.smooth
+#print axioms Passive.Runge.smoothing_dom
+#print axioms Passive.Runge.smoothing_cont
+#print axioms Passive.Runge.smooth_zero
+#print axioms Passive.Runge.scale_mass
+#print axioms Passive.Runge.integral_rescale
+#print axioms Passive.Runge.smoothing_eq
+#print axioms Passive.Runge.Division.pairing_limit
+#print axioms Passive.Runge.KillsSphere.annihilate
+#print axioms Passive.Runge.closure_of_annihilation
+#print axioms Passive.Runge.Direction
+#print axioms Passive.Runge.atom
+#print axioms Passive.Runge.atom_apply
+#print axioms Passive.Runge.value_closure
+#print axioms Passive.Runge.packet
+#print axioms Passive.Runge.span_packet
+#print axioms Passive.Runge.packet_values
+#print axioms Passive.Runge.withIncident
+#print axioms Passive.Runge.withIncident_eq
+#print axioms Passive.Runge.derivative_congr
+#print axioms Passive.Runge.iterated_congr
+#print axioms Passive.Runge.operator_congr
+#print axioms Passive.Runge.Cutoff.disjoint
+#print axioms Passive.Runge.exists_cutoff
+#print axioms Passive.Runge.value_approximation
+#print axioms Passive.Runge.herglotz_values
+#print axioms Passive.Runge.Visible.mono
+#print axioms Passive.Runge.Visible.attach
+#print axioms Passive.Runge.small_collar
+#print axioms Passive.Runge.visible_collar_point
+#print axioms Passive.Runge.visible_collar
+#print axioms Passive.Runge.finite_jet
+#print axioms Passive.Runge.jet_contDiff
+#print axioms Passive.Runge.jet_cont
+#print axioms Passive.Runge.jet_compact
+#print axioms Passive.Runge.jet_support
+#print axioms Passive.Runge.differentiable_reflect
+#print axioms Passive.Runge.derivative_reflect
+#print axioms Passive.Runge.conv
+#print axioms Passive.Runge.conv_integrable
+#print axioms Passive.Runge.conv_derivative
+#print axioms Passive.Runge.conv_jet
+#print axioms Passive.Runge.uniform_jet_radius
+#print axioms Passive.Runge.packet_contDiff
+#print axioms Passive.Runge.factor
+#print axioms Passive.Runge.packet_jet
+#print axioms Passive.Runge.plane_sub
+#print axioms Passive.Runge.averaged
+#print axioms Passive.Runge.averaged_packet
+#print axioms Passive.Runge.packet_pde
+#print axioms Passive.Runge.prependIncident
+#print axioms Passive.Runge.output_eq
+#print axioms Passive.Runge.bump
+#print axioms Passive.Runge.bump_smooth
+#print axioms Passive.Runge.bump_compact
+#print axioms Passive.Runge.bump_support
+#print axioms Passive.Runge.integral_bump
+#print axioms Passive.Runge.norm_integral_bump
+#print axioms Passive.Runge.conv_error
+#print axioms Passive.Runge.bump_error
+#print axioms Passive.Runge.smooth_error
+#print axioms Passive.Runge.choose_eta
+#print axioms Passive.Runge.approximation
+#print axioms Passive.Runge.herglotz
+#print axioms Passive.Runge.packetTarget
+#print axioms Passive.Runge.realization_of_synthesis
+#print axioms Passive.Runge.synthesis_of_realization
+#print axioms Passive.Runge.synthesis_iff_realization
+
+#print axioms Passive.Runge.perp_apply
+#print axioms Passive.Runge.shift_zero
+#print axioms Passive.Runge.line_real
+#print axioms Passive.Runge.Division
+#print axioms Passive.Runge.Cutoff
