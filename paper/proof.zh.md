@@ -2,7 +2,7 @@
 
 独立研究稿 · 2026-12-22
 
-> 2026 年 12 月 26 日形式化更正。旧版物理接口已撤回。现有 Lean 证明包含外域解差闭合及非空球组的外域非零散射。[离散波逼近](runge.zh.md)已对所有维数和有限阶形式化，定理 1 仍需构造被动实现。详见[形式化状态](../FORMALIZATION_STATUS.md)。
+> 2026 年 12 月 26 日形式化更正。旧版物理接口已撤回。沿用 41cf8ad 的修订定义，Lean 已证明定理 1 对所有允许维数和有限阶的局部逼近结论。证明分别给出[离散波逼近](runge.zh.md)和[被动实现](synthesis.zh.md)。等半径共球面等加强结论另属本文的解析论证。详见[形式化状态](../FORMALIZATION_STATUS.md)。
 
 ## 1　量词和结论
 
@@ -17,7 +17,7 @@ U=p+s,\quad r^{(n-1)/2}(\partial_r-ik)s=o(1)
 $$
 末项在方向上一致。只取这个外部 Dirichlet 问题的物理解。唯一性可由差场的 Green 恒等式虚部、辐射条件和 Rellich 引理推出，最后在连通外域唯一延拓。下面直接构造存在解。
 
-**定理 1（条件式局部稠密性）。** 若 $\mathbb R^n\setminus K$ 连通，$v$ 是 $K$ 某开邻域内任意复 Helmholtz 解，则存在上述 $D$ 使
+**定理 1（局部稠密性）。** 若 $\mathbb R^n\setminus K$ 连通，$v$ 是 $K$ 某开邻域内任意复 Helmholtz 解，则存在上述 $D$ 使
 $$
 \boxed{\ \|U-v\|_{m,K}<\varepsilon.\ }
 $$
@@ -27,9 +27,7 @@ $$
 
 这里的条件不能删除。若把目标扩大为任意连续函数，闭球上的非零常数已经给出
 反例。若允许厚球壳的补集有内孔，则第 9.2 节的出射基本解反例表明，即使允许
-孔内放有限个球，也不能保留定理 1 的结论。当前 Lean 核心把 Herglotz 密度和
-被动实现保留为显式接口，并另外形式化了一个闭不变量障碍定理；完整量词审计见
-仓库根目录的 `UNCONDITIONAL_BOUNDARY.md`。
+孔内放有限个球，也不能保留定理 1 的结论。Lean 证明采用多层有限阵列，直接构造两项分析输入。它保留固定入射、严格净空和外侧连续零迹。删除条件后的反例及形式化范围见[适用边界](../UNCONDITIONAL_BOUNDARY.md)。
 
 作正交变换及尺度变换 $x'=kQx$，其中 $Qd=e_1$。在新坐标中入射恰为 $e^{ix'_1}$。净空乘 $k$，回代导数至多损失 $C_{n,m}\max(1,k^m)$，预先缩小容差即可。以下用 $k=1,d=e_1$，不必平移坐标原点。
 
@@ -434,6 +432,6 @@ $$
 * [Ramm，Distribution of particles which produces a desired radiation pattern](https://arxiv.org/pdf/math-ph/0606056) 研究固定入射方向和频率下的远场 $L^2(S^2)$ 逼近。式 (9) 为 $q-q_0=NC_0$，对声软粒子的实际数密度需有 $N\ge0$。文中问题 P2 以势函数为变量，末尾另议复阻抗。即使使用其远场逼近结论，也不能直接推出本文局部总场的正容量实现。
 * [Challa 与 Sini 的 Foldy–Lax 论文](https://arxiv.org/abs/1308.3228) 研究多小障碍的远场近似、粒径、数目和间距条件。本文用到了相近的单层缩放思想，第 3、5、6 节为这里随半径扩大的阵列重新证明算子估计。
 * [Esfahlani、Lissek 与 Mosig，Physical Review B 95, 024312](https://doi.org/10.1103/PhysRevB.95.024312) 用被动超表面把平面波转为螺旋波前，器件类型与目标类都不同。
-* 二维起点取自指定本地稿 [paper.zh.md 第 2 节](E:/Work/contexts/fpw-research/fpw-two-walls/docs/paper.zh.md) 与 [supplement.zh.md 第 1 节](E:/Work/contexts/fpw-research/fpw-two-walls/docs/supplement.zh.md)。本文保留两种圆阵尺度，重算复调制、误差和物理幅相。未使用双壁结论。高维的抽样、删点、容量估计及球簇证明在本文内给出。
+* 二维构造的起点见 [paper.zh.md 第 2 节](https://github.com/holdonyb/fpw-two-walls/blob/66a568be3cc48a2ecc201021c84ee0bb72877d89/docs/paper.zh.md) 与 [supplement.zh.md 第 1 节](https://github.com/holdonyb/fpw-two-walls/blob/66a568be3cc48a2ecc201021c84ee0bb72877d89/docs/supplement.zh.md)。本文保留两种圆阵尺度，重算复调制、误差和物理幅相。未使用双壁结论。高维的抽样、删点、容量估计及球簇证明在本文内给出。
 
 以上是相关结果的范围核对，未据此判定首创性。证明属于解析推导，未用有限采样数值实验作证明，也未经过独立同行审稿。没有给出固定外半径、固定最小粒径、固定最大球数或制造误差下的通用可实现性，亦未证明所列分辨率上界最优。

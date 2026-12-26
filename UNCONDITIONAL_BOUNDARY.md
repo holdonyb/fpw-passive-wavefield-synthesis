@@ -7,9 +7,9 @@
 论文中的定理 1 要求 `K` 的补集连通，目标 `v` 在 `K` 的开邻域内满足同一个 Helmholtz 方程。形式化证明分为两步。
 
 1. [已证明的离散 Runge 定理](paper/runge.zh.md) 以固定入射加同波数有限单位方向波和逼近局部目标，覆盖所有请求的导数。
-2. `PassiveRealization` 要求以原固定入射和指定正净空，用有限个被动声软球的真实总场任意精度逼近该中间场。它仍待构造。
+2. [已证明的被动实现](paper/synthesis.zh.md)用原固定入射和指定正净空，构造有限个被动声软球的真实总场，任意精度逼近该中间场。
 
-`Passive.Runge.synthesis_iff_realization` 表明在允许的维数下，第二步与完整局部合成等价。
+[总定理](Passive/Synthesis.lean)在允许的维数下给出了两个原分析输入和局部合成。`Passive.Runge.synthesis_iff_realization` 另证第二步与完整局部合成等价。它表明第二步必须给出独立构造。
 
 把定理 1 改成“任意紧集、任意连续目标、任意孔洞都可逼近”会得到假命题。
 下面的两个反例是严格的数学障碍。
@@ -62,6 +62,6 @@ K=\{x\in\mathbb R^n:a\le |x|\le b\},\qquad 0<a<b,
 集合 `{0}` 任意精度逼近。该证明完全在 Lean 中闭合，`Audit.lean` 会检查其
 声明依赖。
 
-物理合成的两个条件定理为 `synthesis_from_analytic_interfaces` 和 `runge_and_passive_2d`。其中的离散 Runge 输入可直接用 `Passive.Runge.herglotz` 消去。旧版任意目标接口与可独立赋值的导数表已移除。具体假设见 [形式化状态](FORMALIZATION_STATUS.md)。
+物理合成的两个条件定理为 `synthesis_from_analytic_interfaces` 和 `runge_and_passive_2d`。现在可用 `Passive.Runge.herglotz` 和 `Passive.Physical.realization` 消去两项输入。形式化的局部合成使用 `Passive.local_synthesis`。上述两个具体 PDE 反例的完整解析过程未纳入 Lean。旧版任意目标接口与可独立赋值的导数表已移除。具体假设见 [形式化状态](FORMALIZATION_STATUS.md)。
 
-给定外域零核性质时，`rellichUnique_of_zero_kernel` 推出同一障碍和入射下的解在外域相等。差场方程、辐射条件与连续零迹已在 Lean 中证明。外域存在性仍须另给，球内的任意延拓并未被证明唯一。
+给定外域零核性质时，`rellichUnique_of_zero_kernel` 推出同一障碍和入射下的解在外域相等。差场方程、辐射条件与连续零迹已在 Lean 中证明。合成给出了所选球阵的解。任意预先指定阵列的外域存在性和齐次零核性质仍需另证。球内的任意延拓不涉及外域唯一性。

@@ -1,5 +1,15 @@
 # Lean 验证日志
 
+## 2026 年 12 月 26 日 · 外域场构造与两个分析输入
+
+[总定理](Passive/Synthesis.lean) `Passive.analytic_inputs_and_synthesis` 同时构造离散 Runge 逼近、被动实现和局部合成。对任意自然数 `n m` 仅要求 `2 ≤ n`。原 [Passive.lean](Passive.lean) 与 41cf8ad 的 Git 内容一致，物理界面及其量词未改。补全 46 个分析与合成模块。修正 Lake 清单的本地项目名，Mathlib 仍锁定在 `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`。
+
+- `verify.ps1` 及 `replay-clean.ps1` 均通过。共计 61 份 Lean 源码、1,042 个不同声明，允许依赖限于 `propext`、`Classical.choice`、`Quot.sound`。后者用空的项目输出目录和单线程编译，复用工具链及 8 个依赖的编译目录。
+- 独立复核用 Lean 4.31.0 所带的 `leanchecker --fresh -v Passive.Synthesis` 重新检查内核环境。对全部安全项目声明另作从空内核开始的依赖回放，覆盖 57,893 个常量。总定理的依赖闭包有 57,183 个常量，其中 1,398 个属于本项目。编译器生成的递归辅助常量 `Passive.Runge.factor._unsafe_rec` 不在证明依赖中。
+- 对三个目标另行展开原始量词，两个方向的等价性均经 Lean 编译。独立数学推导另选正环带作检验。首轮审稿发现局部净空变量重名及[解析说明](paper/synthesis.zh.md)中第二层残差的符号问题。前者改用不同变量名，后者按 `I − T` 更正说明。Lean 证明中的符号正确。上述复核数据均取自修订后的版本。
+
+详见[形式化范围](FORMALIZATION_STATUS.md)及[证明路线](paper/synthesis.zh.md)。常规检查和从空项目目录重放的命令列于[中文说明](README.zh.md)。
+
 ## 2026 年 12 月 26 日 · 离散 Runge 定理
 
 `Passive.lean` 与 41cf8ad 的 Git 内容完全一致。新增 13 个分析模块。`verify.ps1` 与 `replay-clean.ps1` 均核对 267 项声明，包含所有 208 项显式命名的 Runge 声明。单线程回放使用独立的项目输出目录，复用已编译的 Mathlib 及依赖。源码标记检查覆盖根目录两个 Lean 文件和 `Passive/` 下的全部 Lean 源码。

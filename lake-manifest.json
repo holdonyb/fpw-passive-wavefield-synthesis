@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "diskpair",
+  "name": "passive",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

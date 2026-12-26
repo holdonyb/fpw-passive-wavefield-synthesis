@@ -1,4 +1,4 @@
-import Passive.Runge
+import Passive.Synthesis
 import Mathlib.Analysis.Normed.Module.Connected
 
 open Passive
@@ -412,3 +412,915 @@ end DensityRegression
 #print axioms Passive.Runge.line_real
 #print axioms Passive.Runge.Division
 #print axioms Passive.Runge.Cutoff
+
+-- Passive/PhysData.lean
+#print axioms Passive.Physical.spread
+#print axioms Passive.Physical.cis
+#print axioms Passive.Physical.outgoingScale
+#print axioms Passive.Physical.Radial
+#print axioms Passive.Physical.Sph
+#print axioms Passive.Physical.poisson
+#print axioms Passive.Physical.traceKernel
+#print axioms Passive.Physical.traceError
+#print axioms Passive.Physical.SphereData
+#print axioms Passive.Physical.ray
+#print axioms Passive.Physical.focus
+#print axioms Passive.Physical.Cloud
+#print axioms Passive.Physical.Cloud.mean
+#print axioms Passive.Physical.Cloud.sparse
+#print axioms Passive.Physical.Profile
+
+-- Passive/PhysGeometry.lean
+#print axioms Passive.Physical.Layer.dotPlus
+#print axioms Passive.Physical.Layer.dotMinus
+#print axioms Passive.Physical.Layer.dotSum
+#print axioms Passive.Physical.Layer.dotDiff
+#print axioms Passive.Physical.Layer.dotScale
+#print axioms Passive.Physical.Layer.dotCont
+#print axioms Passive.Physical.Layer.econt
+#print axioms Passive.Physical.Layer.enn
+#print axioms Passive.Physical.Layer.norm_le_e
+#print axioms Passive.Physical.Layer.ezero
+#print axioms Passive.Physical.Layer.epos
+#print axioms Passive.Physical.Layer.eneg
+#print axioms Passive.Physical.Layer.ecomm
+#print axioms Passive.Physical.Layer.escale
+#print axioms Passive.Physical.Layer.cs
+#print axioms Passive.Physical.Layer.etri
+#print axioms Passive.Physical.Layer.etris
+#print axioms Passive.Physical.Layer.ediff
+#print axioms Passive.Physical.Layer.elower
+#print axioms Passive.Physical.Layer.region
+#print axioms Passive.Physical.Layer.regcompact
+#print axioms Passive.Physical.Layer.ebound
+#print axioms Passive.Physical.Layer.ue
+#print axioms Passive.Physical.Layer.sphcompact
+#print axioms Passive.Physical.Layer.rayDot
+#print axioms Passive.Physical.Layer.rayLen
+#print axioms Passive.Physical.Layer.rayMul
+#print axioms Passive.Physical.Layer.rayEval
+#print axioms Passive.Physical.Layer.spreadPos
+#print axioms Passive.Physical.Layer.cisNorm
+#print axioms Passive.Physical.Layer.cisZero
+#print axioms Passive.Physical.Layer.cisAdd
+#print axioms Passive.Physical.Layer.cisNeg
+#print axioms Passive.Physical.Layer.cisCancel
+#print axioms Passive.Physical.Layer.cisCont
+#print axioms Passive.Physical.Layer.planeCis
+#print axioms Passive.Physical.Layer.planeNorm
+#print axioms Passive.Physical.Layer.scaleNorm
+#print axioms Passive.Physical.Layer.eSmooth
+#print axioms Passive.Physical.Layer.eform
+#print axioms Passive.Physical.Layer.eform_apply
+#print axioms Passive.Physical.Layer.eDeriv
+#print axioms Passive.Physical.Layer.radiusDeriv
+
+-- Passive/PhysRegular.lean
+#print axioms Passive.Physical.Layer.D
+#print axioms Passive.Physical.Layer.Regular
+#print axioms Passive.Physical.Layer.dsmooth
+#print axioms Passive.Physical.Layer.dif
+#print axioms Passive.Physical.Layer.dcongr
+#print axioms Passive.Physical.Layer.dcomm
+#print axioms Passive.Physical.Layer.op_d
+#print axioms Passive.Physical.Layer.Regular.d
+#print axioms Passive.Physical.Layer.Regular.congr
+#print axioms Passive.Physical.Layer.eventually_diff
+#print axioms Passive.Physical.Layer.dplus
+#print axioms Passive.Physical.Layer.dmul
+#print axioms Passive.Physical.Layer.Regular.add
+#print axioms Passive.Physical.Layer.Regular.mul
+#print axioms Passive.Physical.Layer.zeroReg
+#print axioms Passive.Physical.Layer.Regular.sum
+
+-- Passive/PhysPole.lean
+#print axioms Passive.Physical.Layer.pole
+#print axioms Passive.Physical.Layer.slope
+#print axioms Passive.Physical.Layer.fsmooth
+#print axioms Passive.Physical.Layer.dfsmooth
+#print axioms Passive.Physical.Layer.pole_smooth
+#print axioms Passive.Physical.Layer.Drad
+#print axioms Passive.Physical.Layer.pole_d
+#print axioms Passive.Physical.Layer.slope_has
+#print axioms Passive.Physical.Layer.dlin
+#print axioms Passive.Physical.Layer.eNear
+#print axioms Passive.Physical.Layer.pole_dd
+#print axioms Passive.Physical.Layer.pole_regular
+#print axioms Passive.Physical.Layer.dip_regular
+#print axioms Passive.Physical.Layer.rim
+#print axioms Passive.Physical.Layer.outside
+#print axioms Passive.Physical.Layer.openOutside
+#print axioms Passive.Physical.Layer.onrim
+#print axioms Passive.Physical.Layer.rimLower
+#print axioms Passive.Physical.Layer.rimAway
+#print axioms Passive.Physical.Layer.dipWt
+#print axioms Passive.Physical.Layer.monoWt
+#print axioms Passive.Physical.Layer.centWt
+#print axioms Passive.Physical.Layer.free
+#print axioms Passive.Physical.Layer.freeReg
+#print axioms Passive.Physical.Layer.smDot
+#print axioms Passive.Physical.Layer.freeSmooth
+
+-- Passive/PhysAverage.lean
+#print axioms Passive.Physical.Layer.Density
+#print axioms Passive.Physical.Layer.Family
+#print axioms Passive.Physical.Layer.dx
+#print axioms Passive.Physical.Layer.Family.next
+#print axioms Passive.Physical.Layer.Family.differential
+#print axioms Passive.Physical.Layer.Family.cont
+#print axioms Passive.Physical.Layer.avg
+#print axioms Passive.Physical.Layer.cInt
+#print axioms Passive.Physical.Layer.Family.bound
+#print axioms Passive.Physical.Layer.Family.avgHas
+#print axioms Passive.Physical.Layer.Family.avgSmooth
+#print axioms Passive.Physical.Layer.dX
+#print axioms Passive.Physical.Layer.Family.dir
+#print axioms Passive.Physical.Layer.Family.dir_eq
+#print axioms Passive.Physical.Layer.Family.dir2_eq
+#print axioms Passive.Physical.Layer.Family.avgD
+#print axioms Passive.Physical.Layer.Family.avgD2
+#print axioms Passive.Physical.Layer.Family.reg
+#print axioms Passive.Physical.Layer.surface
+#print axioms Passive.Physical.Layer.surfaceFamily
+#print axioms Passive.Physical.Layer.avgReg
+#print axioms Passive.Physical.Layer.probNorm
+#print axioms Passive.Physical.Layer.avgBound
+#print axioms Passive.Physical.Layer.Family.avgSub
+#print axioms Passive.Physical.Layer.rad
+#print axioms Passive.Physical.Layer.Family.avgRad
+
+-- Passive/PhysRadiation.lean
+#print axioms Passive.Physical.Layer.vanMul
+#print axioms Passive.Physical.Layer.vanDiv
+#print axioms Passive.Physical.Layer.ratioOne
+#print axioms Passive.Physical.Layer.farSub
+#print axioms Passive.Physical.Layer.farRatio
+#print axioms Passive.Physical.Layer.rayself
+#print axioms Passive.Physical.Layer.rayAlign
+#print axioms Passive.Physical.Layer.scaleChange
+#print axioms Passive.Physical.Layer.farSlope
+#print axioms Passive.Physical.Layer.farDD
+#print axioms Passive.Physical.Layer.Emits
+#print axioms Passive.Physical.Layer.Emits.add
+#print axioms Passive.Physical.Layer.Emits.mul
+#print axioms Passive.Physical.Layer.emitsPole
+#print axioms Passive.Physical.Layer.emitsDip
+#print axioms Passive.Physical.Layer.rimBound
+#print axioms Passive.Physical.Layer.farOutside
+#print axioms Passive.Physical.Layer.freeEmits
+#print axioms Passive.Physical.Layer.infinityE
+#print axioms Passive.Physical.Layer.goFar
+#print axioms Passive.Physical.Layer.farCriterion
+#print axioms Passive.Physical.Layer.farUniform
+#print axioms Passive.Physical.Layer.Radiates
+#print axioms Passive.Physical.Layer.Radiates.sommerfeld
+#print axioms Passive.Physical.Layer.Radiates.add
+#print axioms Passive.Physical.Layer.zeroRad
+#print axioms Passive.Physical.Layer.Radiates.sum
+#print axioms Passive.Physical.Layer.avgRadiates
+
+-- Passive/PhysDrive.lean
+#print axioms Passive.Physical.Layer.rimCont
+#print axioms Passive.Physical.Layer.drive
+#print axioms Passive.Physical.Layer.driveNorm
+#print axioms Passive.Physical.Layer.cap
+#print axioms Passive.Physical.Layer.capPos
+#print axioms Passive.Physical.Layer.capZero
+#print axioms Passive.Physical.Layer.capSmall
+
+-- Passive/PhysRig.lean
+#print axioms Passive.Physical.Layer.Rig
+#print axioms Passive.Physical.Layer.Rig.Input
+#print axioms Passive.Physical.Layer.Rig.input
+#print axioms Passive.Physical.Layer.Rig.inputNorm
+#print axioms Passive.Physical.Layer.Rig.valNorm
+#print axioms Passive.Physical.Layer.Rig.inputBound
+#print axioms Passive.Physical.Layer.Rig.zone
+#print axioms Passive.Physical.Layer.Rig.Remote
+#print axioms Passive.Physical.Layer.Rig.Enclosed
+#print axioms Passive.Physical.Layer.Rig.zoneOpen
+#print axioms Passive.Physical.Layer.Rig.controls
+#print axioms Passive.Physical.Layer.Rig.outsideRim
+#print axioms Passive.Physical.Layer.Rig.enclosure
+#print axioms Passive.Physical.Layer.Rig.eventuallyZone
+#print axioms Passive.Physical.Layer.Rig.disjoint
+#print axioms Passive.Physical.Layer.Rig.config
+#print axioms Passive.Physical.Layer.Rig.memConfig
+#print axioms Passive.Physical.Layer.Rig.exteriorConfig
+#print axioms Passive.Physical.Layer.Beam
+#print axioms Passive.Physical.Layer.Driver
+#print axioms Passive.Physical.Layer.Driver.Cost
+#print axioms Passive.Physical.Layer.Driver.residual
+#print axioms Passive.Physical.Layer.Driver.Defect
+#print axioms Passive.Physical.Layer.Driver.Exact
+#print axioms Passive.Physical.Layer.Driver.Realizes
+#print axioms Passive.Physical.Layer.Driver.resZero
+#print axioms Passive.Physical.Layer.Driver.costBound
+
+-- Passive/PhysRepair.lean
+#print axioms Passive.Physical.Layer.Driver.inverse
+#print axioms Passive.Physical.Layer.Driver.solve
+#print axioms Passive.Physical.Layer.Driver.Cost.mono
+#print axioms Passive.Physical.Layer.Driver.Realizes.mono
+
+-- Passive/PhysJoin.lean
+#print axioms Passive.Physical.Layer.Gap
+#print axioms Passive.Physical.Layer.Gap.inside
+#print axioms Passive.Physical.Layer.Gap.beyond
+#print axioms Passive.Physical.Layer.Gap.farMem
+#print axioms Passive.Physical.Layer.Gap.cut
+#print axioms Passive.Physical.Layer.Gap.union
+#print axioms Passive.Physical.Layer.Gap.remote
+#print axioms Passive.Physical.Layer.Gap.subA
+#print axioms Passive.Physical.Layer.Gap.subT
+#print axioms Passive.Physical.Layer.Gap.readT
+#print axioms Passive.Physical.Layer.Gap.readA
+#print axioms Passive.Physical.Layer.Gap.merge
+#print axioms Passive.Physical.Layer.Gap.left
+#print axioms Passive.Physical.Layer.Gap.right
+#print axioms Passive.Physical.Layer.Gap.leftDiff
+#print axioms Passive.Physical.Layer.Gap.rightDiff
+#print axioms Passive.Physical.Layer.Gap.adjust
+#print axioms Passive.Physical.Layer.Gap.readTZero
+#print axioms Passive.Physical.Layer.Gap.readAZero
+#print axioms Passive.Physical.Layer.Gap.adjustZero
+#print axioms Passive.Physical.Layer.Gap.adjustBound
+#print axioms Passive.Physical.Layer.Gap.sumLip
+#print axioms Passive.Physical.Layer.Gap.combine
+#print axioms Passive.Physical.Layer.Gap.combineCost
+#print axioms Passive.Physical.Layer.Gap.remaining
+#print axioms Passive.Physical.Layer.Gap.combineDefect
+#print axioms Passive.Physical.Layer.Gap.combineRealizes
+#print axioms Passive.Physical.Layer.Gap.joined
+
+-- Passive/PhysAttain.lean
+#print axioms Passive.Physical.Layer.Attain
+#print axioms Passive.Physical.Layer.smallChoice
+#print axioms Passive.Physical.Layer.joinSlack
+#print axioms Passive.Physical.Layer.Attain.add
+#print axioms Passive.Physical.Layer.idle
+#print axioms Passive.Physical.Layer.idleBeam
+#print axioms Passive.Physical.Layer.idleDriver
+#print axioms Passive.Physical.Layer.attainZero
+#print axioms Passive.Physical.Layer.Attain.copies
+#print axioms Passive.Physical.Layer.Weak
+#print axioms Passive.Physical.Layer.Reach
+#print axioms Passive.Physical.Layer.weakStep
+#print axioms Passive.Physical.Layer.Weak.reach
+#print axioms Passive.Physical.Layer.reachZero
+#print axioms Passive.Physical.Layer.Reach.add
+#print axioms Passive.Physical.Layer.Reach.sum
+#print axioms Passive.Physical.Layer.Reach.response
+
+-- Passive/PhysAssemble.lean
+#print axioms Passive.Physical.Layer.profile_lift
+#print axioms Passive.Physical.Layer.assemble
+
+-- Passive/RadialRaw.lean
+#print axioms Passive.Physical.RadialKernel.shift
+#print axioms Passive.Physical.RadialKernel.rate
+#print axioms Passive.Physical.RadialKernel.aux
+#print axioms Passive.Physical.RadialKernel.density
+#print axioms Passive.Physical.RadialKernel.laplace
+#print axioms Passive.Physical.RadialKernel.scaled
+#print axioms Passive.Physical.RadialKernel.envelope
+#print axioms Passive.Physical.RadialKernel.shift_re
+#print axioms Passive.Physical.RadialKernel.shift_im
+#print axioms Passive.Physical.RadialKernel.shift_nonzero
+#print axioms Passive.Physical.RadialKernel.shift_mem
+#print axioms Passive.Physical.RadialKernel.norm_shift_lower
+#print axioms Passive.Physical.RadialKernel.norm_shift_upper
+#print axioms Passive.Physical.RadialKernel.norm_rate_le
+#print axioms Passive.Physical.RadialKernel.norm_aux_le_rpow
+#print axioms Passive.Physical.RadialKernel.norm_aux_one_le
+#print axioms Passive.Physical.RadialKernel.norm_aux_le
+#print axioms Passive.Physical.RadialKernel.norm_density
+#print axioms Passive.Physical.RadialKernel.shift_power_bound
+#print axioms Passive.Physical.RadialKernel.env_bound
+#print axioms Passive.Physical.RadialKernel.integrable_env
+#print axioms Passive.Physical.RadialKernel.aux_cont
+#print axioms Passive.Physical.RadialKernel.density_meas
+#print axioms Passive.Physical.RadialKernel.density_bound
+#print axioms Passive.Physical.RadialKernel.density_integrable
+
+-- Passive/RadialODE.lean
+#print axioms Passive.Physical.RadialKernel.density_deriv
+#print axioms Passive.Physical.RadialKernel.laplace_hasDerivAt
+#print axioms Passive.Physical.RadialKernel.laplace_smooth
+#print axioms Passive.Physical.RadialKernel.shift_pow_deriv
+#print axioms Passive.Physical.RadialKernel.shift_mem_of_k
+#print axioms Passive.Physical.RadialKernel.boundary_cont
+#print axioms Passive.Physical.RadialKernel.rate_square
+#print axioms Passive.Physical.RadialKernel.boundary_deriv
+#print axioms Passive.Physical.RadialKernel.laplace_identity
+#print axioms Passive.Physical.RadialKernel.lag_derivative
+#print axioms Passive.Physical.RadialKernel.lag_ode
+
+-- Passive/RadialAvg.lean
+#print axioms Passive.Physical.RadialKernel.avg
+#print axioms Passive.Physical.RadialKernel.scaled_meas
+#print axioms Passive.Physical.RadialKernel.norm_scaled
+#print axioms Passive.Physical.RadialKernel.near_bound
+#print axioms Passive.Physical.RadialKernel.far_bound
+#print axioms Passive.Physical.RadialKernel.near_avg
+#print axioms Passive.Physical.RadialKernel.far_avg
+#print axioms Passive.Physical.RadialKernel.avg_near_val
+#print axioms Passive.Physical.RadialKernel.avg_far_val
+
+-- Passive/RadialScale.lean
+#print axioms Passive.Physical.RadialKernel.cpow_pos_smul
+#print axioms Passive.Physical.RadialKernel.aux_rescale
+#print axioms Passive.Physical.RadialKernel.avg_rescale
+#print axioms Passive.Physical.RadialKernel.density_rescale
+#print axioms Passive.Physical.RadialKernel.rescale_far
+#print axioms Passive.Physical.RadialKernel.rescale_near
+#print axioms Passive.Physical.RadialKernel.cis_cancel
+#print axioms Passive.Physical.RadialKernel.cis_zero
+#print axioms Passive.Physical.RadialKernel.laplace_near
+#print axioms Passive.Physical.RadialKernel.laplace_far
+
+-- Passive/RadialLog.lean
+#print axioms Passive.Physical.RadialKernel.sublinear_limit
+#print axioms Passive.Physical.RadialKernel.near_log_of_near_deriv
+
+-- Passive/Radial.lean
+#print axioms Passive.Physical.RadialKernel.exponent
+#print axioms Passive.Physical.RadialKernel.normalize
+#print axioms Passive.Physical.RadialKernel.outgoing
+#print axioms Passive.Physical.RadialKernel.amplitude
+#print axioms Passive.Physical.RadialKernel.exponent_gt
+#print axioms Passive.Physical.RadialKernel.gamma_ne
+#print axioms Passive.Physical.RadialKernel.normalize_identity
+#print axioms Passive.Physical.RadialKernel.amplitude_ne
+#print axioms Passive.Physical.RadialKernel.outgoing_deriv
+#print axioms Passive.Physical.RadialKernel.outgoing_smooth
+#print axioms Passive.Physical.RadialKernel.outgoing_ode
+#print axioms Passive.Physical.RadialKernel.outgoing_nearD
+#print axioms Passive.Physical.RadialKernel.outgoing_nearHigh
+#print axioms Passive.Physical.RadialKernel.outgoing_nearTwo
+#print axioms Passive.Physical.RadialKernel.spread_eq
+#print axioms Passive.Physical.RadialKernel.outgoing_far
+#print axioms Passive.Physical.RadialKernel.outgoing_farD
+#print axioms Passive.Physical.RadialKernel.build
+#print axioms Passive.Physical.exists_radial
+
+-- Passive/SphereMeasure.lean
+#print axioms Passive.Physical.Spherical.Space
+#print axioms Passive.Physical.Spherical.Sphere
+#print axioms Passive.Physical.Spherical.embed
+#print axioms Passive.Physical.Spherical.embed_apply
+#print axioms Passive.Physical.Spherical.embed_continuous
+#print axioms Passive.Physical.Spherical.norm_embed_sq
+#print axioms Passive.Physical.Spherical.norm_embed
+#print axioms Passive.Physical.Spherical.inner_embed
+#print axioms Passive.Physical.Spherical.sph_unit
+#print axioms Passive.Physical.Spherical.asPoint
+#print axioms Passive.Physical.Spherical.asPoint_continuous
+#print axioms Passive.Physical.Spherical.isoSphere
+#print axioms Passive.Physical.Spherical.isoSphere_continuous
+#print axioms Passive.Physical.Spherical.raw
+#print axioms Passive.Physical.Spherical.raw_invariant
+#print axioms Passive.Physical.Spherical.normalized
+#print axioms Passive.Physical.Spherical.uniform
+#print axioms Passive.Physical.Spherical.uniform_prob
+#print axioms Passive.Physical.Spherical.asSphere
+#print axioms Passive.Physical.Spherical.asSphere_continuous
+#print axioms Passive.Physical.Spherical.compact
+#print axioms Passive.Physical.Spherical.reflect
+#print axioms Passive.Physical.Spherical.reflect_continuous
+#print axioms Passive.Physical.Spherical.reflect_coord
+#print axioms Passive.Physical.Spherical.reflect_invariant
+#print axioms Passive.Physical.Spherical.integral_reflect
+
+-- Passive/SphereCalculus.lean
+#print axioms Passive.Physical.Spherical.cint
+#print axioms Passive.Physical.Spherical.hasDeriv_sphere
+#print axioms Passive.Physical.Spherical.dot_bound
+#print axioms Passive.Physical.Spherical.rad
+#print axioms Passive.Physical.Spherical.weight
+#print axioms Passive.Physical.Spherical.rad_pos
+#print axioms Passive.Physical.Spherical.weight_smooth
+#print axioms Passive.Physical.Spherical.weight_deriv
+#print axioms Passive.Physical.Spherical.dot_add
+#print axioms Passive.Physical.Spherical.dot_sub
+#print axioms Passive.Physical.Spherical.dot_reflect
+#print axioms Passive.Physical.Spherical.coord_cont
+#print axioms Passive.Physical.Spherical.dot_cont
+#print axioms Passive.Physical.Spherical.wt_cont
+
+-- Passive/SphereAngular.lean
+#print axioms Passive.Physical.Spherical.axis
+#print axioms Passive.Physical.Spherical.dot_axis
+#print axioms Passive.Physical.Spherical.dot_axis_self
+#print axioms Passive.Physical.Spherical.coeff
+#print axioms Passive.Physical.Spherical.stepI
+#print axioms Passive.Physical.Spherical.stepZ
+#print axioms Passive.Physical.Spherical.refl_steps
+#print axioms Passive.Physical.Spherical.stepI_zero
+#print axioms Passive.Physical.Spherical.stepZ_zero
+#print axioms Passive.Physical.Spherical.coeff_deriv
+#print axioms Passive.Physical.Spherical.stepI_deriv
+#print axioms Passive.Physical.Spherical.stepZ_deriv
+#print axioms Passive.Physical.Spherical.testAng
+#print axioms Passive.Physical.Spherical.gradZ
+#print axioms Passive.Physical.Spherical.testAngD
+#print axioms Passive.Physical.Spherical.testAng_deriv
+#print axioms Passive.Physical.Spherical.curve
+#print axioms Passive.Physical.Spherical.curve_smooth
+#print axioms Passive.Physical.Spherical.testAng_integral
+#print axioms Passive.Physical.Spherical.ang
+#print axioms Passive.Physical.Spherical.sum_ang
+#print axioms Passive.Physical.Spherical.testAng_cont
+#print axioms Passive.Physical.Spherical.ang_integral
+
+-- Passive/SphereFlux.lean
+#print axioms Passive.Physical.Spherical.fluxF
+#print axioms Passive.Physical.Spherical.fluxG
+#print axioms Passive.Physical.Spherical.derivWt
+#print axioms Passive.Physical.Spherical.derivF
+#print axioms Passive.Physical.Spherical.derivG
+#print axioms Passive.Physical.Spherical.flux_const
+#print axioms Passive.Physical.Spherical.integralF
+#print axioms Passive.Physical.Spherical.integralG
+#print axioms Passive.Physical.Spherical.nonneg
+#print axioms Passive.Physical.Spherical.econt
+#print axioms Passive.Physical.Spherical.sub_lower
+#print axioms Passive.Physical.Spherical.sub_upper
+#print axioms Passive.Physical.Spherical.dist_pos
+#print axioms Passive.Physical.Spherical.e_sub_sq
+#print axioms Passive.Physical.Spherical.direction
+#print axioms Passive.Physical.Spherical.rescale
+
+-- Passive/SphereMass.lean
+#print axioms Passive.Physical.Spherical.weak
+#print axioms Passive.Physical.Spherical.decompP
+#print axioms Passive.Physical.Spherical.decompW
+#print axioms Passive.Physical.Spherical.inv_mem
+#print axioms Passive.Physical.Spherical.flux_integrable
+#print axioms Passive.Physical.Spherical.massP
+#print axioms Passive.Physical.Spherical.massW
+#print axioms Passive.Physical.Spherical.mass_le_one
+#print axioms Passive.Physical.Spherical.dist_cont
+#print axioms Passive.Physical.Spherical.poisson_cont
+#print axioms Passive.Physical.Spherical.weak_cont
+#print axioms Passive.Physical.Spherical.weak_nonneg
+#print axioms Passive.Physical.Spherical.poisson_nonneg
+
+-- Passive/SphereBoundary.lean
+#print axioms Passive.Physical.Spherical.weak_meas
+#print axioms Passive.Physical.Spherical.radial_out
+#print axioms Passive.Physical.Spherical.boundary_mass
+#print axioms Passive.Physical.Spherical.MassBound
+#print axioms Passive.Physical.Spherical.weak_bound
+#print axioms Passive.Physical.Spherical.poisson_bound
+
+-- Passive/SphereLayer.lean
+#print axioms Passive.Physical.Spherical.layer
+#print axioms Passive.Physical.Spherical.layer_integrable
+#print axioms Passive.Physical.Spherical.layer_tube
+#print axioms Passive.Physical.Spherical.layer_limit
+#print axioms Passive.Physical.Spherical.sep
+#print axioms Passive.Physical.Spherical.amp
+#print axioms Passive.Physical.Spherical.sep_cont
+#print axioms Passive.Physical.Spherical.sep_self
+#print axioms Passive.Physical.Spherical.sep_ne
+#print axioms Passive.Physical.Spherical.amp_cont
+#print axioms Passive.Physical.Spherical.off_diag_weak
+#print axioms Passive.Physical.Spherical.off_diag_poisson
+
+-- Passive/Sphere.lean
+#print axioms Passive.Physical.Spherical.error_eq
+#print axioms Passive.Physical.Spherical.error_lim
+#print axioms Passive.Physical.Spherical.error_continuous
+#print axioms Passive.Physical.Spherical.error_le
+#print axioms Passive.Physical.Spherical.poisson_lim
+#print axioms Passive.Physical.Spherical.trace_lim
+#print axioms Passive.Physical.exists_sphere
+
+-- Passive/ProfileBasics.lean
+#print axioms Passive.Physical.Beam.spread_pos
+#print axioms Passive.Physical.Beam.dot_add
+#print axioms Passive.Physical.Beam.dot_sub
+#print axioms Passive.Physical.Beam.dot_neg
+#print axioms Passive.Physical.Beam.dot_zero
+#print axioms Passive.Physical.Beam.dot_smul_right
+#print axioms Passive.Physical.Beam.enonneg
+#print axioms Passive.Physical.Beam.coor
+#print axioms Passive.Physical.Beam.norm_le
+#print axioms Passive.Physical.Beam.epos
+#print axioms Passive.Physical.Beam.eunit
+#print axioms Passive.Physical.Beam.unit_ne
+#print axioms Passive.Physical.Beam.escale
+#print axioms Passive.Physical.Beam.ray_scale
+#print axioms Passive.Physical.Beam.ray_unit
+#print axioms Passive.Physical.Beam.ray_recover
+#print axioms Passive.Physical.Beam.dot_cont
+#print axioms Passive.Physical.Beam.econt
+#print axioms Passive.Physical.Beam.ray_cont
+#print axioms Passive.Physical.Beam.line_null
+#print axioms Passive.Physical.Beam.perp_pos
+#print axioms Passive.Physical.Beam.phase_pos
+#print axioms Passive.Physical.Beam.unit_launch
+#print axioms Passive.Physical.Beam.cis_unit
+#print axioms Passive.Physical.Beam.weight
+#print axioms Passive.Physical.Beam.wave
+#print axioms Passive.Physical.Beam.weight_pos
+#print axioms Passive.Physical.Beam.wave_norm
+#print axioms Passive.Physical.Beam.weight_cont
+#print axioms Passive.Physical.Beam.wave_cont
+#print axioms Passive.Physical.Beam.band
+#print axioms Passive.Physical.Beam.band_pos
+#print axioms Passive.Physical.Beam.band_compact
+#print axioms Passive.Physical.Beam.uniform_wave
+#print axioms Passive.Physical.Beam.Block
+#print axioms Passive.Physical.Beam.Block.full
+#print axioms Passive.Physical.Beam.Block.Safe
+#print axioms Passive.Physical.Beam.Block.compact
+#print axioms Passive.Physical.Beam.Block.dist
+#print axioms Passive.Physical.Beam.exists_safe
+
+-- Passive/ProfilePhase.lean
+#print axioms Passive.Physical.Beam.tile
+#print axioms Passive.Physical.Beam.mem_tile
+#print axioms Passive.Physical.Beam.tile_meas
+#print axioms Passive.Physical.Beam.tile_null
+#print axioms Passive.Physical.Beam.tile_mass
+#print axioms Passive.Physical.Beam.tile_finite
+#print axioms Passive.Physical.Beam.Block.region
+#print axioms Passive.Physical.Beam.Block.sub
+#print axioms Passive.Physical.Beam.Block.avg
+#print axioms Passive.Physical.Beam.Block.H
+#print axioms Passive.Physical.Beam.Block.wave_contOn
+#print axioms Passive.Physical.Beam.Block.avg_close
+#print axioms Passive.Physical.Beam.tangent
+#print axioms Passive.Physical.Beam.turn
+#print axioms Passive.Physical.Beam.enorm_deriv
+#print axioms Passive.Physical.Beam.ray_deriv
+#print axioms Passive.Physical.Beam.turn_range
+#print axioms Passive.Physical.Beam.gain
+#print axioms Passive.Physical.Beam.damp
+#print axioms Passive.Physical.Beam.gain_cont
+#print axioms Passive.Physical.Beam.gain_ne
+#print axioms Passive.Physical.Beam.damp_le
+#print axioms Passive.Physical.Beam.damp_lt
+#print axioms Passive.Physical.Beam.step
+#print axioms Passive.Physical.Beam.osc
+#print axioms Passive.Physical.Beam.ratio
+#print axioms Passive.Physical.Beam.step_lim
+#print axioms Passive.Physical.Beam.ratio_lim
+#print axioms Passive.Physical.Beam.osc_step
+
+-- Passive/ProfileDecay.lean
+#print axioms Passive.Physical.Beam.localWave
+#print axioms Passive.Physical.Beam.osc_cont
+#print axioms Passive.Physical.Beam.localWave_integrable
+#print axioms Passive.Physical.Beam.envelope
+#print axioms Passive.Physical.Beam.envelope_integrable
+#print axioms Passive.Physical.Beam.localWave_bound
+#print axioms Passive.Physical.Beam.stepV
+#print axioms Passive.Physical.Beam.stepV_lim
+#print axioms Passive.Physical.Beam.delta
+#print axioms Passive.Physical.Beam.gain_contOn
+#print axioms Passive.Physical.Beam.delta_integrable
+#print axioms Passive.Physical.Beam.delta_lim
+#print axioms Passive.Physical.Beam.delta_bound
+#print axioms Passive.Physical.Beam.integral_delta_lim
+#print axioms Passive.Physical.Beam.residual
+#print axioms Passive.Physical.Beam.residual_cont
+#print axioms Passive.Physical.Beam.loss
+#print axioms Passive.Physical.Beam.loss_zero
+#print axioms Passive.Physical.Beam.loss_succ
+#print axioms Passive.Physical.Beam.loss_approx
+#print axioms Passive.Physical.Beam.loss_bound
+#print axioms Passive.Physical.Beam.residual_small
+#print axioms Passive.Physical.Beam.decay_sequence
+#print axioms Passive.Physical.Beam.direction_compact
+#print axioms Passive.Physical.Beam.decay
+
+-- Passive/ProfileGrid.lean
+#print axioms Passive.Physical.Beam.Grid
+#print axioms Passive.Physical.Beam.grid_card
+#print axioms Passive.Physical.Beam.Block.pitch
+#print axioms Passive.Physical.Beam.Block.tag
+#print axioms Passive.Physical.Beam.Block.cell
+#print axioms Passive.Physical.Beam.pitch_pos
+#print axioms Passive.Physical.Beam.pitch_times
+#print axioms Passive.Physical.Beam.cell_sub
+#print axioms Passive.Physical.Beam.tag_mem
+#print axioms Passive.Physical.Beam.cell_dist
+#print axioms Passive.Physical.Beam.cell_floor
+#print axioms Passive.Physical.Beam.cell_union
+#print axioms Passive.Physical.Beam.cells_disjoint
+#print axioms Passive.Physical.Beam.subblock
+#print axioms Passive.Physical.Beam.subblock_sub
+#print axioms Passive.Physical.Beam.avg_cells
+#print axioms Passive.Physical.Beam.grid_compare
+
+-- Passive/ProfileRows.lean
+#print axioms Passive.Physical.Beam.gap
+#print axioms Passive.Physical.Beam.gap_lt
+#print axioms Passive.Physical.Beam.gap_pos
+#print axioms Passive.Physical.Beam.gap_cast
+#print axioms Passive.Physical.Beam.kernel1
+#print axioms Passive.Physical.Beam.kernel1_pos
+#print axioms Passive.Physical.Beam.kernel1_telescope
+#print axioms Passive.Physical.Beam.kernel1_sum
+#print axioms Passive.Physical.Beam.gap_range
+#print axioms Passive.Physical.Beam.gap_sum
+#print axioms Passive.Physical.Beam.tileFactor
+#print axioms Passive.Physical.Beam.factor_sum
+#print axioms Passive.Physical.Beam.product_sum
+#print axioms Passive.Physical.Beam.product_majorant
+#print axioms Passive.Physical.Beam.row_sum
+#print axioms Passive.Physical.Beam.radius
+#print axioms Passive.Physical.Beam.major
+#print axioms Passive.Physical.Beam.major_ge
+#print axioms Passive.Physical.Beam.radial_gap
+#print axioms Passive.Physical.Beam.gap_error
+#print axioms Passive.Physical.Beam.pair_estimate
+#print axioms Passive.Physical.Beam.radius_pos
+#print axioms Passive.Physical.Beam.radius_ratio
+#print axioms Passive.Physical.Beam.gridEquiv
+#print axioms Passive.Physical.Beam.cloud
+#print axioms Passive.Physical.Beam.rowConstant
+#print axioms Passive.Physical.Beam.rowConstant_pos
+#print axioms Passive.Physical.Beam.cloud_mean
+#print axioms Passive.Physical.Beam.cloud_sparse
+
+-- Passive/Profile.lean
+#print axioms Passive.Physical.Beam.extra
+#print axioms Passive.Physical.Beam.extra_pos
+#print axioms Passive.Physical.Beam.unit_angle
+#print axioms Passive.Physical.Beam.reach
+#print axioms Passive.Physical.Beam.atten
+#print axioms Passive.Physical.Beam.atten_bound
+#print axioms Passive.Physical.Beam.placed_focus
+#print axioms Passive.Physical.Beam.weight_bound
+#print axioms Passive.Physical.Beam.point_tolerance
+#print axioms Passive.Physical.Beam.point_sample
+#print axioms Passive.Physical.Beam.mesh
+#print axioms Passive.Physical.Beam.sample
+#print axioms Passive.Physical.Beam.construct
+#print axioms Passive.Physical.exists_profile
+
+-- Passive/OpticsKernel.lean
+#print axioms Passive.Physical.Layer.Optic.mono_cap
+#print axioms Passive.Physical.Layer.Optic.mono_lim
+#print axioms Passive.Physical.Layer.Optic.cent_lim
+#print axioms Passive.Physical.Layer.Optic.dip_lim
+#print axioms Passive.Physical.Layer.Optic.scale_mul
+#print axioms Passive.Physical.Layer.Optic.scale_smallshift
+#print axioms Passive.Physical.Layer.Optic.rim_shift
+#print axioms Passive.Physical.Layer.Optic.outside_ev
+#print axioms Passive.Physical.Layer.Optic.normalized
+#print axioms Passive.Physical.Layer.Optic.dipole
+#print axioms Passive.Physical.Layer.Optic.free_lim
+#print axioms Passive.Physical.Layer.Optic.joint
+#print axioms Passive.Physical.Layer.Optic.shrinking
+#print axioms Passive.Physical.Layer.Optic.receding
+#print axioms Passive.Physical.Layer.Optic.thresholds
+#print axioms Passive.Physical.Layer.Optic.uniform_free
+#print axioms Passive.Physical.Layer.Optic.point_bound
+#print axioms Passive.Physical.Layer.optics_bound
+
+-- Passive/Optics.lean
+#print axioms Passive.Physical.Layer.Optic.pathErr
+#print axioms Passive.Physical.Layer.Optic.numer
+#print axioms Passive.Physical.Layer.Optic.path_identity
+#print axioms Passive.Physical.Layer.Optic.path_bound
+#print axioms Passive.Physical.Layer.Optic.receiver_far
+#print axioms Passive.Physical.Layer.Optic.receiver_ratio
+#print axioms Passive.Physical.Layer.Optic.correction_lim
+#print axioms Passive.Physical.Layer.Optic.incidentErr
+#print axioms Passive.Physical.Layer.Optic.incident_lim
+#print axioms Passive.Physical.Layer.Optic.adjusted
+#print axioms Passive.Physical.Layer.Optic.adjusted_lim
+#print axioms Passive.Physical.Layer.Optic.uniform_adjusted
+#print axioms Passive.Physical.Layer.Optic.phase
+#print axioms Passive.Physical.Layer.Optic.phase_norm
+#print axioms Passive.Physical.Layer.Optic.phase_mul
+#print axioms Passive.Physical.Layer.Optic.amp
+#print axioms Passive.Physical.Layer.Optic.amp_mul
+#print axioms Passive.Physical.Layer.Optic.focus_eq
+#print axioms Passive.Physical.Layer.Optic.focus_norm
+#print axioms Passive.Physical.Layer.Optic.adjust_identity
+#print axioms Passive.Physical.Layer.Optic.point_focus
+#print axioms Passive.Physical.Layer.Optic.avg_add
+#print axioms Passive.Physical.Layer.optics_focus
+
+-- Passive/TraceAmplitudes.lean
+#print axioms Passive.Physical.Layer.TraceAux.complete
+#print axioms Passive.Physical.Layer.TraceAux.complete_cont
+#print axioms Passive.Physical.Layer.TraceAux.lead
+#print axioms Passive.Physical.Layer.TraceAux.companion
+#print axioms Passive.Physical.Layer.TraceAux.remainder
+#print axioms Passive.Physical.Layer.TraceAux.lead_cont
+#print axioms Passive.Physical.Layer.TraceAux.companion_cont
+#print axioms Passive.Physical.Layer.TraceAux.rem_cont
+#print axioms Passive.Physical.Layer.TraceAux.lead_zero
+#print axioms Passive.Physical.Layer.TraceAux.rem_zero
+#print axioms Passive.Physical.Layer.TraceAux.A
+#print axioms Passive.Physical.Layer.TraceAux.B
+#print axioms Passive.Physical.Layer.TraceAux.A_cont
+#print axioms Passive.Physical.Layer.TraceAux.B_cont
+#print axioms Passive.Physical.Layer.TraceAux.A_zero
+#print axioms Passive.Physical.Layer.TraceAux.B_zero
+#print axioms Passive.Physical.Layer.TraceAux.base_nonzero
+#print axioms Passive.Physical.Layer.TraceAux.small
+
+-- Passive/TraceGeometry.lean
+#print axioms Passive.Physical.Layer.TraceAux.coord
+#print axioms Passive.Physical.Layer.TraceAux.coord_rim
+#print axioms Passive.Physical.Layer.TraceAux.coord_out
+#print axioms Passive.Physical.Layer.TraceAux.coord_lim
+#print axioms Passive.Physical.Layer.TraceAux.ext_ne
+#print axioms Passive.Physical.Layer.TraceAux.delta_eq
+#print axioms Passive.Physical.Layer.TraceAux.delta_len
+#print axioms Passive.Physical.Layer.TraceAux.delta_pos
+#print axioms Passive.Physical.Layer.TraceAux.delta_ray
+#print axioms Passive.Physical.Layer.TraceAux.twice_proj
+#print axioms Passive.Physical.Layer.TraceAux.dip_alg
+#print axioms Passive.Physical.Layer.TraceAux.unitMode
+#print axioms Passive.Physical.Layer.TraceAux.mono_alg
+#print axioms Passive.Physical.Layer.TraceAux.correction
+#print axioms Passive.Physical.Layer.TraceAux.dip_ident
+#print axioms Passive.Physical.Layer.TraceAux.free_ident
+#print axioms Passive.Physical.Layer.TraceAux.correction_lim
+
+-- Passive/Trace.lean
+#print axioms Passive.Physical.Layer.TraceAux.avg_ident
+#print axioms Passive.Physical.Layer.imprint
+#print axioms Passive.Physical.Layer.imprint_limit
+#print axioms Passive.Physical.Layer.imprint_zero
+#print axioms Passive.Physical.Layer.imprint_sub
+#print axioms Passive.Physical.Layer.imprint_small
+
+-- Passive/WeakDriver.lean
+#print axioms Passive.Physical.Layer.Estimates
+#print axioms Passive.Physical.Layer.WeakLayer.major
+#print axioms Passive.Physical.Layer.WeakLayer.Control
+#print axioms Passive.Physical.Layer.WeakLayer.field
+#print axioms Passive.Physical.Layer.WeakLayer.neighbor
+#print axioms Passive.Physical.Layer.WeakLayer.edge
+#print axioms Passive.Physical.Layer.WeakLayer.neighbor_self
+#print axioms Passive.Physical.Layer.WeakLayer.neighbor_other
+#print axioms Passive.Physical.Layer.WeakLayer.field_zero
+#print axioms Passive.Physical.Layer.WeakLayer.edge_zero
+#print axioms Passive.Physical.Layer.WeakLayer.field_limit
+#print axioms Passive.Physical.Layer.WeakLayer.beam
+#print axioms Passive.Physical.Layer.WeakLayer.major_nonneg
+#print axioms Passive.Physical.Layer.WeakLayer.far_dist
+#print axioms Passive.Physical.Layer.WeakLayer.major_lim
+#print axioms Passive.Physical.Layer.WeakLayer.at_index
+#print axioms Passive.Physical.Layer.WeakLayer.field_bound
+#print axioms Passive.Physical.Layer.WeakLayer.field_tail
+#print axioms Passive.Physical.Layer.WeakLayer.driver
+
+-- Passive/WeakDefect.lean
+#print axioms Passive.Physical.Layer.WeakLayer.row
+#print axioms Passive.Physical.Layer.WeakLayer.Diagonal
+#print axioms Passive.Physical.Layer.WeakLayer.RowFar
+#print axioms Passive.Physical.Layer.WeakLayer.neighbor_bound
+#print axioms Passive.Physical.Layer.WeakLayer.neighbor_sum
+#print axioms Passive.Physical.Layer.WeakLayer.edge_defect
+
+-- Passive/WeakCloud.lean
+#print axioms Passive.Physical.Layer.WeakLayer.spacing
+#print axioms Passive.Physical.Layer.WeakLayer.coefficient
+#print axioms Passive.Physical.Layer.WeakLayer.Wide
+#print axioms Passive.Physical.Layer.WeakLayer.wide_of_sparse
+#print axioms Passive.Physical.Layer.WeakLayer.seat
+#print axioms Passive.Physical.Layer.WeakLayer.rig
+#print axioms Passive.Physical.Layer.WeakLayer.remote
+#print axioms Passive.Physical.Layer.WeakLayer.inner_geo
+#print axioms Passive.Physical.Layer.WeakLayer.edge_geo
+#print axioms Passive.Physical.Layer.WeakLayer.row_far
+#print axioms Passive.Physical.Layer.WeakLayer.rate
+#print axioms Passive.Physical.Layer.WeakLayer.rate_pos
+#print axioms Passive.Physical.Layer.WeakLayer.count_pos
+#print axioms Passive.Physical.Layer.WeakLayer.power_pos
+#print axioms Passive.Physical.Layer.WeakLayer.Scaled
+#print axioms Passive.Physical.Layer.WeakLayer.major_scale
+#print axioms Passive.Physical.Layer.WeakLayer.major_sum
+#print axioms Passive.Physical.Layer.WeakLayer.row_sum
+#print axioms Passive.Physical.Layer.WeakLayer.cloud_cost
+#print axioms Passive.Physical.Layer.WeakLayer.cloud_defect
+
+-- Passive/WeakFocus.lean
+#print axioms Passive.Physical.Layer.WeakLayer.focus_sum
+#print axioms Passive.Physical.Layer.WeakLayer.phase
+#print axioms Passive.Physical.Layer.WeakLayer.focus_assemble
+#print axioms Passive.Physical.Layer.WeakLayer.FocusFit
+#print axioms Passive.Physical.Layer.WeakLayer.cloud_realizes
+
+-- Passive/WeakRaw.lean
+#print axioms Passive.Physical.Layer.WeakLayer.choose_sample
+#print axioms Passive.Physical.Layer.WeakLayer.apply_sample
+#print axioms Passive.Physical.Layer.weak_raw
+
+-- Passive/InteriorProbe.lean
+#print axioms Passive.Physical.Layer.Interior.flip
+#print axioms Passive.Physical.Layer.Interior.flip_apply
+#print axioms Passive.Physical.Layer.Interior.dot_ne
+#print axioms Passive.Physical.Layer.Interior.flip_dot
+#print axioms Passive.Physical.Layer.Interior.flip_flip
+#print axioms Passive.Physical.Layer.Interior.flip_unit
+#print axioms Passive.Physical.Layer.Interior.flip_vol
+#print axioms Passive.Physical.Layer.Interior.multiplier
+#print axioms Passive.Physical.Layer.Interior.multiplier_constant
+#print axioms Passive.Physical.Layer.Interior.probe
+#print axioms Passive.Physical.Layer.Interior.probe_smooth
+#print axioms Passive.Physical.Layer.Interior.probe_support
+#print axioms Passive.Physical.Layer.Interior.probe_one
+#print axioms Passive.Physical.Layer.Interior.probe_compact
+#print axioms Passive.Physical.Layer.Interior.probe_nonzero
+#print axioms Passive.Physical.Layer.Interior.Probe
+#print axioms Passive.Physical.Layer.Interior.axis
+#print axioms Passive.Physical.Layer.Interior.exists_probe
+
+-- Passive/Interior.lean
+#print axioms Passive.Physical.Layer.Interior.reproduce
+#print axioms Passive.Physical.Layer.Interior.mass
+#print axioms Passive.Physical.Layer.Interior.choose_eta
+#print axioms Passive.Physical.Layer.Interior.packet_bound
+#print axioms Passive.Physical.Layer.Interior.packet_estimate
+#print axioms Passive.Physical.Layer.Interior.outside_connected
+#print axioms Passive.Physical.Layer.Interior.to_packet
+#print axioms Passive.Physical.Layer.Interior.control_region
+#print axioms Passive.Physical.Layer.interior
+
+-- Passive/Finish.lean
+#print axioms Passive.Physical.Layer.Finish.response
+#print axioms Passive.Physical.Layer.Finish.total
+#print axioms Passive.Physical.Layer.Finish.scattered
+#print axioms Passive.Physical.Layer.Finish.exterior_eq
+#print axioms Passive.Physical.Layer.Finish.scattered_near
+#print axioms Passive.Physical.Layer.Finish.scattered_regular
+#print axioms Passive.Physical.Layer.Finish.plane_regular
+#print axioms Passive.Physical.Layer.Finish.total_regular
+#print axioms Passive.Physical.Layer.Finish.smooth_of_regular
+#print axioms Passive.Physical.Layer.Finish.scattered_out
+#print axioms Passive.Physical.Layer.Finish.boundary_rim
+#print axioms Passive.Physical.Layer.Finish.dirichlet
+#print axioms Passive.Physical.Layer.Finish.problem
+#print axioms Passive.Physical.Layer.Finish.total_smooth
+#print axioms Passive.Physical.Layer.Finish.total_pde
+#print axioms Passive.Physical.Layer.Finish.solution
+#print axioms Passive.Physical.Layer.Finish.clearance
+#print axioms Passive.Physical.Layer.Finish.field_error
+#print axioms Passive.Physical.Layer.Finish.output_smooth
+#print axioms Passive.Physical.Layer.Finish.output_pde
+#print axioms Passive.Physical.Layer.finish_realization
+
+-- Passive/Synthesis.lean
+#print axioms Passive.Physical.realize_values
+#print axioms Passive.Physical.realization
+#print axioms Passive.local_synthesis
+#print axioms Passive.analytic_inputs_and_synthesis
+
+namespace FullRegression
+variable {n m : ℕ} {k ε b : ℝ} {d : Point n}
+
+/-- Expand the local statement all the way to geometries, the incident
+amplitude, both equations, the exterior boundary trace and the actual jets. -/
+theorem actual (hn : 2 ≤ n) (hk : 0 < k) (hd : dot d d = 1)
+    (T : HelmholtzTarget n m k) (hε : 0 < ε) (hb : 0 < b) :
+    ∃ (C : Configuration n) (U s : Point n → ℂ) (η : ℝ),
+      0 < η ∧ η < ε ∧ C.clearance T.carrier b ∧
+      (∀ x, U x = planeWave k d x + s x) ∧
+      ContDiffOn ℝ 2 U (exterior C) ∧ ContDiffOn ℝ m U (exterior C) ∧
+      ContDiffOn ℝ 2 s (exterior C) ∧ HelmholtzEquation k U (exterior C) ∧
+      HelmholtzEquation k s (exterior C) ∧ Sommerfeld n k s ∧
+      (∀ t ∈ C.balls, ∀ x ∈ t.boundary, U x = 0 ∧ ContinuousWithinAt U (exterior C) x) ∧
+      ∀ l : List (Fin n), l.length ≤ m → ∀ x ∈ T.carrier,
+        ‖iteratedDirectionalDerivative l U x - iteratedDirectionalDerivative l T.field x‖ < η := by
+  obtain ⟨w⟩ := (local_synthesis hn m).2 k hk d hd T (ε/2) b (half_pos hε) hb
+  let W := w.witness
+  let S := W.solution
+  exact ⟨w.problem.configuration,S.total,S.scattered,ε/2,half_pos hε,half_lt_self hε,W.clearance,
+    fun x => by rw [S.decomposition,w.fixed_incident.1,w.fixed_incident.2],
+    S.total_smooth,W.regularity,S.scattered_smooth,
+    (congrArg (fun a => HelmholtzEquation a S.total (exterior w.problem.configuration))
+      w.fixed_incident.1).mp S.total_helmholtz,
+    (congrArg (fun a => HelmholtzEquation a S.scattered (exterior w.problem.configuration))
+      w.fixed_incident.1).mp S.scattered_helmholtz,
+    (congrArg (fun a => Sommerfeld n a S.scattered) w.fixed_incident.1).mp S.outgoing,S.sound_soft,fun l hl => W.approximation.2 ⟨l,hl⟩⟩
+
+/-- Cancel the fixed direction inside the intermediate packet. This forces
+nonzero scattering for every nonempty carrier at tolerance at most one. -/
+theorem quiet (hn : 2 ≤ n) (hk : 0 < k) (hd : dot d d = 1)
+    (T : HelmholtzTarget n m k) (hε : 0 < ε) (h : ε ≤ 1) (hb : 0 < b) :
+    ∃ w : SynthesisWitness n m k d T.carrier ⟨fun _ => 0⟩ ε b,
+      ¬ Set.EqOn w.witness.solution.scattered (fun _ => 0)
+        (exterior w.problem.configuration) := by
+  let A : WavePacket n := ⟨1,fun _ => -1,fun _ => d,fun _ => hd⟩
+  have hz : A.output k d m = ⟨fun _ => 0⟩ := by simp [WavePacket.output,A]
+  have ht := (Physical.realization hn m).realize k hk d hd T A ε b hε hb
+  rw [hz] at ht
+  obtain ⟨w⟩ := ht
+  exact ⟨w,Independent.zero_target_needs_scattering T.carrier_nonempty h w⟩
+
+end FullRegression
+
+#print axioms FullRegression.actual
+#print axioms FullRegression.quiet

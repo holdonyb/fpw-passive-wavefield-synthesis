@@ -73,7 +73,18 @@ try {
 
   $moduleDir = Join-Path $OutputDirectory "Passive"
   New-Item -ItemType Directory -Force -Path $moduleDir | Out-Null
-  $modules = @("Division", "Heat", "Kernel", "Support", "Transfer", "Annihilator", "Packets", "Cutoff", "Collar", "JetIntegral", "PacketCalculus", "Density", "Runge")
+  $modules = @(
+    "Division", "Heat", "Kernel", "Support", "Transfer", "Annihilator",
+    "Packets", "Cutoff", "Collar", "JetIntegral", "PacketCalculus", "Density",
+    "Runge", "PhysData", "PhysGeometry", "PhysRegular", "PhysPole", "PhysAverage",
+    "PhysRadiation", "PhysDrive", "PhysRig", "PhysRepair", "PhysJoin", "PhysAttain",
+    "PhysAssemble", "RadialRaw", "RadialODE", "RadialAvg", "RadialScale", "RadialLog",
+    "Radial", "SphereMeasure", "SphereCalculus", "SphereAngular", "SphereFlux", "SphereMass",
+    "SphereBoundary", "SphereLayer", "Sphere", "ProfileBasics", "ProfilePhase", "ProfileDecay",
+    "ProfileGrid", "ProfileRows", "Profile", "OpticsKernel", "Optics", "TraceAmplitudes",
+    "TraceGeometry", "Trace", "WeakDriver", "WeakDefect", "WeakCloud", "WeakFocus",
+    "WeakRaw", "InteriorProbe", "Interior", "Finish", "Synthesis"
+  )
   $found = @(Get-ChildItem -LiteralPath "Passive" -Recurse -File -Filter '*.lean' | ForEach-Object BaseName)
   if (Compare-Object -ReferenceObject $modules -DifferenceObject $found) {
     throw "Clean replay module list and sources disagree"
