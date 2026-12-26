@@ -75,12 +75,7 @@ try {
   & lean @leanArgs Audit.lean -o (Join-Path $OutputDirectory "Audit.olean") 2>&1 | Tee-Object -FilePath $auditLog
   if ($LASTEXITCODE -ne 0) { throw "Audit.lean clean replay failed with exit code $LASTEXITCODE" }
 
-  $hits = Get-ChildItem -LiteralPath $project -Recurse -File -Filter "*.lean" |
-    Select-String -Pattern '^\s*(sorry|axiom)\b'
-  if ($null -ne $hits) {
-    $hits | ForEach-Object { Write-Error $_.ToString() }
-    throw "Forbidden source token found"
-  }
+  & "$project/check-audit.ps1" -LogText (Get-Content -Raw -LiteralPath $auditLog)
 
   $passiveSize = (Get-Item -LiteralPath (Join-Path $OutputDirectory "Passive.olean")).Length
   Write-Output ("PASS: single-thread clean replay, audit, and source scan; Passive.olean bytes=" + $passiveSize)

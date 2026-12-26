@@ -1,76 +1,41 @@
 # 形式化与复核状态
 
-更新日期：2026-12-25（Asia/Shanghai）
+2026 年 12 月 26 日 · Lean 4.31.0 · Mathlib 固定于 lake-manifest.json
 
-- 研究稿：`paper/proof.zh.md`
-- HTML 阅读版：`paper/proof.zh.html`
-- 无条件边界与反例：`UNCONDITIONAL_BOUNDARY.md`
-- Lean 4：Passive.lean 核心模块已建立并通过构建
-- 外部同行评审：尚无
-- 当前范围：任意固定维数的局部逼近、等半径阵列、有限点相容导数插值和孔洞限制，均以研究稿中的假设为准
+## 结论
 
-## 已形式化
+[Passive.lean](Passive.lean) 证明了固定平面波的 Helmholtz 恒等式、外域解差的闭合、非空阵列不可能在整个外域零散射，以及给定两项分析输入时的局部合成。解析稿定理 1 的全部分析步骤尚未在 Lean 中证明。等半径加强、球簇、有限点精确插值和孔洞通量障碍仍属于解析研究稿。
 
-- Point n、固定平面波 planeWave、有限声软球 Ball 和有限配置 Configuration
-- 球间互斥、正净空、声软边界和 Sommerfeld 辐射条件的定义
-- 物理总场的固定入射分解 total = planeWave + scattered
-- 以有限坐标 jet 为接口的 CmError、物理见证 SynthesisWitness 和局部逼近逻辑骨架
-- 误差三角不等式、总场分解和声软边界取值定理
-- 二维离散 Herglotz 波的有限求和定义及同方向振幅叠加定理
-- 任意有限点和有限 jet 采样集的误差限制定理
-- 带明确目标解谓词的二维 Runge 逼近接口
-- Runge 逼近误差与被动实现误差的二维合成定理
-- 二维目标的显式 Helmholtz 方程、开邻域、补集连通和 jet 函数值相容条件
-- 二维目标场的 `ContDiffOn` 平滑性和 jet 与迭代方向导数相容条件
-- 泛型 `HelmholtzOperator` 与二维 Laplacian 方程之间的可验证等价桥接
-- 固定平面波在任意有限维点空间上的 `ContDiff ℝ 2` 正则性
-- 固定平面波的一阶、二阶方向导数与 Laplacian 计算，以及单位方向下在全空间
-  满足 Helmholtz 方程的定理
-- 二维单位方向的固定平面波 Helmholtz 方程特例
-- 外部 Dirichlet 问题的单位入射方向字段，以及入射平面波在散射外域上的
-  Helmholtz 方程定理
-- 带这些条件的二维 Runge 逼近结构和声软球阵列实现结构
-- Helmholtz Runge 逼近到有限 jet 的推论，以及与被动球阵列的完整误差合成
-- 正波数下非零常数不能满足二维 Helmholtz 方程的形式化反例
-- `ExternalDirichletProblem`、`ScatteringSolution` 和外部 Dirichlet 散射场的
-  Helmholtz、`ContDiffOn`、声软边界、Sommerfeld 与入射分解字段
-- `RellichUniquenessCondition` 零核证书下的差场唯一性引理，以及存在性加
-  `RellichUnique` 得到的唯一散射解组合定理
-- `RellichDifferenceClosure` 将逐对差场分析输入汇总为 `RellichUnique`，再接入
-  外部 Dirichlet 的存在唯一性结论
-- 带外部散射解的 Runge 到被动实现合成和到原 `SynthesisWitness` 的投影
-- Lipschitz 不变量造成的闭性障碍定理，以及 `{0}` 不能任意逼近 `1` 的具体反例
+撤回对 df3db62 及此前弱接口足以验证物理解的判断。旧条件接口要求对零方向也给出单位方向外部问题。旧局部目标允许独立抄写导数表。旧边界条件还允许在闭障碍上强设零值而在外面保留整束入射波。三种情形均与散射问题不符。此更正没有给出解析稠密性的反例。
 
-## 主定理的量词审计
+## 修订后的定义
 
-论文定理 1 不是无条件定理。`K` 的补集连通和目标在 `K` 邻域内满足
-Helmholtz 方程是必要的量词条件。论文第 8 节的非零常数反例否定了任意连续
-目标版本，第 9.2 节的厚球壳与出射基本解反例否定了删除补集连通和孔洞约束
-的版本。上述物理反例的 PDE、Green 恒等式和通量估计尚未在 Mathlib 中形式化。
-当前可无条件闭合的替代主张是 `synthesis_from_analytic_interfaces`，它从
-显式 `HerglotzApproximation` 与 `PassiveRealization` 字段推出 `LocalSynthesis`。
+- 点使用有限实坐标。球、边界、严格净空和辐射导数均用欧氏长度 sqrt(∑ xᵢ²)。有限维范数等价，连续性及 Fréchet 导数仍可用坐标积空间。
+- 局部合成要求维数至少 2、正波数、单位方向、非空紧集及连通补集，目标在开邻域上满足方程并具有二阶与所请求阶数的正则性。
+- SynthesisWitness 只通过一个固定入射的 ExternalDirichletProblem 和 ExteriorSynthesisWitness 表达。后者携带实际 ScatteringSolution、严格净空、总场正则性及导数误差。JetField 只有函数值字段。每个导数通过迭代求导计算，空列表代表函数本身。
+- 声软条件同时要求边界值为零和从开外域连续到该点。外域 PDE、分解和欧氏 Sommerfeld 条件均为解的必备字段。定义中允许空球组，这只在实际误差已经足够小时提供见证。
+- RellichUnique 和零核结论只比较外域上的值。内部延拓没有唯一性要求。代码已证明外域开放、包含足够远的所有点、二阶 Helmholtz 解相减仍满足方程、散射差满足辐射条件。因此从零核到外域唯一性无需额外的差场闭合假设。零核定理本身与外域存在性仍是外部输入。
 
-外部散射层把存在性写成 `ExternalDirichletExistence`，把 Rellich 唯一性写成
-`RellichUnique` 或带零核字段的 `RellichUniquenessCondition`。Lean 已证明在这些
-字段给定时两个同一入射、同一障碍的解相等，并把解接入 Runge 与被动球阵列合成。
-Green 恒等式、Rellich 引理和外部 Dirichlet 适定性本身仍未在当前 Mathlib 依赖中
-证明，因此这些字段是明确的外部分析输入，不是源码中的隐藏公理。
+## 解析假设与离散波
 
-## 未形式化的外部分析依赖
+synthesis_from_analytic_interfaces 和 runge_and_passive_2d 依赖两个独立输入。HerglotzApproximation 要求在目标上能用固定入射加有限个同波数单位方向波逼近。PassiveRealization 要求能以给定净空，用该固定入射下的真实外域解逼近这种中间场。Lean 只用两次半误差和三角不等式推出实际总场的局部合成，未构造这两个输入的通用实例。
 
-二维 RungeApproximation2D 的 approximation 字段仍是外部 PDE 密度结论。当前源码已经证明它如何推出有限 jet 逼近，以及如何和被动实现接口合成 LocalSynthesis。连续 Herglotz 积分、Helmholtz 方程保持性、补集连通下的 Runge 密度、Fourier–Bessel 截断、无限维边界积分方程可逆性、全部角模估计、多重散射误差、声软小球容量渐近、球面抽样算子估计、外部 Dirichlet 问题适定性、Rellich 唯一性和厚球壳通量反例仍未形式化。这些内容在当前 Mathlib 依赖中没有现成的 Helmholtz 散射库，源码未声明任何 axiom 或使用 sorry。
+稿件第 2 节使用球面多项式密度。到离散形式时，对所有阶数不超过 m 的导数核同时求积。它们在单位球面乘紧观测集上一致连续，分片直径趋零使有限组误差同时趋零。反向则对每个方向选积分为 1、支撑趋向该点的光滑球冠权重，乘以相应复振幅。由同一一致连续性得到原子和的所有指定导数。再以球面多项式一致逼近这些有限权重，导数核有界，故误差可以任意小。指数符号相反时将方向取负。中间和允许方向抵消，最终物理解的入射始终固定。以上求积与密度转换是书面论证，尚未在 Lean 中形式化。
 
-## 验证命令
+被动实现承担了主要分析难点。任意有限单位方向波和本身是全空间光滑 Helmholtz 解。若已知局部合成，可在同一紧集上把目标换成该和，反过来得到这种实现。因此在给定 Runge 逼近后，这个条件与待证的局部合成在数学上等强。这一反向解释也没有用来提供 Lean 的前提。
 
-pwsh -NoProfile -File .\verify.ps1
+## 检验
 
-pwsh -NoProfile -File .\replay-clean.ps1
+[Audit.lean](Audit.lean) 中的独立回归包括以下情形。
 
-验证日志见 VERIFICATION_LOG.md。
+- 零方向不合法，(1,1) 不在二维欧氏单位闭球。
+- 在非空单点集上，任意有限阶、任何正误差及正净空均有入射波自身的精确见证。这只验证一个实例。
+- 任意非空观测集上的零目标在误差不超过 1 时需要非零散射。两个反向平面波在原点值相同，但一阶导数表不能互换。
+- 任意非空有限球组都有从外部可达的最右端点。若外域散射场恒零，零迹会迫使该点入射波为零，矛盾。这里没有声称单凭这一点已经证明远场唯一性。
 
-恢复后已切换到完整的本地 Mathlib 缓存并重新完成工程构建、源码重放、声明审计和
-源码标记扫描。`verify.ps1` 会检查每个命令的退出码，避免把依赖失败误报为成功。
-`replay-clean.ps1` 将缓存输出显式加入 `LEAN_PATH`，用单线程 Lean 在新目录中
-编译 Passive 和 Audit，避免在恢复不完整缓存时误触 Lake 的全量高并发调度。
+两条回放命令都逐项检查声明依赖，拒绝标准三公理以外的依赖。详见 [验证日志](VERIFICATION_LOG.md)。
 
-已有 Lean 工程对应较早的多分量精确非唯一性构造。它们与本稿使用不同的定义、假设和证明接口。
+~~~powershell
+pwsh -NoProfile -File ./verify.ps1
+pwsh -NoProfile -File ./replay-clean.ps1
+~~~

@@ -4,6 +4,13 @@ This repository contains the research manuscript on local Helmholtz wavefield
 synthesis using one fixed plane wave and finitely many passive sound-soft
 scatterers.
 
+**Correction, December 26, 2026.** The earlier interfaces did not enforce a
+physical solution. The revised model imposes a continuous exterior trace,
+derives jets from the total field and restricts uniqueness to the exterior.
+It proves that a nonempty finite array cannot have identically zero exterior
+scattering. Local synthesis remains conditional on approximation by finite
+wave packets and passive realization. See [scope and regressions](FORMALIZATION_STATUS.md).
+
 ## Contents
 
 - [Chinese proof manuscript](paper/proof.zh.md)

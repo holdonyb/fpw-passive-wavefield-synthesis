@@ -1,14 +1,14 @@
 # 无条件版本的边界与可核验替代命题
 
-更新日期：2026-12-25（Asia/Shanghai）
+2026 年 12 月 26 日
 
 ## 结论
 
 论文中的定理 1 是条件定理。它要求 `K` 的补集连通，目标 `v` 在 `K`
-的开邻域内满足同一个 Helmholtz 方程，并且还要使用两个分析输入：
+的开邻域内满足同一个 Helmholtz 方程。机器证明还需要两个分析输入。
 
-1. 补集连通区域上的 Herglotz 密度；
-2. Herglotz 产生的局部场可以由有限个被动声软球实现。
+1. 固定入射加同波数有限单位方向波和的局部逼近性。
+2. 以原固定入射和指定正净空，用有限个被动声软球的真实总场任意精度逼近该中间场。
 
 这两个输入在 `Passive.lean` 中以 `HerglotzApproximation` 和
 `PassiveRealization` 字段表达。源码证明了它们合成 `LocalSynthesis` 的逻辑，
@@ -65,15 +65,6 @@ K=\{x\in\mathbb R^n:a\le |x|\le b\},\qquad 0<a<b,
 集合 `{0}` 任意精度逼近。该证明完全在 Lean 中闭合，`Audit.lean` 会检查其
 声明依赖。
 
-对应的无条件逻辑主定理仍是
-`synthesis_from_analytic_interfaces`，以及二维的
-`runge_and_passive_2d`。它们对显式给出的 Herglotz 密度和被动实现字段无条件
-推出 `LocalSynthesis`。真正的 PDE 密度、正容量实现、通量反例和外部 Dirichlet
-适定性仍需单独形式化，当前 Mathlib 依赖没有这些散射库。
+物理合成的两个条件定理为 `synthesis_from_analytic_interfaces` 和 `runge_and_passive_2d`。它们明确要求离散 Runge 逼近和带指定净空的被动实现。旧版任意目标接口与可独立赋值的导数表已移除。具体假设见 [形式化状态](FORMALIZATION_STATUS.md)。
 
-外部散射层现在使用 `ExternalDirichletProblem` 与 `ScatteringSolution` 显式记录
-总场、散射场、Helmholtz 方程、声软边界、Sommerfeld 条件和固定平面波分解。
-`RellichUniquenessCondition` 的零核字段足以在 Lean 中证明同一障碍、同一入射的
-两个解相等，`exists_unique_scattering_solution_of_wellposed` 则组合存在性与
-`RellichUnique`。这里的零核、存在性和 Runge/被动 realization 仍分别对应未形式化
-的 Green--Rellich、外部 Dirichlet 和散射密度分析步骤。
+给定外域零核性质时，`rellichUnique_of_zero_kernel` 推出同一障碍和入射下的解在外域相等。差场方程、辐射条件与连续零迹已在 Lean 中证明。外域存在性仍须另给，球内的任意延拓并未被证明唯一。
