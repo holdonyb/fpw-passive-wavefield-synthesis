@@ -1,5 +1,15 @@
 # Lean 验证日志
 
+## 2026 年 12 月 26 日 · 外域唯一性与孔洞
+
+相对 0829d0c 新增 29 个模块，沿用 41cf8ad 的 [Passive.lean](Passive.lean)。三项结果均要求 $n\ge 2$。详见[外域证明](paper/exterior.zh.md)。
+
+- [Rellich](Passive/Rellich.lean) 证明出射齐次零核、外域唯一性、外域导数一致和合成所选问题的每个解都满足误差要求。没有加入法导数迹假设。
+- [Closure](Passive/Closure.lean) 的净空阈值只依赖观测紧集。对任意指定小净空，不能直接套用反向蕴含。[FluxGap](Passive/FluxGap.lean) 则在任何正净空下都有效。固定厚球壳后，同一局部光滑目标和同一正下界排除所有允许的声软场。
+- `verify.ps1` 与 `replay-clean.ps1` 均通过。项目共 90 份 Lean 源文件，含 `Passive.lean` 与 `Audit.lean`。新增 279 个具名声明的依赖检查，两次均核验 1,321 项，依赖公理限于 `propext`、`Classical.choice`、`Quot.sound`。新目录回放从项目源码重新编译，复用固定工具链及 8 个依赖包的编译产物。
+- 独立复查分别运行 `leanchecker --fresh --verbose Passive.Rellich` 与 `leanchecker --fresh --verbose Passive.FluxGap`。另从空环境、信任等级 0 开始，重验 2,419 个安全项目声明涉及的 59,152 个声明，逐项比较类型、宇宙参数、种类及可用的定义体。正例通过，故意用 `True.intro` 证明 `False` 的反例被内核拒绝。旧的编译器递归辅助声明不在证明依赖中。
+- 八项独立复核覆盖声明与量词、边界、依赖来源、内核、模块衔接、反例检验、整体结论和先独立推导再对照。另行编译的例子直接检验阈值等号、空观测集、零阶误差、边界的可达性及同一球壳目标和误差下界。外域存在性对合成所选的问题成立。这个版本尚未证明每个给定球阵存在解。
+
 ## 2026 年 12 月 26 日 · 外域场构造与两个分析输入
 
 [总定理](Passive/Synthesis.lean) `Passive.analytic_inputs_and_synthesis` 同时构造离散 Runge 逼近、被动实现和局部合成。对任意自然数 `n m` 仅要求 `2 ≤ n`。原 [Passive.lean](Passive.lean) 与 41cf8ad 的 Git 内容一致，物理界面及其量词未改。补全 46 个分析与合成模块。修正 Lake 清单的本地项目名，Mathlib 仍锁定在 `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`。

@@ -16,14 +16,20 @@ example (n m : ℕ) (hn : 2 ≤ n) :
 ```
 
 - [离散 Runge 逼近](paper/runge.zh.md)给出 `Passive.Runge.herglotz`。同一有限波包同时逼近所有点和指定阶数的导数。
-- [被动实现的完整证明](paper/synthesis.zh.md)给出 `Passive.Physical.realization`。先构造远处小球的出射场，再用压缩映射精确解出每组有限球的边界方程。任意给定的有限波包均可实现到指定误差。
+- [被动实现的完整证明](paper/synthesis.zh.md)给出 `Passive.Physical.realization`。先构造远处小球的出射场，再用压缩映射精确解出所构造球阵的边界方程。任意给定的有限波包均可实现到指定误差。
 - `Passive.local_synthesis` 组合这两步。密度、外域存在性和唯一性都无需作为合成的前提。
+
+## 外域唯一性与孔洞
+
+[外域唯一性](Passive/Rellich.lean)适用于 $n\ge 2$ 下任意给定的有限不交球阵。满足外侧连续零迹的出射齐次解必为零，无需另设边界导数迹或远场展开。对合成选出的阵列，`Passive.synthesis_every_solution` 同时保证存在解和**每个解**都达到同样的导数误差要求。
+
+对任意紧集 $K$，包括空集，[存在只依赖于 $K$ 的正净空阈值](Passive/Closure.lean)。规定的净空达到或超过它时，可达闭包恰等于有限同频自由波包的闭包。要求所有正净空都能逼近时也有同样的刻画。在任意厚球壳 $0<a\le |x|\le b$、$a<b$ 上，[存在一个光滑局部目标](Passive/FluxGap.lean)，即使允许孔内放球，它与所有允许声软场之间仍有统一的正函数值误差下界。见[三项结论的证明](paper/exterior.zh.md)。
 
 ## 更正及适用范围
 
 撤回旧版接口足以验证物理解的判断。此次沿用修订版 41cf8ad 的[物理定义](Passive.lean)，要求从外域连续到边界，并直接从总场计算导数。详见[形式化状态与反例回归](FORMALIZATION_STATUS.md)和[不可删除的条件](UNCONDITIONAL_BOUNDARY.md)。
 
-[原研究稿](paper/proof.zh.md)及其 [HTML 阅读版](paper/proof.zh.html)还讨论等半径共球面、面积和间距控制、有限点精确插值及孔洞。上述 Lean 定理只覆盖局部逼近的基本结论。形式化构造允许多层阵列和层间不同半径，没有给出数值算法的复杂度保证，也没有推出任意指定障碍的外域适定性。
+[原研究稿](paper/proof.zh.md)及其 [HTML 阅读版](paper/proof.zh.html)还讨论等半径共球面、面积和间距控制、有限点精确插值及一般孔洞在固定小净空下的完整闭包刻画。这些加强结论尚未在 Lean 中证明。形式化构造允许多层阵列和层间不同半径，没有给出数值算法的复杂度保证，也没有推出任意指定障碍的外域适定性。
 
 ## 验证
 

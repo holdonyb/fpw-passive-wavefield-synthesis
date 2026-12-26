@@ -1,4 +1,5 @@
-import Passive.Synthesis
+import Passive.FluxGap
+import Passive.Rellich
 import Mathlib.Analysis.Normed.Module.Connected
 
 open Passive
@@ -1324,3 +1325,340 @@ end FullRegression
 
 #print axioms FullRegression.actual
 #print axioms FullRegression.quiet
+
+-- Passive/Shield.lean
+#print axioms Passive.Conservation.transition_bound
+#print axioms Passive.Conservation.shield
+#print axioms Passive.Conservation.shield_range
+#print axioms Passive.Conservation.shield_zero
+#print axioms Passive.Conservation.shield_near
+#print axioms Passive.Conservation.shield_eq
+#print axioms Passive.Conservation.shield_c1
+#print axioms Passive.Conservation.shield_rate
+#print axioms Passive.Conservation.shield_limit
+
+-- Passive/Energy.lean
+#print axioms Passive.Conservation.Energy.positive_square
+#print axioms Passive.Conservation.Energy.edge_square
+#print axioms Passive.Conservation.Energy.component
+#print axioms Passive.Conservation.Energy.realPart
+#print axioms Passive.Conservation.Energy.flux
+#print axioms Passive.Conservation.Energy.square
+#print axioms Passive.Conservation.Energy.along
+#print axioms Passive.Conservation.Energy.alongConj
+#print axioms Passive.Conservation.Energy.alongNorm
+#print axioms Passive.Conservation.Energy.alongReal
+#print axioms Passive.Conservation.Energy.alongFlux
+#print axioms Passive.Conservation.Energy.term
+#print axioms Passive.Conservation.Energy.rate
+#print axioms Passive.Conservation.Energy.term_deriv
+#print axioms Passive.Conservation.Energy.term_lower
+
+-- Passive/Current.lean
+#print axioms Passive.Conservation.Free
+#print axioms Passive.Conservation.grad
+#print axioms Passive.Conservation.current
+#print axioms Passive.Conservation.weight
+#print axioms Passive.Conservation.vector
+#print axioms Passive.Conservation.grad_c1
+#print axioms Passive.Conservation.dir_c1
+#print axioms Passive.Conservation.vector_at
+#print axioms Passive.Conservation.near_zero
+#print axioms Passive.Conservation.vector_c1
+#print axioms Passive.Conservation.vector_deriv
+#print axioms Passive.Conservation.sum_pde
+#print axioms Passive.Conservation.divergence
+#print axioms Passive.Conservation.divergence_lower
+
+-- Passive/Conservation.lean
+#print axioms Passive.Conservation.grad_cont
+#print axioms Passive.Conservation.grad_compact
+#print axioms Passive.Conservation.grad_zero
+#print axioms Passive.Conservation.divergence_integral
+#print axioms Passive.Conservation.vector_compact
+#print axioms Passive.Conservation.weight_nonneg
+#print axioms Passive.Conservation.weight_integrable
+#print axioms Passive.Conservation.screened
+#print axioms Passive.Conservation.screen_meas
+#print axioms Passive.Conservation.screen_bound
+#print axioms Passive.Conservation.screen_limit
+#print axioms Passive.Conservation.signed_current
+#print axioms Passive.Conservation.current_zero
+
+-- Passive/ExteriorCurrent.lean
+#print axioms Passive.Conservation.inside_ext
+#print axioms Passive.Conservation.outside_cont
+#print axioms Passive.Conservation.zero_extension
+#print axioms Passive.Conservation.free_extension
+#print axioms Passive.Conservation.FlatOff
+#print axioms Passive.Conservation.current_off
+#print axioms Passive.Conservation.current_congr
+#print axioms Passive.Conservation.current_at
+#print axioms Passive.Conservation.current_continuous
+#print axioms Passive.Conservation.current_compact
+#print axioms Passive.Conservation.exterior_current
+
+-- Passive/Closure.lean
+#print axioms Passive.Closure.ByPackets
+#print axioms Passive.Closure.AtClearance
+#print axioms Passive.Closure.restrict
+#print axioms Passive.Closure.cover
+#print axioms Passive.Closure.realize_packet
+#print axioms Passive.Closure.ByPackets.reachable
+#print axioms Passive.Closure.cover_exterior
+#print axioms Passive.Closure.packet_of_far_witness
+#print axioms Passive.Closure.threshold
+#print axioms Passive.Closure.uniform_gap
+#print axioms Passive.Closure.all_clearances_iff
+
+-- Passive/SphericalMeans.lean
+#print axioms Passive.Closure.reflection_value
+#print axioms Passive.Closure.average
+#print axioms Passive.Closure.wave_cont
+#print axioms Passive.Closure.average_eq
+#print axioms Passive.Closure.average_cont
+#print axioms Passive.Closure.average_zero
+#print axioms Passive.Closure.packet_mean
+#print axioms Passive.Closure.mean_error
+#print axioms Passive.Closure.average_real
+#print axioms Passive.Closure.twist
+#print axioms Passive.Closure.scaled_twist
+#print axioms Passive.Closure.twist_limit
+#print axioms Passive.Closure.radial_means
+
+-- Passive/Shell.lean
+#print axioms Passive.Closure.deriv_conj
+#print axioms Passive.Closure.twist_deriv
+#print axioms Passive.Closure.wronskian
+#print axioms Passive.Closure.wronskian_deriv
+#print axioms Passive.Closure.wronskian_eq
+#print axioms Passive.Closure.outgoing_twist
+#print axioms Passive.Closure.shell
+#print axioms Passive.Closure.shell_compact
+#print axioms Passive.Closure.shell_member
+#print axioms Passive.Closure.shell_not_packet
+#print axioms Passive.Closure.shell_obstruction
+
+-- Passive/RadialCurrent.lean
+#print axioms Passive.Conservation.profile
+#print axioms Passive.Conservation.cutoff
+#print axioms Passive.Conservation.profile_c2
+#print axioms Passive.Conservation.cutoff_c2
+#print axioms Passive.Conservation.profile_inner
+#print axioms Passive.Conservation.profile_outer
+#print axioms Passive.Conservation.cutoff_compact
+#print axioms Passive.Conservation.cutoff_flat
+#print axioms Passive.Conservation.profile_nonpos
+#print axioms Passive.Conservation.unit_expansion
+#print axioms Passive.Conservation.gradient_cutoff
+#print axioms Passive.Conservation.radialFlux
+#print axioms Passive.Conservation.radial_sum
+#print axioms Passive.Conservation.radial_current
+#print axioms Passive.Conservation.profile_changes
+#print axioms Passive.Conservation.no_one_sign
+
+-- Passive/LocalControl.lean
+#print axioms Passive.Conservation.small_probe
+#print axioms Passive.Conservation.outside_ball
+#print axioms Passive.Conservation.local_packet
+#print axioms Passive.Conservation.interior_control
+
+-- Passive/FluxGap.lean
+#print axioms Passive.Conservation.twist_flux
+#print axioms Passive.Conservation.constant_flux
+#print axioms Passive.Conservation.radial_pole
+#print axioms Passive.Conservation.pole_one_sign
+#print axioms Passive.Conservation.germ
+#print axioms Passive.Conservation.signal
+#print axioms Passive.Conservation.signal_germ
+#print axioms Passive.Conservation.signal_cont
+#print axioms Passive.Conservation.germ_cont
+#print axioms Passive.Conservation.germ_close
+#print axioms Passive.Conservation.signal_stable
+#print axioms Passive.Conservation.shell_value_gap
+#print axioms Passive.Conservation.shell_obstruction_all_clearances
+
+-- Passive/ExteriorGeometry.lean
+#print axioms Passive.Conservation.Continuation.excise
+#print axioms Passive.Conservation.Continuation.physical_annulus
+#print axioms Passive.Conservation.Continuation.excise_ball
+#print axioms Passive.Conservation.Continuation.exterior_preconnected
+
+-- Passive/RadialMoments.lean
+#print axioms Passive.Conservation.Continuation.Admissible
+#print axioms Passive.Conservation.Continuation.weight
+#print axioms Passive.Conservation.Continuation.primitive
+#print axioms Passive.Conservation.Continuation.Admissible.weight_cont
+#print axioms Passive.Conservation.Continuation.Admissible.weight_support
+#print axioms Passive.Conservation.Continuation.Admissible.weight_compact
+#print axioms Passive.Conservation.Continuation.Admissible.primitive_deriv
+#print axioms Passive.Conservation.Continuation.Admissible.primitive_smooth
+#print axioms Passive.Conservation.Continuation.Admissible.prim
+#print axioms Passive.Conservation.Continuation.Admissible.primitive_weight_smooth
+#print axioms Passive.Conservation.Continuation.Admissible.primitive_weight_deriv
+#print axioms Passive.Conservation.Continuation.conv_diff
+#print axioms Passive.Conservation.Continuation.Silent
+#print axioms Passive.Conservation.Continuation.Silent.linear
+#print axioms Passive.Conservation.Continuation.Silent.const_mul
+#print axioms Passive.Conservation.Continuation.Silent.add
+#print axioms Passive.Conservation.Continuation.multipliers
+#print axioms Passive.Conservation.Continuation.multipliers_separate
+
+-- Passive/WeightedDensity.lean
+#print axioms Passive.Conservation.Continuation.transfer
+#print axioms Passive.Conservation.Continuation.Silent.real_mul
+#print axioms Passive.Conservation.Continuation.Silent.complex_mul
+#print axioms Passive.Conservation.Continuation.Silent.norm_sq
+#print axioms Passive.Conservation.Continuation.Silent.vanish
+
+-- Passive/ExteriorPropagation.lean
+#print axioms Passive.Conservation.Continuation.Admissible.packet
+#print axioms Passive.Conservation.Continuation.zero_average
+#print axioms Passive.Conservation.Continuation.extend_local
+#print axioms Passive.Conservation.Continuation.local_zero
+#print axioms Passive.Conservation.Continuation.propagate
+#print axioms Passive.Conservation.exterior_propagate
+
+-- Passive/RelData.lean
+#print axioms Passive.Conservation.slope
+#print axioms Passive.Conservation.pairFlux
+#print axioms Passive.Conservation.WaveBound
+
+-- Passive/GreenTest.lean
+#print axioms Passive.Conservation.joint
+#print axioms Passive.Conservation.pairing
+#print axioms Passive.Conservation.product
+#print axioms Passive.Conservation.complex_grad_zero
+#print axioms Passive.Conservation.product_compact
+#print axioms Passive.Conservation.product_diff
+#print axioms Passive.Conservation.product_deriv
+#print axioms Passive.Conservation.product_off
+#print axioms Passive.Conservation.green_identity
+#print axioms Passive.Conservation.pairing_sub
+#print axioms Passive.Conservation.square
+#print axioms Passive.Conservation.square_c1
+#print axioms Passive.Conservation.square_compact
+#print axioms Passive.Conservation.square_grad
+#print axioms Passive.Conservation.atFlux
+#print axioms Passive.Conservation.expand_d
+#print axioms Passive.Conservation.square_flux
+#print axioms Passive.Conservation.zero_flux
+
+-- Passive/FarSlope.lean
+#print axioms Passive.Conservation.slope_vanishes
+#print axioms Passive.Conservation.slope_nonpositive
+#print axioms Passive.Conservation.profile_slope_bound
+#print axioms Passive.Conservation.slope_annulus
+#print axioms Passive.Conservation.spread_power
+#print axioms Passive.Conservation.radial_D_eq
+#print axioms Passive.Conservation.pair_flux_current
+
+-- Passive/GreenAnnulus.lean
+#print axioms Passive.Conservation.slope_cont
+#print axioms Passive.Conservation.atFlux_off
+#print axioms Passive.Conservation.atFlux_at
+#print axioms Passive.Conservation.atFlux_integrable
+#print axioms Passive.Conservation.square_inner
+#print axioms Passive.Conservation.square_outer
+#print axioms Passive.Conservation.perforated
+#print axioms Passive.Conservation.step_dist
+#print axioms Passive.Conservation.support_perforated
+#print axioms Passive.Conservation.pair_integrable
+#print axioms Passive.Conservation.GoodAt
+#print axioms Passive.Conservation.flux_decompose
+
+-- Passive/PinMass.lean
+#print axioms Passive.Conservation.pin
+#print axioms Passive.Conservation.pin_off
+#print axioms Passive.Conservation.pin_nonneg
+#print axioms Passive.Conservation.pin_cont
+#print axioms Passive.Conservation.pin_int
+#print axioms Passive.Conservation.mass
+#print axioms Passive.Conservation.mass_positive
+#print axioms Passive.Conservation.profile_scale
+#print axioms Passive.Conservation.profile_deriv_scale
+#print axioms Passive.Conservation.pin_scaling
+#print axioms Passive.Conservation.pin_mass
+#print axioms Passive.Conservation.germPair
+#print axioms Passive.Conservation.shell_factor
+#print axioms Passive.Conservation.contact
+
+-- Passive/FarTests.lean
+#print axioms Passive.Conservation.conjugate_D
+#print axioms Passive.Conservation.conjugate_directional
+#print axioms Passive.Conservation.conjugate_operator
+#print axioms Passive.Conservation.conjugate_regular
+#print axioms Passive.Conservation.WaveBound.conj
+#print axioms Passive.Conservation.shifted_scale_norm
+#print axioms Passive.Conservation.pole_bound
+#print axioms Passive.Conservation.conjugate_pole_bound
+
+-- Passive/FarPair.lean
+#print axioms Passive.Conservation.flux_deficit
+#print axioms Passive.Conservation.amplitude_by_flux
+#print axioms Passive.Conservation.bilinear_by_flux
+#print axioms Passive.Conservation.annulus_pair_le
+#print axioms Passive.Conservation.integral_annulus_le
+#print axioms Passive.Conservation.far_pair
+
+-- Passive/PoleValue.lean
+#print axioms Passive.Conservation.radial_small
+#print axioms Passive.Conservation.distance_punctured
+#print axioms Passive.Conservation.pole_radial
+#print axioms Passive.Conservation.screenLimits
+#print axioms Passive.Conservation.pole_limits
+#print axioms Passive.Conservation.screenLimits.conjugate
+#print axioms Passive.Conservation.small_term
+#print axioms Passive.Conservation.screenLimits.contact
+#print axioms Passive.Conservation.pair_representation
+
+-- Passive/OuterFunctional.lean
+#print axioms Passive.Conservation.Outer.L
+#print axioms Passive.Conservation.Outer.ShellSmooth
+#print axioms Passive.Conservation.Outer.twice
+#print axioms Passive.Conservation.Outer.D_coordinates
+#print axioms Passive.Conservation.Outer.D_bound
+#print axioms Passive.Conservation.Outer.kernel
+#print axioms Passive.Conservation.Outer.kernel_integrable
+#print axioms Passive.Conservation.Outer.pair_bound
+#print axioms Passive.Conservation.Outer.L_error
+#print axioms Passive.Conservation.Outer.L_uniform
+#print axioms Passive.Conservation.Outer.L_scale
+#print axioms Passive.Conservation.Outer.L_sum
+#print axioms Passive.Conservation.Outer.L_packet_zero
+
+-- Passive/OuterRunge.lean
+#print axioms Passive.Conservation.Outer.region_exterior_connected
+#print axioms Passive.Conservation.Outer.pole_regular_on
+#print axioms Passive.Conservation.Outer.pole_packet
+#print axioms Passive.Conservation.Outer.plane_to_pole
+
+-- Passive/FarPlane.lean
+#print axioms Passive.Conservation.pole_plane_factor
+#print axioms Passive.Conservation.pole_plane_moving
+#print axioms Passive.Conservation.pole_plane_error
+#print axioms Passive.Conservation.pole_plane_uniform
+
+-- Passive/OuterLimits.lean
+#print axioms Passive.Conservation.Outer.L_local
+#print axioms Passive.Conservation.Outer.scaledPole
+#print axioms Passive.Conservation.Outer.scaledPlane
+#print axioms Passive.Conservation.Outer.source_length
+#print axioms Passive.Conservation.Outer.negative_unit
+#print axioms Passive.Conservation.Outer.L_limits
+
+-- Passive/OuterConclusion.lean
+#print axioms Passive.Conservation.Outer.phase_frequent
+#print axioms Passive.Conservation.Outer.phase_conjugate
+#print axioms Passive.Conservation.Outer.EqualTests
+#print axioms Passive.Conservation.Outer.phase_relation
+#print axioms Passive.Conservation.Outer.scaled_plane_zero
+#print axioms Passive.Conservation.Outer.plane_zero
+#print axioms Passive.Conservation.shell_pole_zero
+
+-- Passive/Rellich.lean
+#print axioms Passive.Conservation.exterior_vanish
+#print axioms Passive.rellichCertificate
+#print axioms Passive.exterior_unique
+#print axioms Passive.exterior_jets
+#print axioms Passive.synthesis_every_solution

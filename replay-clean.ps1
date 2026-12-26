@@ -83,7 +83,12 @@ try {
     "SphereBoundary", "SphereLayer", "Sphere", "ProfileBasics", "ProfilePhase", "ProfileDecay",
     "ProfileGrid", "ProfileRows", "Profile", "OpticsKernel", "Optics", "TraceAmplitudes",
     "TraceGeometry", "Trace", "WeakDriver", "WeakDefect", "WeakCloud", "WeakFocus",
-    "WeakRaw", "InteriorProbe", "Interior", "Finish", "Synthesis"
+    "WeakRaw", "InteriorProbe", "Interior", "Finish", "Synthesis", "Shield",
+    "Energy", "Current", "Conservation", "ExteriorCurrent", "Closure", "SphericalMeans",
+    "Shell", "RadialCurrent", "LocalControl", "FluxGap", "ExteriorGeometry", "RadialMoments",
+    "WeightedDensity", "ExteriorPropagation", "RelData", "GreenTest", "FarSlope", "GreenAnnulus",
+    "PinMass", "FarTests", "FarPair", "PoleValue", "OuterFunctional", "OuterRunge",
+    "FarPlane", "OuterLimits", "OuterConclusion", "Rellich"
   )
   $found = @(Get-ChildItem -LiteralPath "Passive" -Recurse -File -Filter '*.lean' | ForEach-Object BaseName)
   if (Compare-Object -ReferenceObject $modules -DifferenceObject $found) {

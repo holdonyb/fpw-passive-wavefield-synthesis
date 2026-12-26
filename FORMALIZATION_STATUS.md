@@ -4,7 +4,7 @@
 
 ## 结论
 
-[Passive.Synthesis](Passive/Synthesis.lean) 已经证明定理 1 的局部逼近结论。对任意自然数 `n m`，只要 `2 ≤ n`，定理 `Passive.analytic_inputs_and_synthesis` 同时给出两个原分析接口的实例和 `LocalSynthesis n m`。问题使用 [Passive.lean](Passive.lean) 中与 41cf8ad 完全相同的定义。等半径共球面、球簇与面积控制、有限点精确插值和孔洞通量障碍仍属于解析研究稿。
+[Passive.Synthesis](Passive/Synthesis.lean) 已经证明定理 1 的局部逼近结论。对任意自然数 `n m`，只要 `2 ≤ n`，定理 `Passive.analytic_inputs_and_synthesis` 同时给出两个原分析接口的实例和 `LocalSynthesis n m`。问题使用 [Passive.lean](Passive.lean) 中与 41cf8ad 完全相同的定义。等半径共球面、球簇与面积控制、有限点精确插值及一般孔洞在固定小净空下的完整闭包刻画仍属于解析研究稿。
 
 撤回对 df3db62 及此前弱接口足以验证物理解的判断。旧条件接口要求对零方向也给出单位方向外部问题。旧局部目标允许独立抄写导数表。旧边界条件还允许在闭障碍上强设零值而在外面保留整束入射波。三种情形均与散射问题不符。此更正没有给出解析稠密性的反例。
 
@@ -14,7 +14,7 @@
 - 局部合成要求维数至少 2、正波数、单位方向、非空紧集及连通补集，目标在开邻域上满足方程并具有二阶与所请求阶数的正则性。
 - SynthesisWitness 只通过一个固定入射的 ExternalDirichletProblem 和 ExteriorSynthesisWitness 表达。后者携带实际 ScatteringSolution、严格净空、总场正则性及导数误差。JetField 只有函数值字段。每个导数通过迭代求导计算，空列表代表函数本身。
 - 声软条件同时要求边界值为零和从开外域连续到该点。外域 PDE、分解和欧氏 Sommerfeld 条件均为解的必备字段。定义中允许空球组，这只在实际误差已经足够小时提供见证。
-- RellichUnique 和零核结论只比较外域上的值。内部延拓没有唯一性要求。代码已证明外域开放、包含足够远的所有点、二阶 Helmholtz 解相减仍满足方程、散射差满足辐射条件。因此从零核到外域唯一性无需额外的差场闭合假设。任意给定球阵的零核定理和普遍外域存在性尚未在这里证明。合成只需要所构造阵列的解，下文直接构造该解。
+- RellichUnique 和零核结论只比较外域上的值。内部延拓没有唯一性要求。代码已证明外域开放、包含足够远的所有点、二阶 Helmholtz 解相减仍满足方程、散射差满足辐射条件。因此从零核到外域唯一性无需额外的差场闭合假设。下文已证明任意给定球阵的零核定理。存在性对合成构造的球阵成立，尚未覆盖所有预先指定的阵列。
 
 ## 离散波逼近
 
@@ -29,6 +29,14 @@
 [被动实现证明](paper/synthesis.zh.md)给出 `Passive.Physical.realization hn m`，构造 `PassiveRealization n m` 的通用实例。起点是各维出射径向解及球面层势的外侧迹公式。选取远处小球的半径与中心使散射主项逼近指定波形，同时控制球面上的自作用和异球作用。在连续边界值空间求不动点，以精确消除迹误差。把有限个弱层逐次放到更远处，控制每次拼合时的反馈和误差。最后在大观测球内从函数值估计得到任意有限阶导数控制。
 
 `Passive.Physical.realize_values` 直接调用上述构造。[Finish](Passive/Finish.lean) 给出实际配置、严格净空、外域解及导数误差。整个被动实现分支未调用局部合成或它的反向等价推论。内部导数估计可以使用先证明的离散 Runge 逼近。将两项输入代入原组合定理即得 `Passive.local_synthesis hn m`。
+
+## 外域解与可达类
+
+[外域证明](paper/exterior.zh.md)给出三个结论，均取 $n\ge 2$。
+
+- [Passive.Conservation.exterior_vanish](Passive/Rellich.lean) 从外侧连续零迹与原辐射条件证明齐次零核，适用于任意有限不交球阵。由此构造 `Passive.rellichCertificate`，得到 `Passive.exterior_unique` 与 `Passive.exterior_jets`。`Passive.synthesis_every_solution` 还给出同一个有解的问题，其每个解的正则性和误差都符合合成要求。
+- [Passive.Closure.threshold](Passive/Closure.lean) 在任何紧集上比较可达闭包与自由波包闭包。净空阈值只依赖观测集。`all_clearances_iff` 处理任意正净空。`uniform_gap` 为不在自由波包闭包内的目标给出足够大净空时统一的误差下界。
+- [Passive.Conservation.shell_value_gap](Passive/FluxGap.lean) 排除在厚球壳上任意逼近原点出射极点，允许孔内放球，且无需辐射假设。`shell_obstruction_all_clearances` 给出同一正误差对所有正净空、入射方向和有限阶均有效的结论。另一条独立的[球面平均证明](Passive/Shell.lean)直接排除该目标属于自由波包闭包。
 
 ## 检验
 

@@ -36,8 +36,7 @@ K=\{x\in\mathbb R^n:a\le |x|\le b\},\qquad 0<a<b,
 \]
 
 并允许障碍放在内孔。选 `a<r<b`。由障碍与 `K` 的正净空，所有内孔障碍都在
-`B_r` 内，外部障碍在 `B_r` 外。对 `B_r` 扣除内孔障碍使用 Green 恒等式，
-声软边界使每个内边界项为零，于是任何物理解都满足
+`B_r` 内，外部障碍在 `B_r` 外。在半径 `r` 附近取从一递减到零的光滑径向截断。由[截断守恒律 (1)](paper/exterior.zh.md)，截断平方的径向导数与球面通量的乘积积分为零。导数非正且积分为负一，球面通量在该壳中连续。令过渡层厚度趋于零，得任何物理解都满足
 
 \[
 \mathcal F_r(U)=\operatorname{Im}\int_{|x|=r}\overline U\,\partial_rU\,dS=0.
@@ -51,7 +50,9 @@ K=\{x\in\mathbb R^n:a\le |x|\le b\},\qquad 0<a<b,
 若禁止孔内放球，障碍更直接。可达极限必须向孔内正则延拓，而出射基本解在
 原点有奇性。论文第 9 节还给出了零通量并不足够的径向反例。
 
-## Lean 中的无条件替代命题
+## Lean 中的物理障碍与抽象例子
+
+[球壳误差下界](Passive/FluxGap.lean)已经在上述物理定义中证明。对任意 $0<a<b$，只需整个闭球壳处在开外域中，就有一个正的函数值误差下界。Lean 用截断函数测试径向流，由连续零迹直接得到积分守恒，避开边界导数的额外假设。这个证明也适用于孔内有球的配置。见[详细推导](paper/exterior.zh.md)。
 
 `Passive.lean` 现在形式化了一个与上述闭性障碍同型的无条件定理。
 `LipschitzInvariantObstruction` 给出一个对 realizable 集合为零、对目标非零、
@@ -62,6 +63,6 @@ K=\{x\in\mathbb R^n:a\le |x|\le b\},\qquad 0<a<b,
 集合 `{0}` 任意精度逼近。该证明完全在 Lean 中闭合，`Audit.lean` 会检查其
 声明依赖。
 
-物理合成的两个条件定理为 `synthesis_from_analytic_interfaces` 和 `runge_and_passive_2d`。现在可用 `Passive.Runge.herglotz` 和 `Passive.Physical.realization` 消去两项输入。形式化的局部合成使用 `Passive.local_synthesis`。上述两个具体 PDE 反例的完整解析过程未纳入 Lean。旧版任意目标接口与可独立赋值的导数表已移除。具体假设见 [形式化状态](FORMALIZATION_STATUS.md)。
+物理合成的两个条件定理为 `synthesis_from_analytic_interfaces` 和 `runge_and_passive_2d`。现在可用 `Passive.Runge.herglotz` 和 `Passive.Physical.realization` 消去两项输入。形式化的局部合成使用 `Passive.local_synthesis`。第一个反例的一般分布论证、第二个反例中零通量并不足够的加强仍属书面论证。旧版任意目标接口与可独立赋值的导数表已移除。具体假设见 [形式化状态](FORMALIZATION_STATUS.md)。
 
-给定外域零核性质时，`rellichUnique_of_zero_kernel` 推出同一障碍和入射下的解在外域相等。差场方程、辐射条件与连续零迹已在 Lean 中证明。合成给出了所选球阵的解。任意预先指定阵列的外域存在性和齐次零核性质仍需另证。球内的任意延拓不涉及外域唯一性。
+[齐次零核定理](Passive/Rellich.lean)已对任意有限不交球阵给出证明。由此，`rellichUnique_of_zero_kernel` 推出同一障碍和入射下的解在外域相等。差场方程、辐射条件与连续零迹已在 Lean 中证明。合成给出了所选球阵的解。任意预先指定阵列的外域存在性仍需另证。球内的任意延拓不涉及外域唯一性。

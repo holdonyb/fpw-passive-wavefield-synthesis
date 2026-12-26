@@ -2,7 +2,7 @@
 
 **Lean proves local synthesis in every dimension $n\ge 2$ and at every finite derivative order.** Both analytic inputs have proofs. The [final theorem](Passive/Synthesis.lean) takes only the dimension bound.
 
-Fix a positive wavenumber and a plane wave with a prescribed unit direction and amplitude one. Let $K$ be a nonempty compact set with connected complement, and let a classical Helmholtz solution be defined on an open neighborhood of $K$. For any positive tolerance and clearance, one finite array of disjoint sound-soft balls gives a total field that approximates the target on all of $K$, including every requested coordinate derivative. The field has **exact zero exterior trace** and the scattered wave satisfies the uniform Sommerfeld radiation condition.
+Fix a positive wavenumber and a plane wave with a prescribed unit direction and amplitude one. Let $K$ be a nonempty compact set with connected complement, and let a $C^2 \cap C^m$ Helmholtz solution be defined on an open neighborhood of $K$. For any positive tolerance and clearance, one finite array of disjoint sound-soft balls gives a total field that approximates the target on all of $K$, including every requested coordinate derivative. The field has **exact zero exterior trace** and the scattered wave satisfies the uniform Sommerfeld radiation condition.
 
 ```lean
 import Passive.Synthesis
@@ -16,14 +16,20 @@ example (n m : ℕ) (hn : 2 ≤ n) :
 ```
 
 - [Discrete Runge approximation](paper/runge.zh.md) proves `Passive.Runge.herglotz`. One finite packet works for all points and all the prescribed derivatives.
-- [Passive realization](paper/synthesis.zh.md) proves `Passive.Physical.realization`. Outgoing fields from distant arrays realize any prescribed packet to the required accuracy. A contraction solves the boundary equations exactly for each finite array.
+- [Passive realization](paper/synthesis.zh.md) proves `Passive.Physical.realization`. Outgoing fields from distant arrays realize any prescribed packet to the required accuracy. A contraction solves the boundary equations exactly for each of the arrays constructed in this proof.
 - `Passive.local_synthesis` combines the two constructions. It requires no assumption of exterior solvability, uniqueness or density.
+
+## Exterior uniqueness and holes
+
+[Exterior uniqueness](Passive/Rellich.lean) holds for **every finite disjoint ball array** in dimension $n\ge 2$. Every outgoing homogeneous exterior solution with continuous zero trace vanishes. The proof needs no derivative trace or far-field expansion. For the problem produced by synthesis, `Passive.synthesis_every_solution` proves both existence and the requested error estimates for **every** solution of that problem.
+
+For any compact $K$, including the empty set, [a clearance threshold depending only on $K$](Passive/Closure.lean) makes attainable limits equal to limits of finite plane-wave packets. The same characterization holds when approximation is required at every positive clearance. On every thick shell $0<a\le |x|\le b$ with $a<b$, [a smooth local target](Passive/FluxGap.lean) has a positive uniform value gap from every allowed sound-soft field, even if balls may enter the hole. See the [proof of these results](paper/exterior.zh.md).
 
 ## Scope and correction
 
 The original interfaces allowed a defective trace and an independent table of derivatives. Those claims of physical validation are withdrawn. The theorem uses the [corrected definitions](Passive.lean) unchanged since `41cf8ad`. See the [scope and regressions](FORMALIZATION_STATUS.md) and [counterexamples to removing hypotheses](UNCONDITIONAL_BOUNDARY.md).
 
-The [research manuscript](paper/proof.zh.md) and its [HTML version](paper/proof.zh.html) discuss further results, including equal radii on a common sphere, size and spacing constraints, exact finite-point jet interpolation and holes. These strengthenings and theorems for arbitrary prescribed obstacles are outside the Lean conclusion. The formal construction may use several layers with different radii. It proves existence and gives no numerical complexity guarantee.
+The [research manuscript](paper/proof.zh.md) and its [HTML version](paper/proof.zh.html) discuss further results, including equal radii on a common sphere, size and spacing constraints, exact finite-point jet interpolation and the full closure with internal obstacles at a fixed small clearance. These strengthenings and existence for every prescribed array remain outside the Lean results. The formal construction may use several layers with different radii. It proves existence and gives no numerical complexity guarantee.
 
 ## Verification
 
