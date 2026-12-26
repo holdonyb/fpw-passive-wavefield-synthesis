@@ -4,7 +4,7 @@
 
 ## 结论
 
-[Passive.Synthesis](Passive/Synthesis.lean) 已经证明定理 1 的局部逼近结论。对任意自然数 `n m`，只要 `2 ≤ n`，定理 `Passive.analytic_inputs_and_synthesis` 同时给出两个原分析接口的实例和 `LocalSynthesis n m`。问题使用 [Passive.lean](Passive.lean) 中与 41cf8ad 完全相同的定义。等半径共球面、球簇与面积控制、有限点精确插值及一般孔洞在固定小净空下的完整闭包刻画仍属于解析研究稿。
+[Passive.Synthesis](Passive/Synthesis.lean) 已经证明定理 1 的局部逼近结论。对任意自然数 `n m`，只要 `2 ≤ n`，定理 `Passive.analytic_inputs_and_synthesis` 同时给出两个原分析接口的实例和 `LocalSynthesis n m`。问题使用 [Passive.lean](Passive.lean) 中与 41cf8ad 完全相同的定义。等半径共球面、球簇与面积控制、有限点精确插值及第 9.3 节到边界的局部 $H^1$ 迹表述仍属于解析研究稿。
 
 撤回对 df3db62 及此前弱接口足以验证物理解的判断。旧条件接口要求对零方向也给出单位方向外部问题。旧局部目标允许独立抄写导数表。旧边界条件还允许在闭障碍上强设零值而在外面保留整束入射波。三种情形均与散射问题不符。此更正没有给出解析稠密性的反例。
 
@@ -41,6 +41,12 @@
 - [Passive.Conservation.exterior_vanish](Passive/Rellich.lean) 从外侧连续零迹与原辐射条件证明齐次零核，适用于任意有限不交球阵。由此构造 `Passive.rellichCertificate`，得到 `Passive.exterior_unique` 与 `Passive.exterior_jets`。`Passive.synthesis_every_solution` 还给出同一个有解的问题，其每个解的正则性和误差都符合合成要求。
 - [Passive.Closure.threshold](Passive/Closure.lean) 在任何紧集上比较可达闭包与自由波包闭包。净空阈值只依赖观测集。`all_clearances_iff` 处理任意正净空。`uniform_gap` 为不在自由波包闭包内的目标给出足够大净空时统一的误差下界。
 - [Passive.Conservation.shell_value_gap](Passive/FluxGap.lean) 排除在厚球壳上任意逼近原点出射极点，允许孔内放球，且无需辐射假设。`shell_obstruction_all_clearances` 给出同一正误差对所有正净空、入射方向和有限阶均有效的结论。另一条独立的[球面平均证明](Passive/Shell.lean)直接排除该目标属于自由波包闭包。
+
+## 指定净空下的完整闭包
+
+[固定净空定理](Passive/Cavity.lean)同时刻画原始实际问题、填孔集附近扣去合规内球后的经典解、自由波包加内球出射校正这三类场的可逼近目标。正净空 $b$ 预先给定，目标和阶数不限。内球可以随精度改变。`realize_local` 保留给定局部解的内球，新增球到原点的距离可任意大。`direction_free` 比较不同单位入射方向的闭包。[几何判据](Passive/HoleRadius.lean)判定何时不能放入任何内球，等号也排除内球。
+
+证明包括[任意固定阵列的响应界](Passive/FixedDriver.lean)、[局部解分解](Passive/SplitLocal.lean)和[内外阵列的精确耦合](Passive/Coupled.lean)。仅使用外侧连续零迹，解的内部光滑性由方程推出。没有将极限目标也假定成经典解。[推导及与原研究稿的区别](paper/cavity.zh.md)。
 
 ## 检验
 

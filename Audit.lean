@@ -1,5 +1,4 @@
-import Passive.FluxGap
-import Passive.Dirichlet
+import Passive.HoleRadius
 import Mathlib.Analysis.Normed.Module.Connected
 
 open Passive
@@ -1809,3 +1808,212 @@ end FullRegression
 #print axioms Passive.exterior_existence
 #print axioms Passive.exists_unique_scattering_solution
 #print axioms Passive.exterior_smooth
+
+-- Passive/CompactLayer.lean
+#print axioms Passive.Cavity.CompactFamily
+#print axioms Passive.Cavity.CompactFamily.next
+#print axioms Passive.Cavity.CompactFamily.differential
+#print axioms Passive.Cavity.CompactFamily.cont
+#print axioms Passive.Cavity.layerIntegral
+#print axioms Passive.Cavity.integrable_continuous
+#print axioms Passive.Cavity.CompactFamily.bound
+#print axioms Passive.Cavity.CompactFamily.layerIntegralHas
+#print axioms Passive.Cavity.CompactFamily.layerIntegralSmooth
+#print axioms Passive.Cavity.CompactFamily.dir
+#print axioms Passive.Cavity.CompactFamily.dir_eq
+#print axioms Passive.Cavity.CompactFamily.dir2_eq
+#print axioms Passive.Cavity.CompactFamily.layerIntegralD
+#print axioms Passive.Cavity.CompactFamily.layerIntegralD2
+#print axioms Passive.Cavity.CompactFamily.reg
+#print axioms Passive.Cavity.CompactFamily.layerIntegralRad
+#print axioms Passive.Cavity.CompactFamily.radiates
+
+-- Passive/SourceLayer.lean
+#print axioms Passive.Cavity.LayerLaw
+#print axioms Passive.Cavity.potential
+#print axioms Passive.Cavity.finite_restriction
+#print axioms Passive.Cavity.off_compact
+#print axioms Passive.Cavity.LayerLaw.applied
+#print axioms Passive.Cavity.monopole
+#print axioms Passive.Cavity.dipole
+#print axioms Passive.Cavity.monopole_law
+#print axioms Passive.Cavity.dipole_law
+#print axioms Passive.Cavity.basis_sph
+#print axioms Passive.Cavity.opposite
+#print axioms Passive.Cavity.LayerLaw.integrable
+
+-- Passive/FarEnvelope.lean
+#print axioms Passive.Cavity.wt
+#print axioms Passive.Cavity.wt_nonneg
+#print axioms Passive.Cavity.moving_norm
+#print axioms Passive.Cavity.Fast
+#print axioms Passive.Cavity.fast_pole
+#print axioms Passive.Cavity.weighted_add
+#print axioms Passive.Cavity.weighted_mul
+#print axioms Passive.Cavity.Fast.add
+#print axioms Passive.Cavity.Fast.mul
+#print axioms Passive.Cavity.fast_zero
+#print axioms Passive.Cavity.Fast.sum
+#print axioms Passive.Cavity.uniform_pole
+#print axioms Passive.Cavity.fast_avg
+
+-- Passive/RapidFields.lean
+#print axioms Passive.Cavity.rapid
+#print axioms Passive.Cavity.frameBeam
+#print axioms Passive.Cavity.rapid_edge
+#print axioms Passive.Cavity.rapid_pole
+#print axioms Passive.Cavity.rapid_inside
+#print axioms Passive.Cavity.rapid_outside
+#print axioms Passive.Cavity.rapid_zero
+#print axioms Passive.Cavity.rapid_surjective
+#print axioms Passive.Cavity.solve_rapid
+
+-- Passive/BoundedResponse.lean
+#print axioms Passive.Cavity.lift_bound
+#print axioms Passive.Cavity.lift
+#print axioms Passive.Cavity.lift_edge
+#print axioms Passive.Cavity.lift_fast
+#print axioms Passive.Cavity.lift_eq
+#print axioms Passive.Cavity.evaluation
+#print axioms Passive.Cavity.pairing_bound
+#print axioms Passive.Cavity.edge_zero
+#print axioms Passive.Cavity.frame_bound
+#print axioms Passive.Cavity.evaluation_bound
+#print axioms Passive.Cavity.evaluate
+#print axioms Passive.Cavity.evaluate_apply
+
+-- Passive/FixedDriver.lean
+#print axioms Passive.Cavity.compact_bound
+#print axioms Passive.Cavity.point_decay
+#print axioms Passive.Cavity.uniform_decay
+#print axioms Passive.Cavity.response_zero
+#print axioms Passive.Cavity.response_tail
+#print axioms Passive.Cavity.driver
+#print axioms Passive.Cavity.driver_exact
+
+-- Passive/DistantFields.lean
+#print axioms Passive.Cavity.reach_wave
+#print axioms Passive.Cavity.Distant
+#print axioms Passive.Cavity.distant_of_packets
+#print axioms Passive.Cavity.local_packets
+#print axioms Passive.Cavity.local_distant
+
+-- Passive/ArrayCoupling.lean
+#print axioms Passive.Cavity.Price
+#print axioms Passive.Cavity.price_combined
+#print axioms Passive.Cavity.Cancels
+#print axioms Passive.Cavity.Fits
+#print axioms Passive.Cavity.Near
+#print axioms Passive.Cavity.adjust_close
+#print axioms Passive.Cavity.raw_close
+#print axioms Passive.Cavity.repair_cost
+#print axioms Passive.Cavity.repair_close
+
+-- Passive/Coupled.lean
+#print axioms Passive.Cavity.Extends
+#print axioms Passive.Cavity.gap_keeps
+#print axioms Passive.Cavity.gap_clear
+#print axioms Passive.Cavity.gap_zone
+#print axioms Passive.Cavity.coupled
+
+-- Passive/InnerWitness.lean
+#print axioms Passive.Cavity.realize_inner
+
+-- Passive/InnerPacket.lean
+#print axioms Passive.Cavity.within
+#print axioms Passive.Cavity.within_regular
+#print axioms Passive.Cavity.within_smooth
+#print axioms Passive.Cavity.packetEdge
+#print axioms Passive.Cavity.scattered
+#print axioms Passive.Cavity.scat_edge
+#print axioms Passive.Cavity.packet_close
+
+-- Passive/PacketControl.lean
+#print axioms Passive.Cavity.packet_form
+#print axioms Passive.Cavity.inner_packet
+#print axioms Passive.Cavity.realize_packet
+
+-- Passive/Filled.lean
+#print axioms Passive.Cavity.filled
+#print axioms Passive.Cavity.subset_filled
+#print axioms Passive.Cavity.same_fill
+#print axioms Passive.Cavity.unbounded_component
+#print axioms Passive.Cavity.compact_filled
+#print axioms Passive.Cavity.connected_filled
+#print axioms Passive.Cavity.ball_compact
+#print axioms Passive.Cavity.ball_connected
+#print axioms Passive.Cavity.inside_or_disjoint
+
+-- Passive/LocalData.lean
+#print axioms Passive.Cavity.Permitted
+#print axioms Passive.Cavity.rim_on
+#print axioms Passive.Cavity.Permitted.fits
+#print axioms Passive.Cavity.Local
+#print axioms Passive.Cavity.ByLocal
+#print axioms Passive.Cavity.ByInner
+#print axioms Passive.Cavity.select_inner
+#print axioms Passive.Cavity.local_of_actual
+#print axioms Passive.Cavity.actual_of_inner
+#print axioms Passive.Cavity.local_of_inner
+
+-- Passive/Screened.lean
+#print axioms Passive.Cavity.band
+#print axioms Passive.Cavity.off_band
+#print axioms Passive.Cavity.band_sub
+#print axioms Passive.Cavity.band_off
+#print axioms Passive.Cavity.charge
+#print axioms Passive.Cavity.moment
+#print axioms Passive.Cavity.screened
+#print axioms Passive.Cavity.part
+#print axioms Passive.Cavity.part_eq
+#print axioms Passive.Cavity.Supports
+#print axioms Passive.Cavity.Supports.finite
+#print axioms Passive.Cavity.Supports.charges
+#print axioms Passive.Cavity.Supports.moments
+#print axioms Passive.Cavity.Supports.component
+#print axioms Passive.Cavity.Supports.evaluate
+#print axioms Passive.Cavity.Supports.exterior
+#print axioms Passive.Cavity.Supports.agree
+#print axioms Passive.Cavity.Supports.regular
+#print axioms Passive.Cavity.rad_transfer
+#print axioms Passive.Cavity.Supports.radiating
+#print axioms Passive.Cavity.radiating_mul
+
+-- Passive/InteriorGreen.lean
+#print axioms Passive.Cavity.Cut
+#print axioms Passive.Cavity.make_cut
+#print axioms Passive.Cavity.Cut.near
+#print axioms Passive.Cavity.Cut.avoids
+#print axioms Passive.Cavity.Cut.supports
+#print axioms Passive.Cavity.screen_subset
+#print axioms Passive.Cavity.screen_hole
+#print axioms Passive.Cavity.screen_annulus
+#print axioms Passive.Cavity.screen_green
+#print axioms Passive.Cavity.mass_ne
+#print axioms Passive.Cavity.classical_regular
+#print axioms Passive.Cavity.local_smooth
+
+-- Passive/SplitLocal.lean
+#print axioms Passive.Cavity.both_cut
+#print axioms Passive.Cavity.screen_compare
+#print axioms Passive.Cavity.rigid_compact
+#print axioms Passive.Cavity.Permitted.rigid
+#print axioms Passive.Cavity.Splits
+#print axioms Passive.Cavity.make_beam
+#print axioms Passive.Cavity.glue_correction
+#print axioms Passive.Cavity.split_local
+
+-- Passive/Cavity.lean
+#print axioms Passive.Cavity.scatter_local
+#print axioms Passive.Cavity.realize_local
+#print axioms Passive.Cavity.inner_iff_local
+#print axioms Passive.Cavity.fixed_clearance
+#print axioms Passive.Cavity.direction_free
+
+-- Passive/HoleRadius.lean
+#print axioms Passive.Cavity.Blocked
+#print axioms Passive.Cavity.no_inner
+#print axioms Passive.Cavity.free_when_blocked
+#print axioms Passive.Cavity.singleBall
+#print axioms Passive.Cavity.room_for_ball
+#print axioms Passive.Cavity.blocked_iff

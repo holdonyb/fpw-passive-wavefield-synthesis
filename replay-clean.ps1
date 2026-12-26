@@ -90,7 +90,10 @@ try {
     "PinMass", "FarTests", "FarPair", "PoleValue", "OuterFunctional", "OuterRunge",
     "FarPlane", "OuterLimits", "OuterConclusion", "Rellich", "Paired", "DualKernel",
     "KernelRange", "SelfKernel", "TraceSpace", "SingleField", "MirrorPoint", "MirrorValue",
-    "AnnihilatorField", "MirrorSlope", "JumpLimit", "TraceProblem", "Dirichlet"
+    "AnnihilatorField", "MirrorSlope", "JumpLimit", "TraceProblem", "Dirichlet", "CompactLayer",
+    "SourceLayer", "FarEnvelope", "RapidFields", "BoundedResponse", "FixedDriver", "DistantFields",
+    "ArrayCoupling", "Coupled", "InnerWitness", "InnerPacket", "PacketControl", "Filled",
+    "LocalData", "Screened", "InteriorGreen", "SplitLocal", "Cavity", "HoleRadius"
   )
   $found = @(Get-ChildItem -LiteralPath "Passive" -Recurse -File -Filter '*.lean' | ForEach-Object BaseName)
   if (Compare-Object -ReferenceObject $modules -DifferenceObject $found) {

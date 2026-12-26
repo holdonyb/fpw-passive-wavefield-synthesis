@@ -27,11 +27,13 @@ example (n m : ℕ) (hn : 2 ≤ n) :
 
 For any compact $K$, including the empty set, [a clearance threshold depending only on $K$](Passive/Closure.lean) makes attainable limits equal to limits of finite plane-wave packets. The same characterization holds when approximation is required at every positive clearance. On every thick shell $0<a\le |x|\le b$ with $a<b$, [a smooth local target](Passive/FluxGap.lean) has a positive uniform value gap from every allowed sound-soft field, even if balls may enter the hole. See the [proof of these results](paper/exterior.zh.md).
 
+At **any fixed positive clearance**, [Passive.Cavity.fixed_clearance](Passive/Cavity.lean) characterizes the attainable closure for every compact set and finite jet order. Fill all bounded complementary components. Permit disjoint closed balls in the filled set with the prescribed strict clearance from $K$. One can use either classical Helmholtz solutions on an open neighborhood of the filled set with those balls removed, with continuous zero trace from the exterior, or finite plane-wave sums with their unique outgoing correction. The inner balls may vary with accuracy. For each such field and every positive tolerance, a physical total field approximates it on $K$ to that tolerance while retaining those inner balls and placing all additional balls arbitrarily far away. The closure is independent of incident direction. The [proof](paper/cavity.zh.md) also establishes operator-norm decay of order $|x|^{-(n-1)/2}$ for outgoing responses to continuous data on each fixed array.
+
 ## Scope and correction
 
 The original interfaces allowed a defective trace and an independent table of derivatives. Those claims of physical validation are withdrawn. The theorem uses the [corrected definitions](Passive.lean) unchanged since `41cf8ad`. See the [scope and regressions](FORMALIZATION_STATUS.md) and [counterexamples to removing hypotheses](UNCONDITIONAL_BOUNDARY.md).
 
-The [research manuscript](paper/proof.zh.md) and its [HTML version](paper/proof.zh.html) discuss further results, including equal radii on a common sphere, size and spacing constraints, exact finite-point jet interpolation and the full closure with internal obstacles at a fixed small clearance. These further strengthenings remain outside the Lean results. The formal construction may use several layers with different radii. It proves existence and gives no numerical complexity guarantee.
+The [research manuscript](paper/proof.zh.md) and its [HTML version](paper/proof.zh.html) discuss further results, including equal radii on a common sphere, size and spacing constraints, exact finite-point jet interpolation and the Sobolev trace formulation in Section 9.3. These further strengthenings remain outside the Lean results. The formal construction may use several layers with different radii. It proves existence and gives no numerical complexity guarantee.
 
 ## Verification
 

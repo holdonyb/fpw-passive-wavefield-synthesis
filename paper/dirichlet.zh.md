@@ -146,3 +146,5 @@ example (n : ℕ) (hn : 2 ≤ n) (P : ExternalDirichletProblem n) :
 ~~~
 
 这一结果只断言存在性、外域唯一性及正则性。合成问题还需根据目标选出球阵并控制误差，这由[局部合成定理](../Passive/Synthesis.lean)另行完成。
+
+[固定净空下的近似问题](cavity.zh.md)还需响应的稳定性。固定球阵后，外域紧集上的值以及远区乘以 $|x|^{(n-1)/2}$ 的值都由连续边值的最大范数控制。证明见[有界点值](../Passive/BoundedResponse.lean)与[一致有界性](../Passive/FixedDriver.lean)。

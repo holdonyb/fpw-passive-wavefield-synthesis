@@ -1,5 +1,13 @@
 # Lean 验证日志
 
+## 2026 年 12 月 26 日 · 任意给定的正净空
+
+相对 4fb21d5 新增 19 个模块，原始问题定义保持不变。见[完整推导](paper/cavity.zh.md)。
+
+- [FixedDriver](Passive/FixedDriver.lean) 给出固定阵列对任意连续边值的局部有界响应及远区算子范数衰减。[Cavity](Passive/Cavity.lean) 证明实际场、局部经典解与校正波包的闭包等价、内球保留和入射方向无关性。[HoleRadius](Passive/HoleRadius.lean) 证明严格净空下的内球存在判据。
+- `verify.ps1` 普通构建完成 2,977 项任务。普通构建和 `replay-clean.ps1` 单线程新目录重编译各通过 1,613 项具名公理检查，新增 171 项。项目有 122 份 Lean 文件。两次均只允许 `propext`、`Classical.choice`、`Quot.sound`，复用锁定的外部依赖缓存。
+- 独立运行 `leanchecker --fresh Passive.HoleRadius` 通过，核对全部 121 个库模块。另行遍历安全项目声明的依赖，共 59,963 个不同常量，含 46,110 个证明体与 47 个不透明声明的定义体。基线中一个编译器生成的递归辅助定义不在这些依赖中。把主定理的证明替换为 `True.intro` 时，内核拒绝了它。依赖审查还沿两层证明依赖找出了额外公理。
+
 ## 2026 年 12 月 26 日 · 任意指定的有限球阵
 
 相对 ab52af6 新增 13 个模块。沿用 41cf8ad 的 [Passive.lean](Passive.lean)，把原始列表转换为索引族时保持成员条件和整个开外域。见[外域存在性证明](paper/dirichlet.zh.md)。

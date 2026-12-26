@@ -66,3 +66,5 @@ K=\{x\in\mathbb R^n:a\le |x|\le b\},\qquad 0<a<b,
 物理合成的两个条件定理为 `synthesis_from_analytic_interfaces` 和 `runge_and_passive_2d`。现在可用 `Passive.Runge.herglotz` 和 `Passive.Physical.realization` 消去两项输入。形式化的局部合成使用 `Passive.local_synthesis`。第一个反例的一般分布论证、第二个反例中零通量并不足够的加强仍属书面论证。旧版任意目标接口与可独立赋值的导数表已移除。具体假设见 [形式化状态](FORMALIZATION_STATUS.md)。
 
 [齐次零核定理](Passive/Rellich.lean)已对任意有限不交球阵给出证明。由此，`rellichUnique_of_zero_kernel` 推出同一障碍和入射下的解在外域相等。差场方程、辐射条件与连续零迹已在 Lean 中证明。[任意给定有限不交球阵的外域存在性](paper/dirichlet.zh.md)也已证明，涵盖所有正波数与允许的维数。球内的任意延拓不涉及外域唯一性。
+
+[指定净空的闭包定理](paper/cavity.zh.md)进一步说明，在任意孔洞中，真正要保留的是能在填孔集内放下且满足严格净空的内球，以及局部场在这些球面上的外侧零迹。闭包等价并不保证每个目标本身能延拓，也不要求所有精度可用同一组内球。
