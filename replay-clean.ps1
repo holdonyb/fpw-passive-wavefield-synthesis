@@ -93,7 +93,9 @@ try {
     "AnnihilatorField", "MirrorSlope", "JumpLimit", "TraceProblem", "Dirichlet", "CompactLayer",
     "SourceLayer", "FarEnvelope", "RapidFields", "BoundedResponse", "FixedDriver", "DistantFields",
     "ArrayCoupling", "Coupled", "InnerWitness", "InnerPacket", "PacketControl", "Filled",
-    "LocalData", "Screened", "InteriorGreen", "SplitLocal", "Cavity", "HoleRadius"
+    "LocalData", "Screened", "InteriorGreen", "SplitLocal", "Cavity", "HoleRadius",
+    "ShellTest", "ExactShell", "TurningPoint", "Standing", "Minimum", "PositiveFill",
+    "Dilation", "FirstJetGap", "SharpThreshold", "PhysicalGap"
   )
   $found = @(Get-ChildItem -LiteralPath "Passive" -Recurse -File -Filter '*.lean' | ForEach-Object BaseName)
   if (Compare-Object -ReferenceObject $modules -DifferenceObject $found) {

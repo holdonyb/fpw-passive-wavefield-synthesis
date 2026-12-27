@@ -48,6 +48,12 @@
 
 证明包括[任意固定阵列的响应界](Passive/FixedDriver.lean)、[局部解分解](Passive/SplitLocal.lean)和[内外阵列的精确耦合](Passive/Coupled.lean)。仅使用外侧连续零迹，解的内部光滑性由方程推出。没有将极限目标也假定成经典解。[推导及与原研究稿的区别](paper/cavity.zh.md)。
 
+## 净空判据的必要性
+
+- [sharp_threshold、universal_iff、low_frequency_iff](Passive/SharpThreshold.lean) 给出精确量词。在任一固定单位方向和任一固定正阶数下要求所有波数的闭包相同，已足以排除内球。若有空间，任取一颗合规内球，所有充分小的正波数下都有实值驻波见证。固定波数后可共用于所有方向和所有正阶数。
+- [physical_gap](Passive/PhysicalGap.lean) 进一步在每个方向上给出一次真实实验和同一正误差，排除全部正阶数下的自由波包极限，包括填孔集邻域上的经典解。
+- [no_entire、strict_value_gap、one_ball_shell](Passive/ExactShell.lean) 适用于任意正波数。非空球阵总场在任何非空外域开集内不能等于整空间解。在包围该阵列的以原点为中心的厚球壳上，函数值本身就与自由波包有正距离。该结论不把任意紧集上的一阶判据改成零阶。见[证明](paper/sharp.zh.md)。
+
 ## 检验
 
 [Audit.lean](Audit.lean) 中的独立回归包括以下情形。

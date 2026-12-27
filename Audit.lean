@@ -1,4 +1,4 @@
-import Passive.HoleRadius
+import Passive.PhysicalGap
 import Mathlib.Analysis.Normed.Module.Connected
 
 open Passive
@@ -2017,3 +2017,152 @@ end FullRegression
 #print axioms Passive.Cavity.singleBall
 #print axioms Passive.Cavity.room_for_ball
 #print axioms Passive.Cavity.blocked_iff
+
+-- Original interface definitions and audit examples
+#print axioms Regression.e
+#print axioms Regression.free
+#print axioms Independent.e
+#print axioms Passive.Point
+#print axioms Passive.dot
+#print axioms Passive.euclidean
+#print axioms Passive.planeWave
+#print axioms Passive.Ball
+#print axioms Passive.Ball.carrier
+#print axioms Passive.Ball.boundary
+#print axioms Passive.Ball.disjoint
+#print axioms Passive.Configuration
+#print axioms Passive.Configuration.carrier
+#print axioms Passive.Configuration.clearance
+#print axioms Passive.exterior
+#print axioms Passive.SoundSoft
+#print axioms Passive.Sommerfeld
+#print axioms Passive.Point2
+#print axioms Passive.UnitDirection2D
+#print axioms Passive.directionalDerivative
+#print axioms Passive.secondDirectionalDerivative
+#print axioms Passive.laplacian2D
+#print axioms Passive.iteratedDirectionalDerivative
+#print axioms Passive.HelmholtzEquation2D
+#print axioms Passive.laplacian
+#print axioms Passive.HelmholtzOperator
+#print axioms Passive.HelmholtzEquation
+#print axioms Passive.ExternalDirichletProblem
+#print axioms Passive.ExternalDirichletProblem.incident
+#print axioms Passive.ScatteringSolution
+#print axioms Passive.ExternalDirichletExistence
+#print axioms Passive.RellichUnique
+#print axioms Passive.RellichUniquenessCondition
+#print axioms Passive.RellichDifferenceData
+#print axioms Passive.RellichDifferenceClosure
+#print axioms Passive.JetIndex
+#print axioms Passive.JetField
+#print axioms Passive.JetField.jet
+#print axioms Passive.CmError
+#print axioms Passive.FiniteJetSample
+#print axioms Passive.FiniteJetError
+#print axioms Passive.HelmholtzTarget
+#print axioms Passive.HelmholtzTarget2D
+#print axioms Passive.HelmholtzTarget.jets
+#print axioms Passive.ExteriorSynthesisWitness
+#print axioms Passive.SynthesisWitness
+#print axioms Passive.LocalSynthesis
+#print axioms Passive.WavePacket
+#print axioms Passive.WavePacket.output
+#print axioms Passive.HerglotzApproximation
+#print axioms Passive.PassiveRealization
+#print axioms Passive.HelmholtzRunge2D
+#print axioms Passive.PassiveExteriorRealizer2D
+#print axioms Passive.DiscreteHerglotzTerm2D
+#print axioms Passive.discreteHerglotz2D
+#print axioms Passive.UniformlyApproximable
+#print axioms Passive.LipschitzInvariantObstruction
+#print axioms Passive.zeroRealizationObstruction
+#print axioms Passive.constantField2D
+
+-- Passive/ShellTest.lean
+#print axioms Passive.Sharp.L_anti
+#print axioms Passive.Sharp.screened_L
+#print axioms Passive.Sharp.square_one
+#print axioms Passive.Sharp.band_square
+#print axioms Passive.Sharp.packet_square
+#print axioms Passive.Sharp.limit_square
+#print axioms Passive.Sharp.through_shell
+
+-- Passive/ExactShell.lean
+#print axioms Passive.Sharp.all_space_vanish
+#print axioms Passive.Sharp.no_entire
+#print axioms Passive.Sharp.no_packet_match
+#print axioms Passive.Sharp.exact_shell_gap
+#print axioms Passive.Sharp.unitObstacle
+#print axioms Passive.Sharp.beyond_unit
+#print axioms Passive.Sharp.strict_value_gap
+#print axioms Passive.Sharp.one_ball_shell
+
+-- Passive/TurningPoint.lean
+#print axioms Passive.Sharp.mvt
+#print axioms Passive.Sharp.increase
+#print axioms Passive.Sharp.before_zero
+#print axioms Passive.Sharp.positive_slope
+
+-- Passive/Standing.lean
+#print axioms Passive.Sharp.combo
+#print axioms Passive.Sharp.combo_eval
+#print axioms Passive.Sharp.combo_zero
+#print axioms Passive.Sharp.combo_slope
+#print axioms Passive.Sharp.combo_regular
+#print axioms Passive.Sharp.derivative_weighted
+#print axioms Passive.Sharp.combo_pos
+#print axioms Passive.Sharp.standing
+#print axioms Passive.Sharp.standing_regular
+#print axioms Passive.Sharp.standing_local
+#print axioms Passive.Sharp.standing_positive
+
+-- Passive/Minimum.lean
+#print axioms Passive.Sharp.convex_at_min
+#print axioms Passive.Sharp.along
+#print axioms Passive.Sharp.minimum_lap
+
+-- Passive/PositiveFill.lean
+#print axioms Passive.Sharp.direction_diff
+#print axioms Passive.Sharp.first_sub
+#print axioms Passive.Sharp.op_sub
+#print axioms Passive.Sharp.thick_at
+#print axioms Passive.Sharp.margin
+#print axioms Passive.Sharp.positive_inside
+#print axioms Passive.Sharp.low_freq
+
+-- Passive/Dilation.lean
+#print axioms Passive.Sharp.enlarge
+#print axioms Passive.Sharp.enlarge_add
+#print axioms Passive.Sharp.enlarge_diff
+#print axioms Passive.Sharp.enlarge_first
+#print axioms Passive.Sharp.enlarge_second
+#print axioms Passive.Sharp.enlarge_pde
+#print axioms Passive.Sharp.enlarge_sign
+#print axioms Passive.Sharp.no_growth
+
+-- Passive/FirstJetGap.lean
+#print axioms Passive.Sharp.off_coordinates
+#print axioms Passive.Sharp.off_bound
+#print axioms Passive.Sharp.positive_of_near
+#print axioms Passive.Sharp.growth_gap
+
+-- Passive/SharpThreshold.lean
+#print axioms Passive.Sharp.Distinguishes
+#print axioms Passive.Sharp.Distinguishes.gap
+#print axioms Passive.Sharp.Distinguishes.actual
+#print axioms Passive.Sharp.standing_witness
+#print axioms Passive.Sharp.standing_real
+#print axioms Passive.Sharp.any_room_real
+#print axioms Passive.Sharp.any_room
+#print axioms Passive.Sharp.Same
+#print axioms Passive.Sharp.low_frequency_iff
+#print axioms Passive.Sharp.universal_iff
+#print axioms Passive.Sharp.sharp_threshold
+
+-- Passive/PhysicalGap.lean
+#print axioms Passive.Sharp.through_fill
+#print axioms Passive.Sharp.first_error
+#print axioms Passive.Sharp.Distinguishes.experiment
+#print axioms Passive.Sharp.no_inner_field
+#print axioms Passive.Sharp.physical_gap

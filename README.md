@@ -29,6 +29,12 @@ For any compact $K$, including the empty set, [a clearance threshold depending o
 
 At **any fixed positive clearance**, [Passive.Cavity.fixed_clearance](Passive/Cavity.lean) characterizes the attainable closure for every compact set and finite jet order. Fill all bounded complementary components. Permit disjoint closed balls in the filled set with the prescribed strict clearance from $K$. One can use either classical Helmholtz solutions on an open neighborhood of the filled set with those balls removed, with continuous zero trace from the exterior, or finite plane-wave sums with their unique outgoing correction. The inner balls may vary with accuracy. For each such field and every positive tolerance, a physical total field approximates it on $K$ to that tolerance while retaining those inner balls and placing all additional balls arbitrarily far away. The closure is independent of incident direction. The [proof](paper/cavity.zh.md) also establishes operator-norm decay of order $|x|^{-(n-1)/2}$ for outgoing responses to continuous data on each fixed array.
 
+## Sharp clearance threshold
+
+The [geometric criterion](Passive/SharpThreshold.lean) for equality of the two closures **for all frequencies, directions and orders** is that every point of the filled set lie within distance at most $b$ of $K$. Equality of distances excludes inner balls. If there is room for one, then at every sufficiently small positive frequency the physical closure is strictly larger at every order $m\ge1$ for every direction. Even [one physical experiment](Passive/PhysicalGap.lean) then has positive distance from all free-packet limits, simultaneously at every such order.
+
+At **each** positive frequency there is a separate [value gap on shells](Passive/ExactShell.lean). For any nonempty prescribed array contained in $|x|\le t$, its total field cannot be uniformly approximated by free packets on $t\le |x|\le r$ with $0<t<r$. For example, for clearance $b$ use the unit ball and the shell from $b+2$ to $b+3$. The [proof](paper/sharp.zh.md) distinguishes this statement from the low-frequency result for general compact sets.
+
 ## Scope and correction
 
 The original interfaces allowed a defective trace and an independent table of derivatives. Those claims of physical validation are withdrawn. The theorem uses the [corrected definitions](Passive.lean) unchanged since `41cf8ad`. See the [scope and regressions](FORMALIZATION_STATUS.md) and [counterexamples to removing hypotheses](UNCONDITIONAL_BOUNDARY.md).
