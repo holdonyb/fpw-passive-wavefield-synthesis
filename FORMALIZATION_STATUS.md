@@ -1,10 +1,12 @@
 # 形式化与复核状态
 
-2026 年 12 月 26 日 · Lean 4.31.0 · Mathlib 固定于 lake-manifest.json
+2026 年 12 月 28 日 · Lean 4.31.0 · Mathlib 固定于 lake-manifest.json
 
 ## 结论
 
-[Passive.Synthesis](Passive/Synthesis.lean) 已经证明定理 1 的局部逼近结论。对任意自然数 `n m`，只要 `2 ≤ n`，定理 `Passive.analytic_inputs_and_synthesis` 同时给出两个原分析接口的实例和 `LocalSynthesis n m`。问题使用 [Passive.lean](Passive.lean) 中与 41cf8ad 完全相同的定义。等半径共球面、球簇与面积控制、有限点精确插值及第 9.3 节到边界的局部 $H^1$ 迹表述仍属于解析研究稿。
+[Passive.Synthesis](Passive/Synthesis.lean) 已经证明定理 1 的局部逼近结论。对任意自然数 `n m`，只要 `2 ≤ n`，定理 `Passive.analytic_inputs_and_synthesis` 同时给出两个原分析接口的实例和 `LocalSynthesis n m`。问题使用 [Passive.lean](Passive.lean) 中与 41cf8ad 完全相同的定义。[指定球半径的插值](Passive/ExactSamples.lean)使用同一实验逼近紧集上的实际目标，并在给定有限点精确匹配其导数。输入目标只要求在邻域上满足经典方程。其余共球面、总面积限制及第 9.3 节到边界的局部 $H^1$ 迹表述仍属于解析研究稿。
+
+固定半径版本的证据范围见[复核记录](review/README.md)。[正文](paper/fixedradius.zh.md)分别说明了单球响应、误差修复与插值。高阶导数表的显式条件单列在[补充推导](tables/derivation.zh.md)。
 
 撤回对 df3db62 及此前弱接口足以验证物理解的判断。旧条件接口要求对零方向也给出单位方向外部问题。旧局部目标允许独立抄写导数表。旧边界条件还允许在闭障碍上强设零值而在外面保留整束入射波。三种情形均与散射问题不符。此更正没有给出解析稠密性的反例。
 

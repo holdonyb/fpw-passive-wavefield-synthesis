@@ -1,4 +1,6 @@
 import Passive.PhysicalGap
+import Passive.FirstSamples
+import Passive.TranslatedShell
 import Mathlib.Analysis.Normed.Module.Connected
 
 open Passive
@@ -2166,3 +2168,335 @@ end FullRegression
 #print axioms Passive.Sharp.Distinguishes.experiment
 #print axioms Passive.Sharp.no_inner_field
 #print axioms Passive.Sharp.physical_gap
+
+-- Passive/MovingOrigin.lean
+#print axioms Passive.Move.dir_shift
+#print axioms Passive.Move.reg_shift
+#print axioms Passive.Move.weighted_near
+#print axioms Passive.Move.weighted_grad
+#print axioms Passive.Move.goes_sub
+#print axioms Passive.Move.ratio_sub
+#print axioms Passive.Move.ray_diff
+#print axioms Passive.Move.expand
+#print axioms Passive.Move.direction_error
+#print axioms Passive.Move.radiation_shift
+
+-- Passive/MovingBalls.lean
+#print axioms Passive.Move.shift
+#print axioms Passive.Move.shift_zone
+#print axioms Passive.Move.shift_rim
+#print axioms Passive.Move.shift_remote
+#print axioms Passive.Move.shift_inside
+#print axioms Passive.Move.wave_sum
+#print axioms Passive.Move.shift_input
+#print axioms Passive.Move.shift_response
+#print axioms Passive.Move.shift_incident
+
+-- Passive/Movable.lean
+#print axioms Passive.Move.Movable
+#print axioms Passive.Move.on_compact
+#print axioms Passive.Move.close_pair
+#print axioms Passive.Move.shift_movable
+#print axioms Passive.Move.Movable.uniform
+
+-- Passive/SplitArrays.lean
+#print axioms Passive.Move.LowTail
+#print axioms Passive.Move.Splittable
+#print axioms Passive.Move.split_bound
+#print axioms Passive.Move.Splittable.decompose
+#print axioms Passive.Move.Splittable.tail
+#print axioms Passive.Move.Family
+#print axioms Passive.Move.union_box
+#print axioms Passive.Move.union_tail
+
+-- Passive/MovingUnion.lean
+#print axioms Passive.Move.edge_add
+#print axioms Passive.Move.covers
+#print axioms Passive.Move.movable_union
+#print axioms Passive.Move.Family.join
+#print axioms Passive.Move.shift_family
+
+-- Passive/PrescribedScale.lean
+#print axioms Passive.Equal.choose_scale
+#print axioms Passive.Equal.stretch_pair
+#print axioms Passive.Equal.window
+#print axioms Passive.Equal.window_mean
+#print axioms Passive.Equal.window_sparse
+#print axioms Passive.Equal.prescribed_sample
+
+-- Passive/BallSpacing.lean
+#print axioms Passive.Equal.Common
+#print axioms Passive.Equal.Spaced
+#print axioms Passive.Equal.Spaced.mono
+#print axioms Passive.Equal.cross_gap
+#print axioms Passive.Equal.spaced_union
+
+-- Passive/OutsideScreen.lean
+#print axioms Passive.Size.square_out
+#print axioms Passive.Size.square_cut
+#print axioms Passive.Size.outside_screen
+
+-- Passive/TestExtension.lean
+#print axioms Passive.Size.regionCompact
+#print axioms Passive.Size.Window
+#print axioms Passive.Size.Test
+#print axioms Passive.Size.testSpace
+#print axioms Passive.Size.Test.shell_ok
+#print axioms Passive.Size.L_plus
+#print axioms Passive.Size.same_test
+#print axioms Passive.Size.test_extension
+
+-- Passive/AngularMultiplier.lean
+#print axioms Passive.Size.phaseMap
+#print axioms Passive.Size.phase_law
+#print axioms Passive.Size.phaseLin
+#print axioms Passive.Size.plane
+#print axioms Passive.Size.plane_analytic
+#print axioms Passive.Size.euclidean_analytic
+#print axioms Passive.Size.ray_analytic
+#print axioms Passive.Size.norm_ray
+#print axioms Passive.Size.multiplier_analytic
+#print axioms Passive.Size.ray_unit
+#print axioms Passive.Size.near_nonzero
+
+-- Passive/BallSignal.lean
+#print axioms Passive.Size.Sensor
+#print axioms Passive.Size.never_quiet
+#print axioms Passive.Size.sensor_exists
+
+-- Passive/SignalProfile.lean
+#print axioms Passive.Size.view
+#print axioms Passive.Size.cloud_continuous
+#print axioms Passive.Size.profile_continuous
+#print axioms Passive.Size.eval_delta
+#print axioms Passive.Size.view_eval
+#print axioms Passive.Size.view_wave
+#print axioms Passive.Size.view_decay
+#print axioms Passive.Size.near_wave
+#print axioms Passive.Size.screenedProfile
+#print axioms Passive.Size.screened_decay
+#print axioms Passive.Size.subtract_bound
+#print axioms Passive.Size.screen_target
+
+-- Passive/ScaledPole.lean
+#print axioms Passive.Size.pole_window
+#print axioms Passive.Size.multiplier
+#print axioms Passive.Size.size_bound
+#print axioms Passive.Size.size_identity
+#print axioms Passive.Size.focus_cont
+#print axioms Passive.Size.focus_approx
+
+-- Passive/SensorCloud.lean
+#print axioms Passive.Size.pole_recip
+#print axioms Passive.Size.Sensor.approx
+#print axioms Passive.Size.Calibrated
+#print axioms Passive.Size.sensor_sum
+#print axioms Passive.Size.mean_view
+#print axioms Passive.Size.read_mean
+#print axioms Passive.Size.cloudResponse
+#print axioms Passive.Size.optical
+
+-- Passive/SoloTrial.lean
+#print axioms Passive.Size.solo
+#print axioms Passive.Size.field
+#print axioms Passive.Size.interaction
+#print axioms Passive.Size.margin
+#print axioms Passive.Size.interaction_zero
+#print axioms Passive.Size.interaction_other
+#print axioms Passive.Size.margin_zero
+#print axioms Passive.Size.field_trace
+#print axioms Passive.Size.trial
+
+-- Passive/SoloControl.lean
+#print axioms Passive.Size.refBall
+#print axioms Passive.Size.ref_shift
+#print axioms Passive.Size.solo_shift
+#print axioms Passive.Size.signal_shift
+#print axioms Passive.Size.bound
+#print axioms Passive.Size.Control
+#print axioms Passive.Size.control_exists
+
+-- Passive/IndependentBalls.lean
+#print axioms Passive.Size.control_entry
+#print axioms Passive.Size.field_bound
+#print axioms Passive.Size.field_tail
+#print axioms Passive.Size.independent
+#print axioms Passive.Size.cross
+#print axioms Passive.Size.interaction_bound
+#print axioms Passive.Size.independent_defect
+
+-- Passive/SizeArray.lean
+#print axioms Passive.Size.assembly
+#print axioms Passive.Size.assembly_remote
+#print axioms Passive.Size.surface_geo
+#print axioms Passive.Size.assembly_spaced
+#print axioms Passive.Size.costRate
+#print axioms Passive.Size.costRate_pos
+#print axioms Passive.Size.scale_bound
+#print axioms Passive.Size.bound_sum
+#print axioms Passive.Size.cross_sum
+#print axioms Passive.Size.array_cost
+#print axioms Passive.Size.array_defect
+#print axioms Passive.Size.array_field
+
+-- Passive/RigidLayer.lean
+#print axioms Passive.Size.Weak
+#print axioms Passive.Size.calibrate
+#print axioms Passive.Size.rigid_layer
+
+-- Passive/SizeBudget.lean
+#print axioms Passive.Size.Budget
+#print axioms Passive.Size.Budget.add
+#print axioms Passive.Size.idle_budget
+#print axioms Passive.Size.Budget.copies
+#print axioms Passive.Size.Achievable
+#print axioms Passive.Size.weak_step
+#print axioms Passive.Size.Weak.reach
+#print axioms Passive.Size.zero_achievable
+#print axioms Passive.Size.Achievable.add
+#print axioms Passive.Size.Achievable.sum
+
+-- Passive/SizeRemote.lean
+#print axioms Passive.Size.lift_plane
+#print axioms Passive.Size.approximate_sum
+#print axioms Passive.Size.RemoteCommon
+#print axioms Passive.Size.remote_of_packets
+
+-- Passive/FamilyBudget.lean
+#print axioms Passive.Move.FamilyBudget
+#print axioms Passive.Move.FamilyBudget.add
+
+-- Passive/MovingProfile.lean
+#print axioms Passive.Move.carry
+#print axioms Passive.Move.translate_space
+#print axioms Passive.Move.transfer
+#print axioms Passive.Move.Mobile
+#print axioms Passive.Move.carry_mobile
+#print axioms Passive.Move.mobile_const
+#print axioms Passive.Move.Mobile.add
+#print axioms Passive.Move.Mobile.sum
+
+-- Passive/AddBalls.lean
+#print axioms Passive.Move.one_more
+#print axioms Passive.Move.Mobile.pad
+
+-- Passive/PhaseControl.lean
+#print axioms Passive.Move.pilot
+#print axioms Passive.Move.offset
+#print axioms Passive.Move.relative_phase
+#print axioms Passive.Move.Approx
+#print axioms Passive.Move.phase_approx
+#print axioms Passive.Move.two_phases
+#print axioms Passive.Move.Approx.add
+#print axioms Passive.Move.scaled_wave
+#print axioms Passive.Move.Approx.sum
+#print axioms Passive.Move.scaled_packet
+
+-- Passive/FamilyRunge.lean
+#print axioms Passive.Move.Nearby
+#print axioms Passive.Move.Approx.mono
+#print axioms Passive.Move.Nearby.add
+#print axioms Passive.Move.Nearby.zero
+#print axioms Passive.Move.Nearby.sum
+#print axioms Passive.Move.Nearby.scaled
+
+-- Passive/CompatibleJets.lean
+#print axioms Passive.Move.Observations
+#print axioms Passive.Move.sample
+#print axioms Passive.Move.sample_at
+#print axioms Passive.Move.sample_le
+#print axioms Passive.Move.iter_reg
+#print axioms Passive.Move.iter_add
+#print axioms Passive.Move.iter_mul
+#print axioms Passive.Move.Germ
+#print axioms Passive.Move.Germ.at_point
+#print axioms Passive.Move.Germ.add
+#print axioms Passive.Move.Germ.mul
+#print axioms Passive.Move.germ_zero
+#print axioms Passive.Move.sample_add
+#print axioms Passive.Move.sample_mul
+#print axioms Passive.Move.sample_zero
+#print axioms Passive.Move.space
+
+-- Passive/Variation.lean
+#print axioms Passive.Move.Shape
+#print axioms Passive.Move.Variation
+#print axioms Passive.Move.Variation.germ
+#print axioms Passive.Move.Variation.zero
+#print axioms Passive.Move.Variation.add
+#print axioms Passive.Move.Variation.mul
+#print axioms Passive.Move.Variation.fixed
+#print axioms Passive.Move.Variation.sum
+#print axioms Passive.Move.germ_sum
+#print axioms Passive.Move.sample_sum
+
+-- Passive/SampleSection.lean
+#print axioms Passive.Move.vary_samples
+#print axioms Passive.Move.control
+#print axioms Passive.Move.collar
+#print axioms Passive.Move.Variation.near_zero
+
+-- Passive/EqualCoupling.lean
+#print axioms Passive.Equal.Adds
+#print axioms Passive.Equal.adds_union
+#print axioms Passive.Equal.common_coupling
+
+-- Passive/CommonSynthesis.lean
+#print axioms Passive.Equal.SameRadius
+#print axioms Passive.Equal.Separated
+#print axioms Passive.Equal.Spaced.separated
+#print axioms Passive.Equal.Common.to_config
+#print axioms Passive.Equal.packet
+#print axioms Passive.Equal.Prescribed
+#print axioms Passive.Equal.by_packets
+#print axioms Passive.Equal.Prescribed.all_clearances
+#print axioms Passive.Equal.packet_iff
+#print axioms Passive.Equal.target
+#print axioms Passive.Equal.Prescribed.every
+#print axioms Passive.Equal.equal_radius_synthesis
+#print axioms Passive.Equal.Prescribed.independent
+
+-- Passive/CommonAdditions.lean
+#print axioms Passive.Equal.with_inner
+#print axioms Passive.Equal.from_local
+#print axioms Passive.Equal.common_additions
+
+-- Passive/Experiments.lean
+#print axioms Passive.Move.Geometry
+#print axioms Passive.Move.Actual
+#print axioms Passive.Move.actual_driver
+#print axioms Passive.Move.Actual.germ
+#print axioms Passive.Move.continuous_samples
+#print axioms Passive.Move.drop_input
+#print axioms Passive.Move.physical_family
+
+-- Passive/BFBrouwer.lean
+#print axioms Passive.Brouwer.fixed_point
+
+-- Passive/ExactSamples.lean
+#print axioms Passive.Move.hit
+#print axioms Passive.Move.Interpolation
+#print axioms Passive.Move.interpolate
+#print axioms Passive.Move.interpolate_classical
+#print axioms Passive.Move.interpolate_target
+
+-- Passive/PointSamples.lean
+#print axioms Passive.Move.finite_shape
+#print axioms Passive.Move.join_germs
+#print axioms Passive.Move.finite_domain
+#print axioms Passive.Move.ExactAt
+#print axioms Passive.Move.interpolate_germs
+#print axioms Passive.Move.interpolate_values
+
+-- Passive/FirstSamples.lean
+#print axioms Passive.Move.mode
+#print axioms Passive.Move.mode_ok
+#print axioms Passive.Move.dipole
+#print axioms Passive.Move.first_data
+#print axioms Passive.Move.interpolate_first
+
+-- Passive/TranslatedShell.lean
+#print axioms Passive.Move.around
+#print axioms Passive.Move.shift_packet
+#print axioms Passive.Move.any_center
+#print axioms Passive.Move.any_center_limits

@@ -270,4 +270,5 @@ $$
 | 所有有限波包的真实被动实现 | <code>Passive.Physical.realization</code> |
 | 两个输入及原局部合成同时成立 | <code>Passive.analytic_inputs_and_synthesis</code> |
 | 仅取原局部合成 | <code>Passive.local_synthesis</code> |
-| 等半径共球面加强、总面积约束、有限点精确插值 | 仍属原研究稿的其他命题，未由上述形式化结论给出 |
+| 任意预定半径、严格球间距与有限点精确插值 | 见[单独的固定半径推导](fixedradius.zh.md)和[核验范围](../review/README.md) |
+| 共球面和总面积约束 | 另属原研究稿的几何加强 |

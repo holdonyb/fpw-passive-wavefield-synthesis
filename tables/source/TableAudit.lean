@@ -1,0 +1,32 @@
+import ExactTables
+
+#print axioms Passive.Moment.regular_word
+#print axioms Passive.Moment.permuted_word
+#print axioms Passive.Moment.contraction
+#print axioms Passive.Moment.local_conditions
+#print axioms Passive.Moment.classical_conditions
+#print axioms Passive.Moment.Compatible
+#print axioms Passive.Moment.Word
+#print axioms Passive.Moment.Mask
+#print axioms Passive.Moment.sgn
+#print axioms Passive.Moment.signProd
+#print axioms Passive.Moment.rawVec
+#print axioms Passive.Moment.tupleProd
+#print axioms Passive.Moment.rawWeight
+#print axioms Passive.Moment.raw_moment
+#print axioms Passive.Moment.mon
+#print axioms Passive.Moment.mon_smul
+#print axioms Passive.Moment.mon_ofFn
+#print axioms Passive.Moment.Atoms
+#print axioms Passive.Moment.Atoms.value
+#print axioms Passive.Moment.Atoms.join
+#print axioms Passive.Moment.Atoms.value_join
+#print axioms Passive.Moment.Atoms.trace
+#print axioms Passive.Moment.BlockIndex
+#print axioms Passive.Moment.block
+#print axioms Passive.Moment.block_same
+#print axioms Passive.Moment.block_cross
+#print axioms Passive.Moment.packet_of_compatible
+#print axioms Passive.Moment.packet_iff
+#print axioms Passive.Moment.physical_necessity
+#print axioms Passive.Moment.exact_tables_iff

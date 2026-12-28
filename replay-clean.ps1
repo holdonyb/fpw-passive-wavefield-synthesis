@@ -95,7 +95,13 @@ try {
     "ArrayCoupling", "Coupled", "InnerWitness", "InnerPacket", "PacketControl", "Filled",
     "LocalData", "Screened", "InteriorGreen", "SplitLocal", "Cavity", "HoleRadius",
     "ShellTest", "ExactShell", "TurningPoint", "Standing", "Minimum", "PositiveFill",
-    "Dilation", "FirstJetGap", "SharpThreshold", "PhysicalGap"
+    "Dilation", "FirstJetGap", "SharpThreshold", "PhysicalGap", "MovingOrigin", "MovingBalls",
+    "Movable", "SplitArrays", "MovingUnion", "PrescribedScale", "BallSpacing", "OutsideScreen",
+    "TestExtension", "AngularMultiplier", "BallSignal", "SignalProfile", "ScaledPole", "SensorCloud",
+    "SoloTrial", "SoloControl", "IndependentBalls", "SizeArray", "RigidLayer", "SizeBudget",
+    "SizeRemote", "FamilyBudget", "MovingProfile", "AddBalls", "PhaseControl", "FamilyRunge",
+    "CompatibleJets", "Variation", "SampleSection", "EqualCoupling", "CommonSynthesis", "CommonAdditions",
+    "Experiments", "BFBrouwer", "ExactSamples", "PointSamples", "FirstSamples", "TranslatedShell"
   )
   $found = @(Get-ChildItem -LiteralPath "Passive" -Recurse -File -Filter '*.lean' | ForEach-Object BaseName)
   if (Compare-Object -ReferenceObject $modules -DifferenceObject $found) {

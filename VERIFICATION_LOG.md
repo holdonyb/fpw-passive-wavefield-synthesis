@@ -1,5 +1,13 @@
 # Lean 验证日志
 
+## 2026 年 12 月 28 日 · 指定半径及有限点插值
+
+相对 0322c83 增加 38 个 Lean 模块，修改审计入口和单线程回放清单。沿用原有物理定义。主结果见[固定半径及插值](paper/fixedradius.zh.md)、[任意紧集上的新增球判据](Passive/CommonAdditions.lean)与[任意中心的厚球壳](Passive/TranslatedShell.lean)。
+
+主版本在全新输出目录生成 170 个 Lean 对象，1,996 个声明的公理检查与常规构建一致。其中新增 256 项。高阶补充单独核对 30 项，另有 24 条主证明调用和 4 条高阶判据调用。四组分别通过 `leanchecker --fresh`。旧的中断运行和两次检查程序的首版错误均排除在通过记录之外。
+
+[核对范围与复验步骤](review/README.md) · [源码摘要](review/manifest.json) · [逐名公理依赖](review/axioms.json) · [高阶导数表](tables/derivation.zh.md)
+
 ## 2026 年 12 月 27 日 · 净空阈值与球壳分离
 
 相对 e975daf 新增 10 个模块，沿用 41cf8ad 的物理问题定义。[证明与量词](paper/sharp.zh.md)分别讨论任意紧集和以原点为中心的厚球壳。

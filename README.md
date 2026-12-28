@@ -1,8 +1,22 @@
 # Passive local wavefield synthesis under one plane wave
 
-**Lean proves local synthesis in every dimension $n\ge 2$ and at every finite derivative order.** Both analytic inputs have proofs. The [final theorem](Passive/Synthesis.lean) takes only the dimension bound.
+**Lean proves local synthesis in every dimension $n\ge 2$ and at every finite derivative order.** Both analytic inputs have proofs. The [base theorem](Passive/Synthesis.lean) takes only the dimension bound.
 
 Fix a positive wavenumber and a plane wave with a prescribed unit direction and amplitude one. Let $K$ be a nonempty compact set with connected complement, and let a $C^2 \cap C^m$ Helmholtz solution be defined on an open neighborhood of $K$. For any positive tolerance and clearance, one finite array of disjoint sound-soft balls gives a total field that approximates the target on all of $K$, including every requested coordinate derivative. The field has **exact zero exterior trace** and the scattered wave satisfies the uniform Sommerfeld radiation condition.
+
+## Prescribed radius and exact interpolation
+
+Fix any radius $a>0$ for every ball, without a restriction on $ka$. Keep the incident wave fixed. On a nonempty compact set $K$ with connected complement, take a classical $C^2$ Helmholtz solution on an open neighborhood. One finite array meets all three requirements.
+
+- Approximate the target and all coordinate derivatives through order $m$ uniformly on $K$.
+- Match its actual derivatives through order $j$, including the values, exactly on any finite $S\subseteq K$. The two orders are independent and $S$ may be empty.
+- Exceed the prescribed clearance from $K$ and pairwise surface gap, with at least the prescribed number of balls.
+
+The [main statement](Passive/ExactSamples.lean) requires existence, exterior uniqueness and the estimates for every solution of that experiment. The [derivation in Chinese](paper/fixedradius.zh.md) treats zeros of the single-ball response and the continuous family needed for exact matching. For finite samples alone, [values and full gradients](Passive/FirstSamples.lean) may be prescribed independently at each point. The [algebraic test for higher derivatives](tables/derivation.zh.md) has a separate review.
+
+[Reproduce the four verification groups](review/README.md) with the [release checker](review/verify.py). The 1,996 main declarations, 30 additional results and 28 interface checks have a [per-name axiom inventory](review/axioms.json).
+
+## The two analytic inputs
 
 ```lean
 import Passive.Synthesis
@@ -39,7 +53,7 @@ At **each** positive frequency there is a separate [value gap on shells](Passive
 
 The original interfaces allowed a defective trace and an independent table of derivatives. Those claims of physical validation are withdrawn. The theorem uses the [corrected definitions](Passive.lean) unchanged since `41cf8ad`. See the [scope and regressions](FORMALIZATION_STATUS.md) and [counterexamples to removing hypotheses](UNCONDITIONAL_BOUNDARY.md).
 
-The [research manuscript](paper/proof.zh.md) and its [HTML version](paper/proof.zh.html) discuss further results, including equal radii on a common sphere, size and spacing constraints, exact finite-point jet interpolation and the Sobolev trace formulation in Section 9.3. These further strengthenings remain outside the Lean results. The formal construction may use several layers with different radii. It proves existence and gives no numerical complexity guarantee.
+The [research manuscript](paper/proof.zh.md) and its [HTML version](paper/proof.zh.html) also discuss centers on a common sphere, surface area bounds and the Sobolev trace formulation in Section 9.3. The prescribed-radius construction permits several layers. Those further restrictions and numerical complexity guarantees lie outside this result.
 
 ## Verification
 
@@ -51,3 +65,9 @@ pwsh -NoProfile -File ./replay-clean.ps1
 ```
 
 The first command runs Lake and the declaration audit. The second compiles the project into a fresh output directory with `lean -j 1`, reusing only compiled dependency packages. Pass `-MathlibCacheRoot <path>` when the package outputs live outside `.lake/packages`. Both check the source and the axiom dependencies. See the [verification log](VERIFICATION_LOG.md) and [中文说明](README.zh.md).
+
+To replay the supplement and both sets of interface checks, use Python 3.9+ and the fresh output directory printed by the second command. Replace the path below with that directory. The `--fresh` flag runs the Lean kernel checker on all four groups.
+
+```powershell
+python review/verify.py --base path/to/clean-replay --fresh
+```
